@@ -12,8 +12,6 @@
   css.textContent = `
     .sx-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
     .sx-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
-    #synth .head { display: block; text-align: center; margin-bottom: 0; }
-    #synth .head p { margin: 16px auto 0; max-width: 30em; text-wrap: balance; }
   `;
   document.head.append(css);
 
