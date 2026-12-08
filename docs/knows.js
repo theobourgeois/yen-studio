@@ -8,9 +8,12 @@
 
   const css = document.createElement("style");
   css.textContent = `
-    .kn-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
-    .kn-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-    .kn-scene { position: absolute; inset: 0; }
+    .kn-stage { position: relative; margin: clamp(12px, 4vw, 56px) calc(50% - 50vw) 0; overflow-x: clip; }
+    .kn-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+    /* The chapter's title rides in the pin, a size down, so it stays over the beat being made. */
+    .kn-pin > .head.chapter { flex: none; margin: 0; padding: clamp(28px, 6vh, 64px) 16px 0; }
+    .kn-pin > .head.chapter h2 { font-size: clamp(40px, min(5.6vw, 9vh), 88px); }
+    .kn-scene { position: relative; flex: 1; min-height: 0; overflow: clip; }
     .kb-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: min(92vw, 1240px); display: grid; grid-template-columns: 120px 1fr; --lane: clamp(58px, 8.4vh, 80px);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
     /* The app's own look: blue-grey surfaces in steps, lines darker than what they divide, blue lights. */
@@ -77,8 +80,8 @@
   // A pinned stage `screens` screens long; `draw(p, now)` runs each frame while it's near.
   function stage(screens, draw) {
     const stage = el("div", "kn-stage"), pin = el("div", "kn-pin"), scene = el("div", "kn-scene"), hold = el("div");
-    pin.append(scene); stage.append(pin, hold);
-    section.querySelector(".head").after(stage);
+    const head = section.querySelector(".head");
+    head.after(stage); pin.append(head, scene); stage.append(pin, hold);
     let near = false, running = false;
     new IntersectionObserver(([e]) => {
       near = e.isIntersecting;
@@ -150,7 +153,7 @@
   world.insertBefore(rack, lanes);
   const marks = [...dashes.children];
   const cursor = el("div", "kb-cursor", `<svg viewBox="0 0 24 30"><path d="M2 2v22l6-5.5 4 9 3.6-1.6-4-8.8H20z" fill="#fff" stroke="#14093a" stroke-width="1.6" stroke-linejoin="round"/></svg>`);
-  pin.append(cursor);
+  scene.append(cursor);
   const order = first.cells.filter((c) => c.on);
   // Where the first clip's steps sit in the world, measured untransformed.
   let geo = null;
@@ -171,7 +174,7 @@
   };
   function frame(p, now) {
     if (!geo || geo.vw !== innerWidth) measure();
-    const { W, H, g, box } = geo, vw = innerWidth, vh = innerHeight;
+    const { W, H, g, box } = geo, vw = innerWidth, vh = scene.clientHeight;
     // The camera: close on the channel rack, then pulling back to the whole playlist.
     const zoom = Math.min(vw * 0.86 / box.w, vh * 0.62 / box.h);
     const t = span(p, 0.34, 0.62);
