@@ -190,6 +190,9 @@ h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1; text-wrap: balance; }
   margin-bottom: clamp(24px, 3vw, 40px);
 }
 .head p { max-width: 36em; }
+/* A chapter's title on its own, centred, between the parts of the story. */
+.head.chapter { display: block; text-align: center; margin: clamp(40px, 8vw, 120px) 0 clamp(32px, 5vw, 72px); }
+.head.chapter h2 { font-size: clamp(44px, 7.4vw, 112px); }
 /* Y-Synth's heading sits centred over its scene (synth.js), which runs on wide screens with motion. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   #synth .head { display: block; text-align: center; margin-bottom: 0; }
