@@ -381,22 +381,37 @@ if (deck && !still) {
   // Where each window hangs, as fractions of the clip's width (x, y from its centre), z in px (in front > 0), w its
   // width. `phone`: shown on a phone too.
   const PANES = [
-    { clip: "strip", x: -0.5, y: -0.16, z: -320, w: 0.42 },
-    { clip: "serum", x: 0.53, y: -0.1, z: -380, w: 0.44, phone: true },
-    { clip: "fx-limiter", x: -0.36, y: -0.24, z: 160, w: 0.2 },
-    { clip: "fx-wide", x: 0.3, y: -0.22, z: 300, w: 0.17 },
-    { clip: "synth", x: 0.45, y: 0.2, z: 220, w: 0.24, phone: true },
-    { clip: "fx-eq", x: -0.43, y: 0.25, z: 280, w: 0.27, phone: true },
+    { clip: "serum", shape: "2400/1354", x: 0.53, y: -0.1, z: -380, w: 0.44 },
+    { clip: "fx-limiter", shape: "1400/862", x: -0.36, y: -0.24, z: 160, w: 0.2 },
+    { clip: "fx-wide", shape: "1120/1000", x: 0.3, y: -0.22, z: 300, w: 0.17, phone: true },
+    { clip: "synth", shape: "1344/982", x: 0.45, y: 0.2, z: 220, w: 0.24, phone: true },
+    { clip: "fx-eq", shape: "1400/784", x: -0.43, y: 0.25, z: 280, w: 0.27, phone: true },
   ];
+  // Each window is its own clip, playing, from the moment its still was taken. They load once the hero is near, and
+  // only play while they can be seen (the hero near the screen, the window not yet flown off).
   const panes = PANES.map((p) => {
-    const img = document.createElement("img");
-    img.className = "pane";
-    img.alt = "";
-    img.decoding = "async";
-    img.src = `${root}clips/${p.clip}-wide.webp`;
-    scene.prepend(img);
-    return { ...p, img };
+    const video = document.createElement("video");
+    video.className = "pane";
+    video.dataset.clip = p.clip;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.setAttribute("aria-hidden", "true");
+    video.style.aspectRatio = p.shape;
+    video.poster = `${root}clips/${p.clip}-wide.webp`;
+    video.addEventListener("loadedmetadata", () => { video.currentTime = posterSeconds(video); }, { once: true });
+    scene.prepend(video);
+    return { ...p, video, playing: false };
   });
+  let near = false;
+  function playPane(pane, on) {
+    if (on === pane.playing) return;
+    pane.playing = on;
+    if (!on) { pane.video.pause(); return; }
+    if (!pane.video.src) pane.video.src = `${root}clips/${pane.clip}-wide.mp4`;
+    pane.video.play().catch(() => undefined);
+  }
   const TURN = { x: 16, y: -18, z: 3, s: 0.74 };
 
   let lean = { x: 0, y: 0 };
@@ -433,15 +448,17 @@ if (deck && !still) {
     const across = scene.offsetWidth;
     for (const pane of panes) {
       const shown = !narrow || pane.phone;
-      pane.img.style.display = shown ? "" : "none";
+      pane.video.style.display = shown ? "" : "none";
+      const seen = clamp01(1 - p * (pane.z > 0 ? 1.8 : 1.4));
+      playPane(pane, shown && near && seen > 0);
       if (!shown) continue;
       const front = pane.z > 0;
       const spread = 1 + p * (front ? 1.2 : 0.5);
-      pane.img.style.width = `${pane.w * across}px`;
-      pane.img.style.transform = `translate(-50%, -50%) translate3d(${pane.x * across * spread}px, ` +
+      pane.video.style.width = `${pane.w * across}px`;
+      pane.video.style.transform = `translate(-50%, -50%) translate3d(${pane.x * across * spread}px, ` +
         `${pane.y * across * spread}px, ${pane.z + p * (front ? 1200 : -1600)}px)`;
-      pane.img.style.opacity = String(clamp01(1 - p * (front ? 1.8 : 1.4)));
-      pane.img.style.filter = front ? "" : "brightness(0.78)";
+      pane.video.style.opacity = String(seen);
+      pane.video.style.filter = front ? "" : "brightness(0.78)";
     }
     if (Math.abs(leanTo.x - lean.x) + Math.abs(leanTo.y - lean.y) > 0.002) request();
   }
@@ -458,6 +475,10 @@ if (deck && !still) {
       request();
     }, { passive: true });
   }
+  new IntersectionObserver((entries) => {
+    near = entries[0].isIntersecting;
+    request();
+  }, { rootMargin: "200px 0px" }).observe(deck);
   size();
   frame();
 }
