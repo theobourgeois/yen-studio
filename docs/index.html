@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script src="site.js?v=11" defer></script>
 <script src="synth.js?v=8" defer></script>
 <script src="knows.js?v=9" defer></script>
@@ -44,6 +44,43 @@
   <a class="button" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
 </div>
 <div class="deck" data-deck><div class="scene"><div class="cut"><video class="clip" data-clip="hero" style="--wide:2400/1350;--phone:1900/1102" muted playsinline loop preload="none" aria-label="A melody is drawn in an empty piano roll, with a slip or two fixed along the way. It's copied along the playlist, the 808 and drums are cut away before a drop, and the song plays through it."></video></div></div></div>
+
+<section id="knows">
+  <div class="head chapter">
+    <h2>Everything you already know.</h2>
+  </div>
+  <div class="drive">
+    <div class="pin">
+      <div class="show" data-show data-stack data-scroll>
+        <ul class="picks row">
+          <li><button type="button" class="pick" data-clip="rack" data-shape="--wide:2400/422;--phone:1670/506" data-label="Steps are clicked on and off in the channel rack's kick, clap and hat." data-say="Every sound in a row of steps. Left-click adds one, right-click deletes it.">Channel rack</button></li>
+          <li><button type="button" class="pick" data-clip="song" data-shape="--wide:2400/920;--phone:1210/956" data-label="Patterns are painted onto the playlist's tracks while the song plays." data-say="Patterns painted onto tracks. Open an .flp and its patterns, playlist, mixer and samples come over; anything that can't is listed.">Playlist</button></li>
+          <li><button type="button" class="pick" data-clip="more-piano" data-shape="--wide:1400/858;--phone:900/970" data-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two." data-say="Slice, stretch, ghost notes, scale snap and chords stamped in.">Piano roll</button></li>
+          <li><button type="button" class="pick" data-clip="more-automation" data-shape="--wide:1400/1238;--phone:900/1390" data-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve." data-say="Clips for any knob, and modulators that make a control follow a track or a channel's notes.">Automation</button></li>
+          <li><button type="button" class="pick" data-clip="more-mixer" data-shape="--wide:1308/1320;--phone:900/908" data-label="The mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, which is then set to duck to the drums, its meter pumping on the beat." data-say="Sends, groups, VCA, a sidechain on any slot, and delay compensation.">Mixer</button></li>
+          <li><button type="button" class="pick" data-clip="serum" data-shape="--wide:2400/1354;--phone:2384/1532" data-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens." data-say="VST3 and Audio Units, as instruments and in mixer slots, in their own windows. Automation moves their knobs just as it moves ours.">Plugins</button></li>
+        </ul>
+        <figure class="flow-box">
+          <div class="flow" data-flow tabindex="0" aria-roledescription="carousel" aria-label="The channel rack, playlist, piano roll, automation, mixer and plugins, one at a time"></div>
+          <figcaption aria-live="polite"><b></b> <span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="say">
+      <h3>A channel strip for every sound.</h3>
+      <p>Every sound has its own insert: its note effects and plugins, each one edited right there in the strip.</p>
+    </div>
+    <div class="cut"><video class="clip" data-clip="strip" style="--wide:2400/1162;--phone:1844/1086" muted playsinline loop preload="none" aria-label="Chords is picked in the channel rack and its strip fills in below. A Chord note effect is added, a split by band puts Y-Sat on the mids only, and the pattern plays."></video></div>
+  </div>
+</section>
+
+<section id="needs">
+  <div class="head chapter">
+    <h2>With everything you need.</h2>
+  </div>
+</section>
 
 <section id="effects">
   <div class="head">
@@ -104,43 +141,13 @@
   <div class="cut"><video class="clip" data-clip="synth" style="--wide:1344/982;--phone:1344/982" muted playsinline loop preload="none" aria-label="Y-Synth's Play page: six versions of its sound sit around it on a map and the puck is dragged between them, then its feel knobs turn. On its Voice page the wavetable's position and the filter are turned."></video></div>
 </section>
 
-<section id="knows">
-  <div class="head">
-    <h2>You already know how this works.</h2>
-  </div>
-  <div class="drive">
-    <div class="pin">
-      <div class="show" data-show data-stack data-scroll>
-        <ul class="picks row">
-          <li><button type="button" class="pick" data-clip="rack" data-shape="--wide:2400/422;--phone:1670/506" data-label="Steps are clicked on and off in the channel rack's kick, clap and hat." data-say="Every sound in a row of steps. Left-click adds one, right-click deletes it.">Channel rack</button></li>
-          <li><button type="button" class="pick" data-clip="song" data-shape="--wide:2400/920;--phone:1210/956" data-label="Patterns are painted onto the playlist's tracks while the song plays." data-say="Patterns painted onto tracks. Open an .flp and its patterns, playlist, mixer and samples come over; anything that can't is listed.">Playlist</button></li>
-          <li><button type="button" class="pick" data-clip="more-piano" data-shape="--wide:1400/858;--phone:900/970" data-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two." data-say="Slice, stretch, ghost notes, scale snap and chords stamped in.">Piano roll</button></li>
-          <li><button type="button" class="pick" data-clip="more-automation" data-shape="--wide:1400/1238;--phone:900/1390" data-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve." data-say="Clips for any knob, and modulators that make a control follow a track or a channel's notes.">Automation</button></li>
-          <li><button type="button" class="pick" data-clip="more-mixer" data-shape="--wide:1308/1320;--phone:900/908" data-label="The mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, which is then set to duck to the drums, its meter pumping on the beat." data-say="Sends, groups, VCA, a sidechain on any slot, and delay compensation.">Mixer</button></li>
-          <li><button type="button" class="pick" data-clip="serum" data-shape="--wide:2400/1354;--phone:2384/1532" data-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens." data-say="VST3 and Audio Units, as instruments and in mixer slots, in their own windows. Automation moves their knobs just as it moves ours.">Plugins</button></li>
-        </ul>
-        <figure class="flow-box">
-          <div class="flow" data-flow tabindex="0" aria-roledescription="carousel" aria-label="The channel rack, playlist, piano roll, automation, mixer and plugins, one at a time"></div>
-          <figcaption aria-live="polite"><b></b> <span></span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-  <div class="pair">
-    <div class="say">
-      <h3>A channel strip for every sound.</h3>
-      <p>Every sound has its own insert: its note effects and plugins, each one edited right there in the strip.</p>
-    </div>
-    <div class="cut"><video class="clip" data-clip="strip" style="--wide:2400/1162;--phone:1844/1086" muted playsinline loop preload="none" aria-label="Chords is picked in the channel rack and its strip fills in below. A Chord note effect is added, a split by band puts Y-Sat on the mids only, and the pattern plays."></video></div>
-  </div>
-</section>
-
 <section id="stems">
   <div class="head">
     <h2>Pull a sample apart.</h2>
     <p>Separate vocals, drums, bass, guitar and piano, or turn a clip into notes. Open a sample in Sampling: it hears the beats and the key, points out the best parts, fits one to your song's tempo and key, and you drag it into a flip. It all runs on your Mac; the models download once, the first time you say yes.</p>
   </div>
   <div class="cut"><video class="clip" data-clip="stems" style="--wide:2400/900;--phone:1268/940" muted playsinline loop preload="none" aria-label="A clip is split, and its drums, bass and the rest appear on the tracks below it."></video></div>
+  <div class="cut"><video class="clip" data-clip="sampling" style="--wide:2400/864;--phone:1584/1036" muted playsinline loop preload="none" aria-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays."></video></div>
 </section>
 
 <section id="more">
@@ -148,7 +155,6 @@
   <div class="show" data-show data-stack>
     <ul class="picks row">
       <li><button type="button" class="pick" data-clip="more-recording" data-shape="--wide:1400/834;--phone:900/996" data-label="A vocal is recorded over its first take twice more while the song plays. The three takes stack up in one clip, their lanes open below it, and the best part of each is picked out." data-say="Audio and MIDI. Record take after take, then comp the best parts.">Recording</button></li>
-      <li><button type="button" class="pick" data-clip="sampling" data-shape="--wide:2400/864;--phone:1584/1036" data-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays." data-say="Open a sample: it hears the beats and the key, points out the best parts and fits one to your song for a flip.">Sampling</button></li>
       <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found on your Mac.">Notepad</button></li>
       <li><button type="button" class="pick" data-clip="more-export" data-shape="--wide:924/950;--phone:900/926" data-label="The export window: MP3, FLAC and MIDI are added to WAV, stems are switched on, and the export renders and lists the finished files, the song and each mixer track." data-say="WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.">Export</button></li>
       <li><button type="button" class="pick" data-clip="assistant" data-shape="--wide:2400/1148;--phone:806/1360" data-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar." data-say="Your own Claude Code or Codex does the chores. Each change waits for Undo all or Keep all.">Assistant</button></li>
