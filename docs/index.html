@@ -17,8 +17,8 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
-<script src="site.js?v=8" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="site.js?v=9" defer></script>
 <script src="synth.js?v=8" defer></script>
 <script src="knows.js?v=9" defer></script>
 <script src="strip.js?v=2" defer></script>
@@ -139,14 +139,20 @@
 
 <section id="more">
   <h2>Also in there.</h2>
-  <dl class="more">
-    <div><dt>Recording</dt><dd>Audio and MIDI. Record take after take, then comp the best parts.</dd></div>
-    <div><dt>Automation</dt><dd>Clips for any knob, and modulators that make a control follow a track or a channel's notes.</dd></div>
-    <div><dt>Piano roll</dt><dd>Slice, stretch, ghost notes, scale snap and chords stamped in.</dd></div>
-    <div><dt>Mixer</dt><dd>Sends, groups, VCA, a sidechain on any slot, and delay compensation.</dd></div>
-    <div><dt>Notepad</dt><dd>Lyrics beside the song, with rhymes found on your Mac.</dd></div>
-    <div><dt>Export</dt><dd>WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.</dd></div>
-  </dl>
+  <div class="show" data-show data-stack>
+    <ul class="picks row">
+      <li><button type="button" class="pick" data-clip="more-recording" data-shape="--wide:1400/834;--phone:900/996" data-label="A vocal is recorded over its first take twice more while the song plays. The three takes stack up in one clip, their lanes open below it, and the best part of each is picked out." data-say="Audio and MIDI. Record take after take, then comp the best parts.">Recording</button></li>
+      <li><button type="button" class="pick" data-clip="more-automation" data-shape="--wide:1400/1238;--phone:900/1390" data-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve." data-say="Clips for any knob, and modulators that make a control follow a track or a channel's notes.">Automation</button></li>
+      <li><button type="button" class="pick" data-clip="more-piano" data-shape="--wide:1400/858;--phone:900/970" data-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two." data-say="Slice, stretch, ghost notes, scale snap and chords stamped in.">Piano roll</button></li>
+      <li><button type="button" class="pick" data-clip="more-mixer" data-shape="--wide:1308/1320;--phone:900/908" data-label="The mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, which is then set to duck to the drums, its meter pumping on the beat." data-say="Sends, groups, VCA, a sidechain on any slot, and delay compensation.">Mixer</button></li>
+      <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found on your Mac.">Notepad</button></li>
+      <li><button type="button" class="pick" data-clip="more-export" data-shape="--wide:924/950;--phone:900/926" data-label="The export window: MP3, FLAC and MIDI are added to WAV, stems are switched on, and the export renders and lists the finished files, the song and each mixer track." data-say="WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.">Export</button></li>
+    </ul>
+    <figure class="flow-box">
+      <div class="flow" data-flow tabindex="0" aria-roledescription="carousel" aria-label="What else is in there, one at a time"></div>
+      <figcaption aria-live="polite"><b>Recording</b> <span>Audio and MIDI. Record take after take, then comp the best parts.</span></figcaption>
+    </figure>
+  </div>
   <div class="aside">
     <div class="say">
       <h3>A helper, if you want one.</h3>
