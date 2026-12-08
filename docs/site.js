@@ -11,7 +11,8 @@ const phone = matchMedia("(max-width: 640px)");
 const NAMES = {
   hero: "beat-making", assistant: "assistant", song: "playlist", rack: "channel rack", stems: "stems",
   serum: "plugin", synth: "Y-Synth", strip: "channel strip", sampling: "Sampling",
-  "more-piano": "piano roll", "more-automation": "automation", "more-mixer": "mixer",
+  "more-piano": "piano roll", "y-vocal-listen": "Y-Vocal", "auto-routing": "routing",
+  "fx-anywhere-add": "effects", "fx-anywhere-edit": "effects", "more-automation": "automation", "more-mixer": "mixer",
 };
 const picks = [...document.querySelectorAll(".pick")];
 const nameOf = (clip) => NAMES[clip] ?? picks.find((pick) => pick.dataset.clip === clip)?.textContent ?? "";
@@ -22,7 +23,7 @@ const POSTER_AT = {
   hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, strip: 0.85, stems: 0.8, sampling: 0.85, assistant: 0.93,
   // "Also in there.": the mixer's, the notepad's and export's posters are each at a moment its filming marked, and the
   // piano roll's once its chords are all in.
-  "more-mixer": 0.536, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
+  "more-mixer": 0.536, "y-vocal-listen": 0.95, "auto-routing": 0.9, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
 };
 const posterSeconds = (video) => {
   const fraction = POSTER_AT[video.dataset.clip];
