@@ -22,7 +22,7 @@ const POSTER_AT = {
   hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, strip: 0.85, stems: 0.8, sampling: 0.85, assistant: 0.93,
   // "Also in there.": the mixer's, the notepad's and export's posters are each at a moment its filming marked, and the
   // piano roll's once its chords are all in.
-  "more-mixer": 0.557, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
+  "more-mixer": 0.536, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
 };
 const posterSeconds = (video) => {
   const fraction = POSTER_AT[video.dataset.clip];
@@ -146,99 +146,117 @@ const galleries = [...document.querySelectorAll("[data-show]")].map((show) => {
 
 const videos = [...document.querySelectorAll("video[data-clip]")];
 
-// "Everything you already know": FL's windows laid out as on its screen, each named on its foot. On a wide screen the
-// desk stays on screen while the page scrolls past it and the windows come in one after the other, the newest playing.
-// Pointing at one (or tabbing to it) lifts it out, plays it and says what it does, and dims the rest. Asking for less
-// motion keeps them all there and still. A phone's are a list, which plays as any clip does.
+// "Everything you already know": FL's windows, each with its name and what it does. On a wide screen they're one row
+// the page's scroll slides along, a window at a time in the middle, turned in 3D as it comes and goes, its name huge
+// behind it and moving faster than it does. The one in the middle plays. A phone, or someone who asked for less
+// motion, gets them as a list, each under its name and words, playing as any clip does.
 const desk = document.querySelector("[data-desk]");
-if (desk && matchMedia("(min-width: 901px)").matches) {
-  const wins = [...desk.querySelectorAll(".win")].map((win) => ({ win, video: win.querySelector("video"), shown: true }));
-  let chosen = null;
+if (desk && !still && matchMedia("(min-width: 901px)").matches) {
+  const clamp01 = (t) => Math.min(Math.max(t, 0), 1);
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const stage = document.createElement("div");
+  stage.className = "bn-stage";
+  const pin = document.createElement("div");
+  pin.className = "bn-pin";
+  const say = document.createElement("p");
+  say.className = "bn-say";
+  const count = document.createElement("p");
+  count.className = "bn-count";
+  count.setAttribute("aria-hidden", "true");
+  desk.replaceWith(stage);
+  desk.classList.add("bn");
+  pin.append(desk, say, count);
+  stage.append(pin);
+  const wins = [...desk.querySelectorAll(".win")].map((win) => {
+    const video = win.querySelector("video");
+    video.inFlow = true;
+    const [, width, height] = video.style.getPropertyValue("--wide").match(/(\d+)\s*\/\s*(\d+)/);
+    const name = document.createElement("div");
+    name.className = "bn-name";
+    name.setAttribute("aria-hidden", "true");
+    name.textContent = win.querySelector("figcaption b").textContent;
+    desk.prepend(name);
+    return { win, video, name, ratio: width / height, words: win.querySelector("figcaption span").textContent, fit: 0 };
+  });
+  const n = wins.length;
   let near = false;
-  let hotAt = 0;
-  // The one that plays: the one pointed at, else the newest to come in while the desk is on screen.
-  const play = () => {
-    const playing = chosen ?? (near && !still ? wins.findLast((one) => one.shown) : null);
-    for (const { video } of wins) if (video !== playing?.video) video.pause();
-    if (!playing) return;
-    load(playing.video);
-    playing.video.stopped = false;
-    playing.video.play().catch(() => undefined);
+  let playing = null;
+  let room = 0;
+  // Each name as big as it can be, up to a size the screen sets: a long one shrinks to fit the width.
+  const size = () => {
+    stage.style.height = `${Math.round(innerHeight * (1 + (n - 1) * 0.85))}px`;
+    const most = Math.min(pin.clientWidth * 0.15, innerHeight * 0.26);
+    for (const one of wins) {
+      one.name.style.fontSize = `${most}px`;
+      one.fit = Math.min(most, most * (pin.clientWidth * 0.9) / one.name.offsetWidth);
+      one.name.style.fontSize = `${one.fit}px`;
+      one.width = one.name.offsetWidth;
+    }
+    // The words take two lines' room whatever they say, so the windows don't move when they change.
+    room = innerHeight - say.offsetHeight - 2 * parseFloat(getComputedStyle(say).bottom);
   };
-  const hot = (one) => {
-    if (one && !one.shown) return;
-    chosen = one;
-    for (const { win } of wins) win.classList.toggle("hot", win === one?.win);
-    desk.classList.toggle("on", Boolean(one));
-    if (one) hotAt = performance.now();
-    play();
+  const play = (one) => {
+    for (const { video } of wins) if (video !== one?.video) video.pause();
+    playing = one;
+    if (!one || one.video.stopped) return;
+    load(one.video);
+    one.video.play().catch(() => undefined);
   };
-  for (const one of wins) {
-    one.video.inFlow = true;
-    one.win.addEventListener("pointerenter", () => hot(one));
-    one.win.addEventListener("focus", () => hot(one));
-    // A tap is a point and a click at once: it lifts the window and plays it, not stops it again.
-    one.win.addEventListener("click", (event) => {
-      if (performance.now() - hotAt < 400) event.stopPropagation();
-    }, true);
-  }
-  desk.addEventListener("pointerleave", () => hot(null));
-  desk.addEventListener("focusout", (event) => { if (!desk.contains(event.relatedTarget)) hot(null); });
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) for (const { video } of wins) dress(video);
-  }, { rootMargin: "1600px 0px" }).observe(desk);
-
-  if (!still) {
-    const stage = document.createElement("div");
-    stage.className = "dk-stage";
-    const pin = document.createElement("div");
-    pin.className = "dk-pin";
-    const hold = document.createElement("div");
-    desk.replaceWith(stage);
-    pin.append(desk);
-    stage.append(pin, hold);
-    const clamp01 = (t) => Math.min(Math.max(t, 0), 1);
-    const smooth = (t) => t * t * (3 - 2 * t);
-    // Past where it lands and back, as something set down with a little bounce does.
-    const back = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
-    // Each window's moment: one after the other, then a while with them all there.
-    const FIRST = 0.04, EACH = 0.115, TAKES = 0.13;
-    const size = () => {
-      hold.style.height = `${Math.round(innerHeight * 2.4)}px`;
-      desk.style.width = `${Math.round(Math.min(innerWidth * 0.9, 1240, innerHeight * 0.9 * 1240 / 660))}px`;
-    };
-    const draw = () => {
-      const top = stage.getBoundingClientRect().top + scrollY;
-      const p = clamp01((scrollY - top) / (stage.offsetHeight - innerHeight));
-      let changed = false;
-      wins.forEach((one, i) => {
-        const q = clamp01((p - FIRST - i * EACH) / TAKES);
-        const s = 0.55 + 0.45 * back(q);
-        const turn = (i % 2 ? 1 : -1) * 5 * (1 - smooth(q));
-        one.win.style.transform = q >= 1 ? "" : `translateY(${(1 - smooth(q)) * 70}px) rotate(${turn}deg) scale(${s})`;
-        one.win.style.opacity = String(clamp01(q * 2.5));
-        one.win.style.visibility = q > 0 ? "" : "hidden";
-        const shown = q > 0.5;
-        if (shown !== one.shown) { one.shown = shown; changed = true; }
-      });
-      if (chosen && !chosen.shown) hot(null);
-      else if (changed) play();
-    };
-    let running = false;
-    const tick = () => {
-      if (!near) { running = false; return; }
-      draw();
-      requestAnimationFrame(tick);
-    };
-    new IntersectionObserver(([entry]) => {
-      near = entry.isIntersecting;
-      if (near && !running) { running = true; requestAnimationFrame(tick); }
-      play();
-    }).observe(stage);
-    addEventListener("resize", size);
-    size();
+  let now = -1;
+  const draw = () => {
+    const W = pin.clientWidth, H = innerHeight;
+    const top = stage.getBoundingClientRect().top + scrollY;
+    const p = clamp01((scrollY - top) / (stage.offsetHeight - H));
+    // Each stop holds a moment, then the row slides on to the next.
+    const k = p * (n - 1), at = Math.floor(k), frac = k - at;
+    const pos = Math.min(n - 1, at + smooth(clamp01((frac - 0.3) / 0.7)));
+    wins.forEach((one, i) => {
+      const d = i - pos;
+      // Each as big as the others by area, so a long thin one (the rack) is wide rather than small.
+      const w = Math.min(Math.sqrt(W * 0.6 * H * 0.5 * one.ratio), W * 0.82, H * 0.58 * one.ratio), h = w / one.ratio;
+      // It and the part of its name above it, centred in the room over the words.
+      const cx = W / 2 + d * W * 0.72, cy = (room - one.fit * 0.6 - h) / 2 + one.fit * 0.6 + h / 2;
+      const turn = Math.max(-40, Math.min(40, -d * 30));
+      const scale = 1 - Math.min(Math.abs(d), 1.5) * 0.14;
+      const shown = clamp01(1.4 - Math.abs(d));
+      one.win.style.width = `${w}px`;
+      one.win.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) rotateY(${turn}deg) scale(${scale})`;
+      one.win.style.opacity = String(shown);
+      one.win.style.visibility = shown > 0 ? "" : "hidden";
+      // Its name runs faster than it does, its foot tucked behind the window's top edge.
+      const nx = W / 2 - one.width / 2 + d * W * 1.25;
+      const ny = cy - (h / 2) * scale - one.fit * 0.6;
+      one.name.style.transform = `translate(${nx}px, ${ny}px)`;
+      one.name.style.opacity = String(clamp01(1.2 - Math.abs(d)));
+    });
+    const at0 = Math.round(pos);
+    if (at0 !== now) {
+      now = at0;
+      say.textContent = wins[now].words;
+      count.textContent = `${String(now + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      // The next one's picture comes ahead of it.
+      if (wins[now + 1]) dress(wins[now + 1].video);
+    }
+    say.style.opacity = String(1 - Math.min(1, Math.abs(pos - now) * 4));
+    const one = near && Math.abs(pos - now) < 0.25 ? wins[now] : null;
+    if (one !== playing) play(one);
+  };
+  let running = false;
+  const tick = () => {
+    if (!near) { running = false; return; }
     draw();
-  }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    if (near) for (const { video } of wins.slice(0, 2)) dress(video);
+    if (near && !running) { running = true; requestAnimationFrame(tick); }
+    if (!near) play(null);
+  }, { rootMargin: "400px 0px" }).observe(stage);
+  addEventListener("resize", () => { size(); draw(); });
+  document.fonts.ready.then(() => { size(); draw(); });
+  size();
+  draw();
 }
 
 for (const video of videos) {
@@ -471,7 +489,7 @@ for (const { flow, picks, cards } of galleries) {
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
 const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.show, .desk, .pair, .aside), main.col > section > .cut")]
-  .filter((element) => element.getBoundingClientRect().top > innerHeight && !element.closest(".dk-stage"));
+  .filter((element) => element.getBoundingClientRect().top > innerHeight && !element.closest(".bn-stage"));
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
