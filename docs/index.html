@@ -17,8 +17,8 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
-<script src="site.js?v=9" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="site.js?v=10" defer></script>
 <script src="synth.js?v=8" defer></script>
 <script src="knows.js?v=9" defer></script>
 <script src="strip.js?v=2" defer></script>
@@ -120,6 +120,26 @@
   </div>
 </section>
 
+<section id="core">
+  <div class="drive">
+    <div class="pin">
+      <h2>Write, move, mix.</h2>
+      <div class="show" data-show data-stack data-scroll>
+        <ul class="picks row">
+          <li><button type="button" class="pick" data-clip="more-piano" data-shape="--wide:1400/858;--phone:900/970" data-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two." data-say="Slice, stretch, ghost notes, scale snap and chords stamped in.">Piano roll</button></li>
+          <li><button type="button" class="pick" data-clip="more-automation" data-shape="--wide:1400/1238;--phone:900/1390" data-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve." data-say="Clips for any knob, and modulators that make a control follow a track or a channel's notes.">Automation</button></li>
+          <li><button type="button" class="pick" data-clip="more-mixer" data-shape="--wide:1308/1320;--phone:900/908" data-label="The mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, which is then set to duck to the drums, its meter pumping on the beat." data-say="Sends, groups, VCA, a sidechain on any slot, and delay compensation.">Mixer</button></li>
+          <li><button type="button" class="pick" data-clip="serum" data-shape="--wide:2400/1354;--phone:2384/1532" data-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens." data-say="VST3 and Audio Units, as instruments and in mixer slots, in their own windows. Automation moves their knobs just as it moves ours.">Plugins</button></li>
+        </ul>
+        <figure class="flow-box">
+          <div class="flow" data-flow tabindex="0" aria-roledescription="carousel" aria-label="The piano roll, automation, the mixer and your plugins, one at a time"></div>
+          <figcaption aria-live="polite"><b></b> <span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="stems">
   <div class="head">
     <h2>Pull a sample apart.</h2>
@@ -133,11 +153,7 @@
   <div class="show" data-show data-stack>
     <ul class="picks row">
       <li><button type="button" class="pick" data-clip="more-recording" data-shape="--wide:1400/834;--phone:900/996" data-label="A vocal is recorded over its first take twice more while the song plays. The three takes stack up in one clip, their lanes open below it, and the best part of each is picked out." data-say="Audio and MIDI. Record take after take, then comp the best parts.">Recording</button></li>
-      <li><button type="button" class="pick" data-clip="more-automation" data-shape="--wide:1400/1238;--phone:900/1390" data-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve." data-say="Clips for any knob, and modulators that make a control follow a track or a channel's notes.">Automation</button></li>
-      <li><button type="button" class="pick" data-clip="more-piano" data-shape="--wide:1400/858;--phone:900/970" data-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two." data-say="Slice, stretch, ghost notes, scale snap and chords stamped in.">Piano roll</button></li>
-      <li><button type="button" class="pick" data-clip="more-mixer" data-shape="--wide:1308/1320;--phone:900/908" data-label="The mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, which is then set to duck to the drums, its meter pumping on the beat." data-say="Sends, groups, VCA, a sidechain on any slot, and delay compensation.">Mixer</button></li>
       <li><button type="button" class="pick" data-clip="sampling" data-shape="--wide:2400/864;--phone:1584/1036" data-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays." data-say="Open a sample: it hears the beats and the key, points out the best parts and fits one to your song for a flip.">Sampling</button></li>
-      <li><button type="button" class="pick" data-clip="serum" data-shape="--wide:2400/1354;--phone:2384/1532" data-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens." data-say="VST3 and Audio Units, as instruments and in mixer slots, in their own windows. Automation moves their knobs just as it moves ours.">Plugins</button></li>
       <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found on your Mac.">Notepad</button></li>
       <li><button type="button" class="pick" data-clip="more-export" data-shape="--wide:924/950;--phone:900/926" data-label="The export window: MP3, FLAC and MIDI are added to WAV, stems are switched on, and the export renders and lists the finished files, the song and each mixer track." data-say="WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.">Export</button></li>
       <li><button type="button" class="pick" data-clip="assistant" data-shape="--wide:2400/1148;--phone:806/1360" data-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar." data-say="Your own Claude Code or Codex does the chores. Each change waits for Undo all or Keep all.">Assistant</button></li>
