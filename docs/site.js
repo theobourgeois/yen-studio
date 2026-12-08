@@ -7,15 +7,19 @@
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData === true;
 const phone = matchMedia("(max-width: 640px)");
 
+// What a clip's Play and Pause buttons call it. The effects' are their buttons' names, so they aren't here.
 const NAMES = {
-  assistant: "assistant", song: "playlist", rack: "channel rack", piano: "piano roll", mixer: "mixer", stems: "stems",
-  serum: "Serum", "fx-eq": "Y-EQ", "fx-compressor": "Y-C", "fx-limiter": "Y-L", "fx-reverb": "Y-R", "fx-delay": "Y-Delay",
-  "fx-multiband": "Y-Multiband", "fx-time": "Y-Time", "fx-tune": "Y-Tune", "fx-pan": "Y-Pan", "fx-pitch": "Y-Pitch",
+  hero: "beat-making", assistant: "assistant", song: "playlist", rack: "channel rack", stems: "stems",
+  serum: "plugin", synth: "Y-Synth", strip: "channel strip", sampling: "Sampling",
 };
+const picks = [...document.querySelectorAll(".pick")];
+const nameOf = (clip) => NAMES[clip] ?? picks.find((pick) => pick.dataset.clip === clip)?.textContent ?? "";
 
 // When each poster is in its clip, as `scripts/site-cuts.ts` (`CUTS`, a fraction of the clip) and
 // `scripts/site-effects.ts` (the effects': 0.3 of it, at most 2.5 s) take them. Recut one there, change it here.
-const POSTER_AT = { hero: 0.9, serum: 0.415, rack: 0.7, song: 0.72, stems: 0.8, assistant: 0.93 };
+const POSTER_AT = {
+  hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, strip: 0.85, stems: 0.8, sampling: 0.85, assistant: 0.93,
+};
 const posterSeconds = (video) => {
   const fraction = POSTER_AT[video.dataset.clip];
   return fraction === undefined ? Math.min(video.duration * 0.3, 2.5) : video.duration * fraction;
@@ -47,7 +51,7 @@ function load(video) {
 }
 
 function setLabel(video) {
-  const name = NAMES[video.dataset.clip];
+  const name = nameOf(video.dataset.clip);
   video.toggle.textContent = video.paused ? "Play" : "Pause";
   video.toggle.setAttribute("aria-label", `${video.paused ? "Play" : "Pause"} the ${name} clip`);
 }
@@ -115,9 +119,52 @@ for (const video of videos) {
   seen.observe(video);
 }
 
+// The effects' stage: a pick plays that effect, on a loop. Until someone picks, it moves on to the next effect after one
+// whole loop (from its poster's moment round to it again), through all of them.
+const stage = document.querySelector(".stage-box video");
+if (stage) {
+  const caption = document.querySelector(".stage-box figcaption");
+  let chosen = false;
+  let wrapped = false;
+  let last = 0;
+  const pick = (button, byHand = false) => {
+    if (byHand) chosen = true;
+    for (const other of picks) other.setAttribute("aria-pressed", String(other === button));
+    caption.querySelector("b").textContent = button.textContent;
+    caption.querySelector("span").textContent = button.dataset.say;
+    stage.setAttribute("aria-label", button.dataset.label);
+    if (stage.dataset.clip === button.dataset.clip) return;
+    stage.dataset.clip = button.dataset.clip;
+    wrapped = false;
+    last = 0;
+    stage.classList.remove("shown");
+    stage.removeAttribute("poster");
+    if (stage.getAttribute("src")) {
+      stage.removeAttribute("src");
+      stage.load();
+    }
+    dress(stage);
+    setLabel(stage);
+    if (byHand) stage.stopped = false;
+    if (stage.onScreen && !stage.stopped) {
+      load(stage);
+      stage.play().catch(() => undefined);
+    }
+  };
+  for (const button of picks) button.addEventListener("click", () => pick(button, true));
+  stage.addEventListener("timeupdate", () => {
+    const now = stage.currentTime;
+    if (now < last) wrapped = true;
+    last = now;
+    if (chosen || !wrapped || now < posterSeconds(stage)) return;
+    pick(picks[(picks.findIndex((p) => p.dataset.clip === stage.dataset.clip) + 1) % picks.length]);
+  });
+  pick(picks.find((p) => p.dataset.clip === stage.dataset.clip) ?? picks[0]);
+}
+
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
-const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .more > div, .fx figure), main.col > section > .cut")]
+const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .more > div, .show, .pair, .aside), main.col > section > .cut")]
   .filter((element) => !element.matches(".head h2") && element.getBoundingClientRect().top > innerHeight);
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {

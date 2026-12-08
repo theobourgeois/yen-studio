@@ -64,10 +64,11 @@ for (const file of fs.readdirSync(path.join(here, "pages"))) {
 
 const shots = JSON.parse(fs.readFileSync(path.join(here, "shots.json"), "utf8"));
 const landing = fs.readFileSync(path.join(site, "index.html"), "utf8");
-/** The landing page's clips by name: their shapes and what they show. */
-const clips = new Map(
-  [...landing.matchAll(/<video class="clip" data-clip="([^"]+)" style="([^"]+)"[^>]*aria-label="([^"]+)"/g)].map(([, name, style, label]) => [name, { style, label }]),
-);
+/** The landing page's clips by name: their shapes and what they show. The effects' are on their buttons, which share one stage. */
+const clips = new Map([
+  ...[...landing.matchAll(/<video class="clip" data-clip="([^"]+)" style="([^"]+)"[^>]*aria-label="([^"]+)"/g)].map(([, name, style, label]) => [name, { style, label }]),
+  ...[...landing.matchAll(/class="pick" data-clip="([^"]+)" data-shape="([^"]+)" data-label="([^"]+)"/g)].map(([, name, style, label]) => [name, { style, label }]),
+]);
 
 /** Where a page is from another: every page is a folder, the home page the docs' own. */
 const href = (slug) => (slug === "index" ? "./" : `${slug}/`);
