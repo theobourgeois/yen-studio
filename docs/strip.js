@@ -3,7 +3,7 @@
 // Then it all folds back into the window. Wide screens only; phones and reduced motion keep the clip.
 // Uses site.js's globals (root, still).
 (() => {
-  const section = document.querySelector("#knows");
+  const section = document.querySelector("#strip");
   const pair = section?.querySelector(".pair");
   if (!pair || still || matchMedia("(max-width: 900px)").matches) return;
   const cut = pair.querySelector(".cut"); cut.querySelector("video")?.pause(); cut.remove();
