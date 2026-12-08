@@ -1,19 +1,19 @@
 # Yen Studio
 
-Prompting won't make your song good. You will.
+Open your FL projects. Finish them here.
 
-A free DAW for Mac, for people who came up on FL Studio: patterns, a playlist, a piano roll and a mixer, every VST3 and AU you own, and an assistant for the setup work if you want one.
+A free, native DAW for Mac. It opens your `.flp` files, works the way FL Studio taught you (patterns, a channel rack, a playlist, a piano roll and a mixer), and comes with 21 effects and a wavetable synth, so a track goes from the first loop to the master without buying a plugin. Your own VST3 and AU plugins work too. No account.
 
 **It's pre-alpha.** Expect bugs and missing features, and keep copies of songs you care about.
 
 **[Website](https://theobourgeois.github.io/yen-studio/) · [Download for Mac](https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg) · [Report a problem](https://github.com/theobourgeois/yen-studio/issues/new/choose)**
 
-![Yen Studio's mixer, with Y-EQ open](docs/clips/mixer-wide.webp)
+![Yen Studio making a beat](docs/clips/hero-wide.webp)
 
 ## What you need
 
 - A Mac with Apple Silicon (M1 or later), on macOS 14 or later. Windows and Intel Macs aren't ready yet.
-- For the assistant, your own [Claude Code](https://claude.com/product/claude-code) or [Codex](https://openai.com/codex/), installed and signed in. Everything else works without either.
+- For the optional assistant, your own [Claude Code](https://claude.com/product/claude-code) or [Codex](https://openai.com/codex/), installed and signed in. Everything else works without either.
 
 ## Install
 

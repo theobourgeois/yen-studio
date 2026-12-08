@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yen Studio: a free DAW for Mac</title>
-<meta name="description" content="Prompting won't make your song good. You will. Yen Studio is a free DAW for Mac, in pre-alpha, for people who came up on FL Studio: channel rack, piano roll, playlist, mixer, and your VST3 and AU plugins.">
+<title>Yen Studio: a free DAW for Mac that opens your FL projects</title>
+<meta name="description" content="Yen Studio is a free, native DAW for Mac, in pre-alpha. It opens your .flp files and comes with 21 effects and a wavetable synth built in: channel rack, piano roll, playlist and mixer, the way you already work.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yen Studio">
-<meta property="og:description" content="Prompting won't make your song good. You will. A free DAW for Mac, in pre-alpha.">
+<meta property="og:title" content="Yen Studio: open your FL projects, finish them here">
+<meta property="og:description" content="A free, native DAW for Mac. Opens your .flp files, with 21 effects and a wavetable synth built in.">
 <meta property="og:url" content="https://theobourgeois.github.io/yen-studio/">
 <meta property="og:image" content="https://theobourgeois.github.io/yen-studio/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,88 +31,130 @@
 
 <main class="col">
 
-<h1 class="headline">Prompting <br class="p">won't <br class="d">make <br class="p">your song <br class="p d">good. <br class="p">You will.</h1>
+<h1 class="headline">Open your <br class="p">FL <br class="d">projects. <br class="p">Finish <br class="p">them here.</h1>
 <div class="line">
   <div class="say">
-    <p>A free DAW for Mac, for people who came up on FL Studio and already know where everything is. No account. Apple Silicon, macOS 14 or later. Windows isn't ready yet.</p>
-    <p><b>It's pre-alpha.</b> Expect bugs and missing features, and keep copies of songs you care about.</p>
+    <p>A free, native DAW for Mac. It opens your .flp files, and it comes with 21 effects and a wavetable synth, so a track goes from the first loop to the master without buying a plugin.</p>
+    <p class="fine"><b>It's pre-alpha:</b> expect bugs and missing pieces, and keep copies of songs you care about. Apple Silicon, macOS 14 or later; Windows isn't ready yet. No account.</p>
   </div>
   <a class="button" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
 </div>
-<div class="cut"><video class="clip" data-clip="hero" style="--wide:2400/1350;--phone:1728/1458" muted playsinline loop preload="none" aria-label="A melody is drawn in an empty piano roll, with a slip or two fixed along the way. It's copied along the playlist, the 808 and drums are cut away before a drop, and the song plays through it."></video></div>
+<div class="cut"><video class="clip" data-clip="hero" style="--wide:2400/1350;--phone:1900/1102" muted playsinline loop preload="none" aria-label="A melody is drawn in an empty piano roll, with a slip or two fixed along the way. It's copied along the playlist, the 808 and drums are cut away before a drop, and the song plays through it."></video></div>
+
+<section id="effects">
+  <div class="head">
+    <h2>21 effects, built in.</h2>
+    <p>The ones you reach for on every song, and a few you've never had. Each opens in its own window, and every knob on them automates.</p>
+  </div>
+  <div class="show" data-show>
+    <div class="picks">
+      <div class="group">
+        <h3>Vocals and mixing</h3>
+        <ul>
+          <li><button type="button" class="pick" data-clip="fx-vocal" data-shape="--wide:1400/834;--phone:900/536" data-label="Y-Vocal on a vocal: its meters move as the Clarity knob is turned up and back." data-say="A vocal's base mix in one slot: EQ, compression, de-essing and level. Say lead, double or ad-lib, and Listen sets it against your beat.">Y-Vocal</button></li>
+          <li><button type="button" class="pick" data-clip="fx-tune" data-shape="--wide:1400/862;--phone:900/554" data-label="Y-Tune on a vocal: the pitch heard is drawn on the graph, and the retune speed is turned and back." data-say="Pitch correction with a live pitch graph. It can detect the key.">Y-Tune</button></li>
+          <li><button type="button" class="pick" data-clip="fx-eq" data-shape="--wide:1400/784;--phone:900/504" data-label="Y-EQ on a beat: the analyser moves under the bands, and a band is dragged along the curve and back." data-say="Drag bands right on the curve, over a live analyser. Any band can go dynamic.">Y-EQ</button></li>
+          <li><button type="button" class="pick" data-clip="fx-compressor" data-shape="--wide:1400/808;--phone:900/520" data-label="Y-C on a beat: the level and gain reduction scroll by, and the threshold is turned down and back up." data-say="A compressor that shows its curve and the gain moving. Key it from any track.">Y-C</button></li>
+          <li><button type="button" class="pick" data-clip="fx-deesser" data-shape="--wide:1400/834;--phone:900/536" data-label="Y-DS on a vocal: the S's it catches show as they pass, and the threshold is turned down and back." data-say="A de-esser that shows the S's it catches, and turns down only those.">Y-DS</button></li>
+          <li><button type="button" class="pick" data-clip="fx-limiter" data-shape="--wide:1400/862;--phone:900/554" data-label="Y-L on a beat: the level and gain reduction scroll by beside the loudness meters, and the gain is turned up and back." data-say="A limiter with true peak, a clip stage and loudness meters for each target.">Y-L</button></li>
+          <li><button type="button" class="pick" data-clip="fx-clipper" data-shape="--wide:1400/794;--phone:900/510" data-label="Y-Clip on a beat: the wave is drawn as it's cut, and the push is turned up and back." data-say="A clipper in five shapes, drawn as it cuts. Match level keeps the loudness where it was, and never pumps.">Y-Clip</button></li>
+          <li><button type="button" class="pick" data-clip="fx-gate" data-shape="--wide:1400/896;--phone:900/576" data-label="Y-Gate on a vocal: it shuts between the lines, and the threshold is turned up and back." data-say="A gate, expander and ducker in five styles, keyed from its own sound or any track.">Y-Gate</button></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Space, colour and motion</h3>
+        <ul>
+          <li><button type="button" class="pick" data-clip="fx-reverb" data-shape="--wide:1400/806;--phone:900/518" data-label="Y-R on a beat: the decay drawn across frequency stretches as the decay knob is turned up and back." data-say="A reverb with six modes and three eras, and a decay you shape across the bands.">Y-R</button></li>
+          <li><button type="button" class="pick" data-clip="fx-delay" data-shape="--wide:1400/648;--phone:900/416" data-label="Y-Delay on a beat, set to a rhythm echo: its taps move as the rhythm knob is turned and back." data-say="Analog and tape echo in many styles: single, dual, ping-pong or rhythm.">Y-Delay</button></li>
+          <li><button type="button" class="pick" data-clip="fx-saturation" data-shape="--wide:1400/812;--phone:900/522" data-label="Y-Sat on a beat: the drive is turned up and back." data-say="Saturation in five styles, from warm to wrecked, with filters before and after the drive.">Y-Sat</button></li>
+          <li><button type="button" class="pick" data-clip="fx-multiband" data-shape="--wide:1400/1092;--phone:900/702" data-label="Y-Multiband on a beat: each band's meter moves, and the depth is turned down and back." data-say="Upward and downward compression on three bands.">Y-Multiband</button></li>
+          <li><button type="button" class="pick" data-clip="fx-wide" data-shape="--wide:1120/1000;--phone:900/804" data-label="Y-Wide on a beat: the mid and side spectra and the correlation move, and the width is narrowed and widened again." data-say="Widen a sound band by band and keep the lows mono, or double it into a stereo pair.">Y-Wide</button></li>
+          <li><button type="button" class="pick" data-clip="fx-chorus" data-shape="--wide:1400/694;--phone:900/446" data-label="Y-Chorus on a beat: its sweep is drawn as it moves, and the depth is turned up and back." data-say="Y-Synth's chorus on any track, its sweep drawn as it moves.">Y-Chorus</button></li>
+          <li><button type="button" class="pick" data-clip="fx-phaser" data-shape="--wide:1400/754;--phone:900/484" data-label="Y-Phaser on a beat: its notches sweep, and the feedback is turned up and back." data-say="Y-Synth's phaser on any track: notches swept through the sound.">Y-Phaser</button></li>
+          <li><button type="button" class="pick" data-clip="fx-flanger" data-shape="--wide:1400/944;--phone:900/606" data-label="Y-Flanger on a beat: its sweep moves in time, and the feedback is turned up and back." data-say="Y-Synth's flanger on any track, in time with the song.">Y-Flanger</button></li>
+          <li><button type="button" class="pick" data-clip="fx-pan" data-shape="--wide:1400/1024;--phone:900/658" data-label="Y-Pan on a beat: the meter swings across the stereo field, and the rate is turned up and back." data-say="Moves a sound across the stereo field, on patterns or an LFO.">Y-Pan</button></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Creative and strange</h3>
+        <ul>
+          <li><button type="button" class="pick" data-clip="fx-time" data-shape="--wide:1400/950;--phone:900/610" data-label="Y-Time on a beat: its envelope plays in time with the song, a repeat, then a scratch over it, then the repeat again." data-say="Repeats, gates and tape stops as envelopes you draw, in time with the song.">Y-Time</button></li>
+          <li><button type="button" class="pick" data-clip="fx-pitch" data-shape="--wide:1400/954;--phone:900/614" data-label="Y-Pitch: the pitch wheel above its keyboard is dragged round a quarter turn and back." data-say="Two wheels, pitch and timbre, that swing back with gravity and inertia. Play them from the keys or MIDI.">Y-Pitch</button></li>
+          <li><button type="button" class="pick" data-clip="fx-dive" data-shape="--wide:1400/826;--phone:900/530" data-label="Y-Dive on a beat: Underwater is picked, and its lever is pulled down into it and springs back." data-say="Dive a sound into a place: underwater, next door, an AM radio, a tin can. One lever, and it can move by itself.">Y-Dive</button></li>
+          <li><button type="button" class="pick" data-clip="fx-mutant" data-shape="--wide:1400/830;--phone:900/534" data-label="Y-Mutant on a beat: a roll moves it to a new sound on its map, and Undo takes it back." data-say="Strange effects from a map of sounds. Describe one, roll to its neighbours, keep the ones you like.">Y-Mutant</button></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="stage-box">
+      <div class="cut"><video class="clip" data-clip="fx-vocal" muted playsinline loop preload="none" aria-label="Y-Vocal on a vocal: its meters move as the Clarity knob is turned up and back."></video></div>
+      <figcaption aria-live="polite"><b>Y-Vocal</b> <span>A vocal's base mix in one slot: EQ, compression, de-essing and level. Say lead, double or ad-lib, and Listen sets it against your beat.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="synth">
+  <div class="head">
+    <h2>Y-Synth, a wavetable synth.</h2>
+    <p>Its Play page puts your sound in the middle of a map, with six versions of it around: drag between them, then turn five feel knobs. Drop in a file or hum a line, and it comes back as a patch. Underneath are the wavetables and filters; drag an envelope, an LFO or a macro onto any knob, and stack its effects in a rack.</p>
+  </div>
+  <div class="cut"><video class="clip" data-clip="synth" style="--wide:1344/982;--phone:1344/982" muted playsinline loop preload="none" aria-label="Y-Synth's Play page: six versions of its sound sit around it on a map and the puck is dragged between them, then its feel knobs turn. On its Voice page the wavetable's position and the filter are turned."></video></div>
+</section>
 
 <section id="knows">
   <div class="head">
     <h2>You already know how this works.</h2>
-    <p>Channel rack, piano roll, playlist and mixer, laid out the way you'd expect. Left-click adds. Right-click deletes. New songs start with a kit, so you can click in a beat right away.</p>
+    <p>Channel rack, piano roll, playlist and mixer, where you'd expect them. Left-click adds, right-click deletes. Open an .flp and its patterns, playlist, mixer and samples come over; anything that can't is listed.</p>
   </div>
-  <div class="cut"><video class="clip" data-clip="rack" style="--wide:2342/506;--phone:1358/506" muted playsinline loop preload="none" aria-label="Steps are clicked on and off in the channel rack's kick, clap and hat."></video></div>
-  <div class="cut"><video class="clip" data-clip="song" style="--wide:2400/982;--phone:1210/1216" muted playsinline loop preload="none" aria-label="Patterns are painted onto the playlist's tracks while the song plays."></video></div>
-</section>
-
-<section id="plugins">
-  <div class="head">
-    <h2>Your plugins. Your presets.</h2>
-    <p>VST3 and Audio Units load as instruments and in mixer slots, in their own windows. Any knob on them automates or follows a modulator.</p>
+  <div class="cut"><video class="clip" data-clip="rack" style="--wide:2400/422;--phone:1670/506" muted playsinline loop preload="none" aria-label="Steps are clicked on and off in the channel rack's kick, clap and hat."></video></div>
+  <div class="cut"><video class="clip" data-clip="song" style="--wide:2400/920;--phone:1210/956" muted playsinline loop preload="none" aria-label="Patterns are painted onto the playlist's tracks while the song plays."></video></div>
+  <div class="pair">
+    <div class="say">
+      <h3>A channel strip for every sound.</h3>
+      <p>Each sound gets its own insert, and its strip holds its effects, 11 note effects (arps, chords, echoes, harmonies, scale lock and more) and splits: by band, parallel, mid and side, left and right, or hits.</p>
+    </div>
+    <div class="cut"><video class="clip" data-clip="strip" style="--wide:2400/1162;--phone:1844/1086" muted playsinline loop preload="none" aria-label="Chords is picked in the channel rack and its strip fills in below. A Chord note effect is added, a split by band puts Y-Sat on the mids only, and the pattern plays."></video></div>
   </div>
-  <div class="cut"><video class="clip" data-clip="serum" style="--wide:2400/1354;--phone:2384/1532" muted playsinline loop preload="none" aria-label="Serum 2 opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens."></video></div>
-</section>
-
-<section id="effects">
-  <div class="head">
-    <h2>And ours, built in.</h2>
-    <p>Each has a window of its own, and every knob on them automates too.</p>
-  </div>
-  <div class="fx">
-    <div class="fx-row">
-      <figure style="--r:1.716"><div class="cut"><video class="clip" data-clip="fx-eq" style="--wide:1400/816;--phone:900/524" muted playsinline loop preload="none" aria-label="Y-EQ on a beat: the analyser moves under three bands, and the middle one is dragged down the curve and back."></video></div><figcaption><b>Y-EQ</b> Drag bands right on the curve, over a live analyser. Any band can go dynamic.</figcaption></figure>
-      <figure style="--r:1.471"><div class="cut"><video class="clip" data-clip="fx-compressor" style="--wide:1400/952;--phone:900/612" muted playsinline loop preload="none" aria-label="Y-C on a beat: the level and gain reduction scroll by, and the threshold is turned down and back up."></video></div><figcaption><b>Y-C</b> A compressor that shows its curve and the gain moving. Key it from any track.</figcaption></figure>
-    </div>
-    <div class="fx-row">
-      <figure style="--r:1.683"><div class="cut"><video class="clip" data-clip="fx-limiter" style="--wide:1400/832;--phone:900/536" muted playsinline loop preload="none" aria-label="Y-L on a beat: the level and gain reduction scroll by beside the loudness meters, and the gain is turned up and back."></video></div><figcaption><b>Y-L</b> A limiter with true peak, a clip stage and loudness meters.</figcaption></figure>
-      <figure style="--r:1.759"><div class="cut"><video class="clip" data-clip="fx-reverb" style="--wide:1400/796;--phone:900/512" muted playsinline loop preload="none" aria-label="Y-R on a beat: the decay drawn across frequency stretches as the decay knob is turned up and back."></video></div><figcaption><b>Y-R</b> A reverb with six modes and three eras, and a decay you shape across the bands.</figcaption></figure>
-    </div>
-    <div class="fx-row">
-      <figure style="--r:2.509"><div class="cut"><video class="clip" data-clip="fx-delay" style="--wide:1400/558;--phone:900/358" muted playsinline loop preload="none" aria-label="Y-Delay on a beat, set to a rhythm echo: its taps move as the rhythm knob is turned and back."></video></div><figcaption><b>Y-Delay</b> Analog and tape echo in many styles: single, dual, ping-pong or rhythm.</figcaption></figure>
-      <figure style="--r:1.167"><div class="cut"><video class="clip" data-clip="fx-multiband" style="--wide:840/720;--phone:840/720" muted playsinline loop preload="none" aria-label="Y-Multiband on a beat: each band's meter moves, and the depth is turned down and back."></video></div><figcaption><b>Y-Multiband</b> Upward and downward compression on three bands.</figcaption></figure>
-    </div>
-    <div class="fx-row">
-      <figure style="--r:1.675"><div class="cut"><video class="clip" data-clip="fx-time" style="--wide:1400/836;--phone:900/536" muted playsinline loop preload="none" aria-label="Y-Time on a beat: its envelope plays in time with the song as the preset changes to a bar scratch and back."></video></div><figcaption><b>Y-Time</b> Repeats, gates and tape stops as envelopes you draw, in time with the song.</figcaption></figure>
-      <figure style="--r:1.471"><div class="cut"><video class="clip" data-clip="fx-tune" style="--wide:1400/952;--phone:900/612" muted playsinline loop preload="none" aria-label="Y-Tune on a vocal: the pitch heard is drawn on the graph, and the retune speed is turned and back."></video></div><figcaption><b>Y-Tune</b> Pitch correction with a live pitch graph. It can detect the key.</figcaption></figure>
-    </div>
-    <div class="fx-row">
-      <figure style="--r:3.627"><div class="cut"><video class="clip" data-clip="fx-pan" style="--wide:1400/386;--phone:900/248" muted playsinline loop preload="none" aria-label="Y-Pan on a beat: the meter swings across the stereo field, and the rate is turned up and back."></video></div><figcaption><b>Y-Pan</b> Moves a sound across the stereo field, on patterns or an LFO.</figcaption></figure>
-      <figure style="--r:1.377"><div class="cut"><video class="clip" data-clip="fx-pitch" style="--wide:1256/912;--phone:900/654" muted playsinline loop preload="none" aria-label="Y-Pitch: the pitch wheel above its keyboard is dragged round a quarter turn and back."></video></div><figcaption><b>Y-Pitch</b> Two wheels, pitch and timbre, that swing back with gravity and inertia. Play them from the keys or MIDI.</figcaption></figure>
-    </div>
-  </div>
+  <dl class="more two">
+    <div><dt>Shuffle</dt><dd>Add your sample folders, and one click swaps a drum for another from them, near your kit's sound or far from it.</dd></div>
+    <div><dt>Ready to play</dt><dd>A new song starts with a kit in the rack, so you can click in a beat right away. Five starter instruments are a menu away.</dd></div>
+    <!-- A slot for the signature sound pack, once it ships with the app: say how many sounds, and only then. -->
+  </dl>
 </section>
 
 <section id="stems">
   <div class="head">
     <h2>Pull a sample apart.</h2>
-    <p>Extract vocals, drums, bass, guitar and piano, or turn a clip into notes. It runs on your Mac and nothing gets uploaded. The models download once, the first time you say yes.</p>
+    <p>Separate vocals, drums, bass, guitar and piano, or turn a clip into notes. Open a sample in Sampling: it hears the beats and the key, points out the best parts, fits one to your song's tempo and key, and you drag it into a flip. It all runs on your Mac; the models download once, the first time you say yes.</p>
   </div>
-  <div class="cut"><video class="clip" data-clip="stems" style="--wide:2400/1200;--phone:1268/1216" muted playsinline loop preload="none" aria-label="A clip is split, and its drums, bass and the rest appear on the tracks below it."></video></div>
+  <div class="cut"><video class="clip" data-clip="stems" style="--wide:2400/900;--phone:1268/940" muted playsinline loop preload="none" aria-label="A clip is split, and its drums, bass and the rest appear on the tracks below it."></video></div>
+  <div class="cut"><video class="clip" data-clip="sampling" style="--wide:2400/864;--phone:1584/1036" muted playsinline loop preload="none" aria-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays."></video></div>
 </section>
 
-<section id="assistant">
+<section id="plugins">
   <div class="head">
-    <h2>Make it route your channels.</h2>
-    <p>Don't ask the assistant to write your song. Ask it to put every channel on an insert, fill your slots, duck the chords to the kick. It's your own <a href="https://claude.com/product/claude-code">Claude Code</a> or <a href="https://openai.com/codex/">Codex</a>, and every change waits for Undo all or Keep all. Everything else works without it.</p>
+    <h2>Your plugins too.</h2>
+    <p>VST3 and Audio Units load as instruments and in mixer slots, in their own windows. Automation and modulators move their knobs just as they move ours.</p>
   </div>
-  <div class="cut"><video class="clip" data-clip="assistant" style="--wide:2400/1148;--phone:806/1360" muted playsinline loop preload="none" aria-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar."></video></div>
+  <div class="cut"><video class="clip" data-clip="serum" style="--wide:2400/1354;--phone:2384/1532" muted playsinline loop preload="none" aria-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens."></video></div>
 </section>
 
 <section id="more">
   <h2>Also in there.</h2>
   <dl class="more">
-    <div><dt>Patterns</dt><dd>Steps, a graph editor and swing.</dd></div>
-    <div><dt>Piano roll</dt><dd>Slice, stretch, ghost notes, scale snap and Stamp chords.</dd></div>
-    <div><dt>Mixer</dt><dd>Sends, groups, VCA, a sidechain on any slot, and delay compensation.</dd></div>
+    <div><dt>Recording</dt><dd>Audio and MIDI. Record take after take, then comp the best parts.</dd></div>
     <div><dt>Automation</dt><dd>Clips for any knob, and modulators that make a control follow a track or a channel's notes.</dd></div>
-    <div><dt>Recording</dt><dd>Audio and MIDI.</dd></div>
-    <div><dt>Your files</dt><dd>Export WAV, MP3, FLAC, MIDI or stems. A .yen file holds your song and its samples, on your disk.</dd></div>
+    <div><dt>Piano roll</dt><dd>Slice, stretch, ghost notes, scale snap and chords stamped in.</dd></div>
+    <div><dt>Mixer</dt><dd>Sends, groups, VCA, a sidechain on any slot, and delay compensation.</dd></div>
+    <div><dt>Notepad</dt><dd>Lyrics beside the song, with rhymes found on your Mac.</dd></div>
+    <div><dt>Export</dt><dd>WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.</dd></div>
   </dl>
+  <div class="aside">
+    <div class="say">
+      <h3>A helper, if you want one.</h3>
+      <p>Your own <a href="https://claude.com/product/claude-code">Claude Code</a> or <a href="https://openai.com/codex/">Codex</a> can do the chores: put every channel on an insert, fill the slots, duck the chords to the kick. Each change waits for Undo all or Keep all. Nothing else needs it.</p>
+    </div>
+    <div class="cut"><video class="clip" data-clip="assistant" style="--wide:2400/1148;--phone:806/1360" muted playsinline loop preload="none" aria-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar."></video></div>
+  </div>
 </section>
 
 </main>
@@ -128,8 +170,8 @@
       <a href="notices.txt">Licences</a>
     </nav>
     <div class="small">
-      <p>The clips and pictures are from the app itself, on a demo song and a test recording, without sound. The assistant's runs five times as fast during its turn, and the wait for stems is cut. The pointer is drawn on: the one the app shows at that spot, and the arrow over Serum. The meters and analysers come from a stand-in for the audio engine, except in the Serum clip and the effects', which run on the real one with the song turned down to nothing and their knobs moved by a script. The effects play a beat, and Y-Tune a sung vocal.</p>
-      <p>FL Studio is a trademark of Image-Line. Serum is a trademark of Xfer Records. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc. Other names belong to their owners.</p>
+      <p>The clips are from the app itself, on a demo song, a test beat and a test vocal, without sound. The assistant's runs five times as fast during its turn, and the wait for stems is cut. The pointer is drawn on: the one the app shows at that spot. The meters and analysers come from a stand-in for the audio engine, except in the effects' clips and the third-party synth's, which run on the real one with the song turned down to nothing and their knobs moved by a script.</p>
+      <p>Yen Studio isn't made by or affiliated with Image-Line. FL Studio is a trademark of Image-Line. Serum is a trademark of Xfer Records. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc. Claude Code is a trademark of Anthropic. Codex is a trademark of OpenAI. Other names belong to their owners.</p>
     </div>
   </div>
 </footer>
