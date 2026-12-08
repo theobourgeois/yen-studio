@@ -18,7 +18,7 @@
   const css = document.createElement("style");
   css.textContent = `
     .st-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
-    .st-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 2000px; perspective-origin: 50% 38%; }
+    .st-pin { position: absolute; inset: 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 56px); perspective: 2000px; perspective-origin: 50% 38%; }
     .st-world { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
     .st-world > * { position: absolute; }
     .st-base { inset: 0; background: url(${UI}) 0 0 / ${W}px ${H * 2}px; border-radius: 12px; box-shadow: 0 50px 120px -20px rgba(8, 3, 32, .8), 0 0 0 1px rgba(255,255,255,.08); }
@@ -55,8 +55,11 @@
   const place = (e, r) => Object.assign(e.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
 
   const stage = document.createElement("div"); stage.className = "st-stage";
-  const pin = el("st-pin", stage), hold = el("", stage), world = el("st-world", pin);
+  // The heading stays at the top of the stuck screen; the window plays in the room under it.
+  const box = el("pin-box", stage); box.dataset.pin = "";
+  const pin = el("st-pin", box), hold = el("", stage), world = el("st-world", pin);
   cut.replaceWith(stage);
+  const head = section.querySelector(".head"); head.classList.add("pin-head"); box.prepend(head);
   el("st-base", world);
   const after = el("st-base st-after", world);
   const dim = el("st-dim", world);
@@ -82,8 +85,16 @@
 
   let near = false, running = false;
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !running) { running = true; requestAnimationFrame(tick); } }, { rootMargin: "200px 0px" }).observe(stage);
-  const size = () => { hold.style.height = `${Math.round(innerHeight * 5.5)}px`; };
-  addEventListener("resize", size); size();
+  // Where the heading ends on the stuck screen, and the room left under it.
+  let under = 0, room = innerHeight;
+  const size = () => {
+    hold.style.height = `${Math.round(innerHeight * 5.5)}px`;
+    under = head.offsetTop + head.offsetHeight + 20; room = innerHeight - under;
+    // The scene plays under the heading, fading out as it reaches it, so what rises goes behind it.
+    pin.style.top = `${under}px`;
+    pin.style.perspectiveOrigin = `50% ${Math.round(room * 0.38)}px`;
+  };
+  addEventListener("resize", size); new ResizeObserver(size).observe(head); size();
 
   function tick() {
     if (!near) { running = false; return; }
@@ -97,17 +108,17 @@
   const PEEL0 = 0.46, PEEL = 0.07, DROP0 = 0.7, DROP = 0.045;
 
   function draw(p) {
-    const vw = innerWidth, vh = innerHeight;
+    const vw = innerWidth;
     // The camera: the whole window, closer on the clip while the pointer works, then down onto it as the window lies
     // back, then out again.
     const out = span(p, 0.86, 0.97);
     const hero = span(p, 0, 0.1), near_ = span(p, 0.06, 0.14) * (1 - out), lie = span(p, 0.32, 0.44) * (1 - out);
-    const fit = Math.min(vw * 0.86 / W, vh * 0.8 / H);
-    const work = Math.min(vw * 0.8 / 1000, vh * 0.92 / 860), close = Math.min(vw * 0.8 / (CW + 200), vh * 1.05 / 900);
+    const fit = Math.min(vw * 0.86 / W, room * 0.86 / H);
+    const work = Math.min(vw * 0.8 / 1000, room * 0.94 / 860), close = Math.min(vw * 0.8 / (CW + 200), room * 1.1 / 900);
     const k = mix(mix(fit, work, near_), close, lie);
     const rx = mix(16, 0, hero) + 52 * lie, ry = mix(-12, 0, hero);
     const fx = mix(mix(W / 2, 770, near_), CX + CW / 2 - 60, lie), fy = mix(mix(H / 2, 480, near_), 400, lie);
-    world.style.transform = `translate3d(${vw / 2}px, ${vh * mix(0.5, 0.68, lie)}px, 0) scale(${k}) rotateY(${ry}deg) rotateX(${rx}deg) translate3d(${-fx}px, ${-fy}px, 0)`;
+    world.style.transform = `translate3d(${vw / 2}px, ${room * mix(0.5, 0.68, lie)}px, 0) scale(${k}) rotateY(${ry}deg) rotateX(${rx}deg) translate3d(${-fx}px, ${-fy}px, 0)`;
     dim.style.opacity = String(0.55 * lie);
 
     // The pointer: in to the clip's corner, a click (the menu), down to Extract stems…, a click (the window), over to

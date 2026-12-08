@@ -428,18 +428,22 @@ for (const element of rising) {
 }
 
 // Each section's heading comes out from behind what's above it: tucked up under it, small and soft, it slides down
-// and forward with the scroll, so one part of the page grows out of the last. Tied to the scroll, both ways.
-if (!still) {
-  const heads = [...document.querySelectorAll("main.col > section > :is(.head, h2)")].map((element) => ({ element, top: 0, tuck: 0 }));
+// and forward with the scroll, so one part of the page grows out of the last. Tied to the scroll, both ways. A scene's
+// heading rides at the top of its pinned screen (`.pin-head`, put there by its script, so this waits for them).
+if (!still) addEventListener("DOMContentLoaded", () => {
+  const heads = [...document.querySelectorAll("main.col > section > :is(.head, h2), main.col > section [data-pin] > .pin-head")]
+    .map((element) => ({ element, top: 0, tuck: 0 }));
   const ease = (t) => t * t * (3 - 2 * t);
   const measure = () => {
     for (const head of heads) {
       const { element } = head;
       element.style.transform = "";
       const box = element.getBoundingClientRect();
-      head.top = box.top + scrollY;
+      // A pinned heading's place on the page is where its screen starts, wherever the screen is stuck now.
+      const pin = element.closest("[data-pin]");
+      head.top = pin ? pin.parentElement.getBoundingClientRect().top + scrollY + element.offsetTop : box.top + scrollY;
       // Up to the bottom of what's above, then half its own height further: it starts half hidden behind it.
-      let above = element.previousElementSibling ?? element.parentElement.previousElementSibling;
+      let above = element.previousElementSibling ?? element.closest("section").previousElementSibling;
       while (above?.lastElementChild && above.matches("section")) above = above.lastElementChild;
       const bottom = above ? above.getBoundingClientRect().bottom + scrollY : head.top;
       head.tuck = Math.min(Math.max(head.top - bottom, 0) + box.height * 0.5, innerHeight * 0.42);
@@ -462,7 +466,7 @@ if (!still) {
   addEventListener("scroll", () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(place); }, { passive: true });
   new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);
   measure();
-}
+});
 
 // A window narrowed past the line, or a phone turned: the clips it has already loaded change to that shape's cut.
 phone.addEventListener("change", () => {
