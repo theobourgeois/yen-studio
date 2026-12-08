@@ -147,25 +147,22 @@ const galleries = [...document.querySelectorAll("[data-show]")].map((show) => {
 const videos = [...document.querySelectorAll("video[data-clip]")];
 
 // "Everything you already know": FL's windows, each with its name and what it does. On a wide screen they're one row
-// the page's scroll slides along, a window at a time in the middle, turned in 3D as it comes and goes, its name huge
-// behind it and moving faster than it does. The one in the middle plays. A phone, or someone who asked for less
-// motion, gets them as a list, each under its name and words, playing as any clip does.
+// held on the screen, a window at a time in the middle under its name in big type, turned in 3D as it comes and goes.
+// A flick of the wheel moves one window, however hard: the row moves on its own clock, so it's quick and never skips.
+// The one in the middle plays. A phone, or someone who asked for less motion, gets them as a list, each under its
+// name and words, playing as any clip does.
 const desk = document.querySelector("[data-desk]");
 if (desk && !still && matchMedia("(min-width: 901px)").matches) {
   const clamp01 = (t) => Math.min(Math.max(t, 0), 1);
-  const smooth = (t) => t * t * (3 - 2 * t);
   const stage = document.createElement("div");
   stage.className = "bn-stage";
   const pin = document.createElement("div");
   pin.className = "bn-pin";
   const say = document.createElement("p");
   say.className = "bn-say";
-  const count = document.createElement("p");
-  count.className = "bn-count";
-  count.setAttribute("aria-hidden", "true");
   desk.replaceWith(stage);
   desk.classList.add("bn");
-  pin.append(desk, say, count);
+  pin.append(desk, say);
   stage.append(pin);
   const wins = [...desk.querySelectorAll(".win")].map((win) => {
     const video = win.querySelector("video");
@@ -182,18 +179,32 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
   let near = false;
   let playing = null;
   let room = 0;
+  let band = 0;
+  let gap = 0;
   // Each name as big as it can be, up to a size the screen sets: a long one shrinks to fit the width.
   const size = () => {
     stage.style.height = `${Math.round(innerHeight * (1 + (n - 1) * 0.85))}px`;
-    const most = Math.min(pin.clientWidth * 0.15, innerHeight * 0.26);
+    const most = Math.min(pin.clientWidth * 0.11, innerHeight * 0.15);
     for (const one of wins) {
       one.name.style.fontSize = `${most}px`;
       one.fit = Math.min(most, most * (pin.clientWidth * 0.9) / one.name.offsetWidth);
       one.name.style.fontSize = `${one.fit}px`;
       one.width = one.name.offsetWidth;
     }
-    // The words take two lines' room whatever they say, so the windows don't move when they change.
+    // The names stand on one line whatever their size, so the windows under them don't move.
+    band = most * 0.8;
+    gap = Math.max(most * 0.3, 18);
+    // The words take two lines' room whatever they say, for the same reason.
     room = innerHeight - say.offsetHeight - 2 * parseFloat(getComputedStyle(say).bottom);
+  };
+  // Where the page stands at each window, and which window that is.
+  const stops = () => {
+    const first = stage.getBoundingClientRect().top + scrollY;
+    return { first, step: (stage.offsetHeight - innerHeight) / (n - 1) };
+  };
+  const target = () => {
+    const { first, step } = stops();
+    return Math.min(n - 1, Math.max(0, Math.round((scrollY - first) / step)));
   };
   const play = (one) => {
     for (const { video } of wins) if (video !== one?.video) video.pause();
@@ -202,20 +213,24 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
     load(one.video);
     one.video.play().catch(() => undefined);
   };
+  let pos = 0;
   let now = -1;
-  const draw = () => {
+  let last = 0;
+  const draw = (time = performance.now()) => {
     const W = pin.clientWidth, H = innerHeight;
-    const top = stage.getBoundingClientRect().top + scrollY;
-    const p = clamp01((scrollY - top) / (stage.offsetHeight - H));
-    // Each stop holds a moment, then the row slides on to the next.
-    const k = p * (n - 1), at = Math.floor(k), frac = k - at;
-    const pos = Math.min(n - 1, at + smooth(clamp01((frac - 0.3) / 0.7)));
+    // The row eases to the window the scroll points at: fast at first, settling in a few tenths of a second.
+    const goal = target();
+    const dt = Math.min(time - last, 64);
+    last = time;
+    pos = !near || Math.abs(goal - pos) < 0.001 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt / 85));
     wins.forEach((one, i) => {
       const d = i - pos;
       // Each as big as the others by area, so a long thin one (the rack) is wide rather than small.
-      const w = Math.min(Math.sqrt(W * 0.6 * H * 0.5 * one.ratio), W * 0.82, H * 0.58 * one.ratio), h = w / one.ratio;
-      // It and the part of its name above it, centred in the room over the words.
-      const cx = W / 2 + d * W * 0.72, cy = (room - one.fit * 0.6 - h) / 2 + one.fit * 0.6 + h / 2;
+      const most = room - band - gap - H * 0.12;
+      const w = Math.min(Math.sqrt(W * 0.6 * H * 0.5 * one.ratio), W * 0.82, most * one.ratio), h = w / one.ratio;
+      // Its name and it, one block centred in the room over the words.
+      const top = (room - band - gap - h) / 2;
+      const cx = W / 2 + d * W * 0.72, cy = top + band + gap + h / 2;
       const turn = Math.max(-40, Math.min(40, -d * 30));
       const scale = 1 - Math.min(Math.abs(d), 1.5) * 0.14;
       const shown = clamp01(1.4 - Math.abs(d));
@@ -223,17 +238,16 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
       one.win.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) rotateY(${turn}deg) scale(${scale})`;
       one.win.style.opacity = String(shown);
       one.win.style.visibility = shown > 0 ? "" : "hidden";
-      // Its name runs faster than it does, its foot tucked behind the window's top edge.
+      // Its name, standing on the line above it, runs faster than it does.
       const nx = W / 2 - one.width / 2 + d * W * 1.25;
-      const ny = cy - (h / 2) * scale - one.fit * 0.6;
-      one.name.style.transform = `translate(${nx}px, ${ny}px)`;
+      one.name.style.transform = `translate(${nx}px, ${top + band - one.fit * 0.8}px)`;
       one.name.style.opacity = String(clamp01(1.2 - Math.abs(d)));
+      one.name.style.visibility = Math.abs(d) < 1.2 ? "" : "hidden";
     });
-    const at0 = Math.round(pos);
-    if (at0 !== now) {
-      now = at0;
+    const at = Math.round(pos);
+    if (at !== now) {
+      now = at;
       say.textContent = wins[now].words;
-      count.textContent = `${String(now + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
       // The next one's picture comes ahead of it.
       if (wins[now + 1]) dress(wins[now + 1].video);
     }
@@ -241,16 +255,75 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
     const one = near && Math.abs(pos - now) < 0.25 ? wins[now] : null;
     if (one !== playing) play(one);
   };
+
+  // One flick, one window. Inside the row the wheel doesn't scroll the page: a fresh push moves the page to the next
+  // window's stop, and the rest of that push (a trackpad's glide) is spent doing nothing. At either end a fresh push
+  // goes on out; scrolling in from outside stops at the end window rather than sailing past it.
+  let armed = true;
+  let quietSince = 0;
+  let lastAbs = 0;
+  const go = (y) => {
+    scrollTo({ top: Math.round(y), behavior: "instant" });
+    armed = false;
+  };
+  let wheelAt = 0;
+  let wasAt = scrollY;
+  addEventListener("wheel", (event) => {
+    wheelAt = performance.now();
+    if (!near || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const time = performance.now(), abs = Math.abs(event.deltaY), dir = Math.sign(event.deltaY);
+    // A new push: after a pause, or one harder than the glide it lands in.
+    if (time - quietSince > 180 || abs > lastAbs * 1.8 + 8) armed = true;
+    quietSince = time;
+    lastAbs = abs;
+    const { first, step } = stops();
+    const end = first + step * (n - 1), y = scrollY;
+    if (y < first - 1) {
+      if (dir > 0 && y + event.deltaY > first) { event.preventDefault(); go(first); }
+      return;
+    }
+    if (y > end + 1) {
+      if (dir < 0 && y + event.deltaY < end) { event.preventDefault(); go(end); }
+      return;
+    }
+    const at = Math.round((y - first) / step), next = at + dir;
+    if (armed && (next < 0 || next > n - 1)) return;
+    event.preventDefault();
+    if (armed && next >= 0 && next <= n - 1) go(first + step * next);
+  }, { passive: false });
+  // A hard push from far off can carry the page into the row before the wheel above sees it: it stops at the end.
+  addEventListener("scroll", () => {
+    const was = wasAt;
+    wasAt = scrollY;
+    if (performance.now() - wheelAt > 300) return;
+    const { first, step } = stops(), end = first + step * (n - 1);
+    if (was < first - 1 && scrollY > first + 1) go(first);
+    else if (was > end + 1 && scrollY < end - 1) go(end);
+  }, { passive: true });
+  // The keys that page down and up move a window too.
+  addEventListener("keydown", (event) => {
+    if (!near || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    const dir = ["ArrowDown", "PageDown"].includes(event.key) || (event.key === " " && !event.shiftKey) ? 1
+      : ["ArrowUp", "PageUp"].includes(event.key) || (event.key === " " && event.shiftKey) ? -1 : 0;
+    if (!dir) return;
+    const { first, step } = stops();
+    if (scrollY < first - 1 || scrollY > first + step * (n - 1) + 1) return;
+    const next = Math.round((scrollY - first) / step) + dir;
+    if (next < 0 || next > n - 1) return;
+    event.preventDefault();
+    go(first + step * next);
+  });
+
   let running = false;
-  const tick = () => {
+  const tick = (time) => {
     if (!near) { running = false; return; }
-    draw();
+    draw(time);
     requestAnimationFrame(tick);
   };
   new IntersectionObserver(([entry]) => {
     near = entry.isIntersecting;
     if (near) for (const { video } of wins.slice(0, 2)) dress(video);
-    if (near && !running) { running = true; requestAnimationFrame(tick); }
+    if (near && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
     if (!near) play(null);
   }, { rootMargin: "400px 0px" }).observe(stage);
   addEventListener("resize", () => { size(); draw(); });

@@ -356,4 +356,3 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
 /* Behind every window, never over one. */
 .bn-name { position: absolute; left: 0; top: 0; z-index: 0; white-space: nowrap; font: 900 200px/0.8 "Archivo", system-ui, sans-serif; font-stretch: 125%; letter-spacing: -0.02em; color: var(--type); will-change: transform, opacity; pointer-events: none; }
 .bn-say { position: absolute; left: 50%; bottom: clamp(24px, 4.5vh, 48px); width: min(42em, 80%); translate: -50% 0; margin: 0; text-align: center; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-wrap: balance; }
-.bn-count { position: absolute; left: var(--margin); bottom: clamp(24px, 4.5vh, 48px); margin: 0; font: 800 16px/1.35 "Archivo", system-ui, sans-serif; font-stretch: 125%; letter-spacing: 0.04em; opacity: 0.7; }
