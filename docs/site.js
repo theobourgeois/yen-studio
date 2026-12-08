@@ -207,14 +207,15 @@ for (const { flow, picks, cards } of galleries) {
   function layout() {
     const across = flow.clientWidth;
     const narrow = phone.matches;
-    // Held on screen, it all fits in the window: its heading, names and caption take about 380px with a margin.
-    const room = drive ? innerHeight - 380 : Infinity;
+    // Held on screen, it all fits in the window: its names and caption take about 300px with a margin.
+    const room = drive ? innerHeight - 300 : Infinity;
     const tall = narrow ? Math.min(across * 0.7, 420) : Math.min(Math.max(innerHeight * 0.56, 320), 540, room);
     const wide = narrow ? across * 0.86 : Math.min(across * 0.56, 960);
     let highest = 0;
     for (const c of cards) {
       const shape = narrow ? c.phone : c.wide;
-      c.width = Math.min(wide, tall * shape);
+      // A strip of a window (the channel rack) may run wider, or it would be a sliver.
+      c.width = Math.min(shape > 3 && !narrow ? Math.min(across * 0.8, 1280) : wide, tall * shape);
       highest = Math.max(highest, c.width / shape);
       c.card.style.width = `${c.width}px`;
       c.card.style.height = `${c.width / shape}px`;
@@ -381,24 +382,83 @@ for (const { flow, picks, cards } of galleries) {
   });
   phone.addEventListener("change", layout);
 
-  // Steered by the scroll: the gallery holds on screen for a stretch of scrolling (style.css pins it), and each part of
-  // that stretch brings the next window to the front, so it never rests between two. It never moves on by itself; a
-  // pick, a swipe or a key scrolls to that window's part. A phone's list and a still page's don't hold.
+  // Steered by the scroll: the gallery holds on screen (style.css pins it) and each flick of a wheel or a trackpad brings
+  // the next window to the front at once, however long it coasts, with the page held still meanwhile. Coming in from
+  // above or below lands on the first or last window; a flick on past the end lets the page scroll on. A scrollbar,
+  // the keys or a touch scroll walk the same stretch, a window per part. A pick, a swipe or an arrow key jumps to that
+  // window's part. It never moves on by itself. A phone's list and a still page's don't hold.
   if (drive) {
     chosen = true;
-    const STEP = 0.8;
+    const STEP = 0.6;
     const hold = document.createElement("div");
     drive.append(hold);
     const pinned = () => flow.clientWidth > 0;
     const top = () => drive.getBoundingClientRect().top + scrollY;
-    const size = () => { hold.style.height = pinned() ? `${Math.round(innerHeight * STEP * count)}px` : "0px"; };
+    const part = () => innerHeight * STEP;
+    const end = () => top() + part() * (count - 1);
+    const jump = (y) => scrollTo({ top: y, behavior: "instant" });
+    const size = () => { hold.style.height = pinned() ? `${Math.round(part() * (count - 1))}px` : "0px"; };
     const follow = () => {
-      if (pinned()) go(Math.floor((scrollY - top()) / (innerHeight * STEP)));
+      if (pinned()) go(Math.round((scrollY - top()) / part()));
     };
     steer = (index) => {
       if (!pinned()) return go(index);
-      scrollTo({ top: top() + (index ? (index + 0.1) * innerHeight * STEP : 0), behavior: "smooth" });
+      jump(top() + index * part());
+      go(index);
     };
+    let quiet = 0; // until when this flick's coast is still arriving
+    let swept = 0; // how far this flick has gone before it counts
+    let flicked = 0; // when the last step was taken
+    let was = 0; // the last event's size, so a fresh flick shows over a coast that's dying away
+    let free = false; // this flick went on past an end, so the rest of it is the page's
+    addEventListener("wheel", (event) => {
+      if (!pinned() || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const now = performance.now();
+      const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+      const size = Math.abs(dy);
+      const fresh = size > Math.max(was * 1.8, 24) && now - flicked > 220;
+      was = size;
+      const coasting = now < quiet && !fresh;
+      quiet = now + 180;
+      if (!coasting) free = false;
+      if (free) return;
+      const y = scrollY, start = top(), stop = end();
+      // Arriving from above or below: land on the first or last window and let the rest of the flick die away.
+      if (y < start - 1) {
+        if (y + dy < start) return;
+        event.preventDefault();
+        jump(start);
+        go(0);
+        flicked = now;
+        swept = 0;
+        return;
+      }
+      if (y > stop + 1) {
+        if (y + dy > stop) return;
+        event.preventDefault();
+        jump(stop);
+        go(count - 1);
+        flicked = now;
+        swept = 0;
+        return;
+      }
+      // Held: one step per flick. At either end a fresh flick onwards is the page's again.
+      const onwards = Math.sign(dy);
+      if (!coasting && ((at === count - 1 && onwards > 0) || (at === 0 && onwards < 0))) {
+        free = true;
+        return;
+      }
+      event.preventDefault();
+      if (coasting) return;
+      swept += dy;
+      if (Math.abs(swept) < 12) {
+        quiet = 0;
+        return;
+      }
+      steer(at + Math.sign(swept));
+      swept = 0;
+      flicked = now;
+    }, { passive: false });
     size();
     addEventListener("scroll", follow, { passive: true });
     addEventListener("resize", () => { size(); follow(); });

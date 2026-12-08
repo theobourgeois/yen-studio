@@ -276,9 +276,11 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
 .picks.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .show + .aside { margin-top: var(--gap); }
 .stack { display: none; }
-/* "Write, move, mix.": the same gallery, held on screen while the scroll brings each window to the front (site.js). */
+/* "You already know how this works": the same gallery, held on screen while each flick of the scroll brings the next
+   window to the front (site.js), quicker than a ring's turn. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  #core .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  #knows .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  #knows .card { transition-duration: 0.42s; transition-timing-function: cubic-bezier(0.25, 0.9, 0.3, 1); }
 }
 @media (max-width: 900px), (prefers-reduced-motion: reduce) {
   [data-stack] > .picks, [data-stack] > .flow-box { display: none; }
