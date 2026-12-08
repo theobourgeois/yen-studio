@@ -11,6 +11,7 @@ const phone = matchMedia("(max-width: 640px)");
 const NAMES = {
   hero: "beat-making", assistant: "assistant", song: "playlist", rack: "channel rack", stems: "stems",
   serum: "plugin", synth: "Y-Synth", strip: "channel strip", sampling: "Sampling",
+  "more-piano": "piano roll", "more-automation": "automation", "more-mixer": "mixer",
 };
 const picks = [...document.querySelectorAll(".pick")];
 const nameOf = (clip) => NAMES[clip] ?? picks.find((pick) => pick.dataset.clip === clip)?.textContent ?? "";
@@ -145,6 +146,44 @@ const galleries = [...document.querySelectorAll("[data-show]")].map((show) => {
 
 const videos = [...document.querySelectorAll("video[data-clip]")];
 
+// "Everything you already know": FL's windows laid out as on its screen, all at once, still. Pointing at one (or
+// tabbing to it) lifts it out and plays it, names it underneath, and dims the rest. A phone's are a list, which plays
+// as any clip does.
+const desk = document.querySelector("[data-desk]");
+if (desk && matchMedia("(min-width: 901px)").matches) {
+  const wins = [...desk.querySelectorAll(".win")].map((win) => ({ win, video: win.querySelector("video") }));
+  const say = desk.nextElementSibling;
+  let hotAt = 0;
+  const hot = (chosen) => {
+    for (const { win, video } of wins) {
+      win.classList.toggle("hot", win === chosen?.win);
+      if (win !== chosen?.win) video.pause();
+    }
+    desk.classList.toggle("on", Boolean(chosen));
+    say.querySelector("b").textContent = chosen ? chosen.win.querySelector("b").textContent : "";
+    say.querySelector("span").textContent = chosen ? chosen.win.querySelector("span").textContent : "";
+    if (!chosen) return;
+    hotAt = performance.now();
+    load(chosen.video);
+    chosen.video.stopped = false;
+    chosen.video.play().catch(() => undefined);
+  };
+  for (const one of wins) {
+    one.video.inFlow = true;
+    one.win.addEventListener("pointerenter", () => hot(one));
+    one.win.addEventListener("focus", () => hot(one));
+    // A tap is a point and a click at once: it lifts the window and plays it, not stops it again.
+    one.win.addEventListener("click", (event) => {
+      if (performance.now() - hotAt < 400) event.stopPropagation();
+    }, true);
+  }
+  desk.addEventListener("pointerleave", () => hot(null));
+  desk.addEventListener("focusout", (event) => { if (!desk.contains(event.relatedTarget)) hot(null); });
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) for (const { video } of wins) dress(video);
+  }, { rootMargin: "1600px 0px" }).observe(desk);
+}
+
 for (const video of videos) {
   const toggle = document.createElement("button");
   toggle.type = "button";
@@ -193,29 +232,22 @@ for (const { flow, picks, cards } of galleries) {
   let wrapped = false;
   let last = 0;
   let onScreen = false;
-  // One marked `data-scroll` is steered by the page's scroll instead (below): its windows sit in a line, not a ring.
-  const drive = flow.closest("[data-scroll]")?.closest(".drive");
-  let steer = null;
 
   const offset = (index) => {
-    if (drive) return index - at;
     const ahead = (((index - at) % count) + count) % count;
     return ahead > count / 2 ? ahead - count : ahead;
   };
-  const card = (step) => drive ? cards[at + step] : cards[(((at + step) % count) + count) % count];
+  const card = (step) => cards[(((at + step) % count) + count) % count];
 
   function layout() {
     const across = flow.clientWidth;
     const narrow = phone.matches;
-    // Held on screen, it all fits in the window: its names and caption take about 300px with a margin.
-    const room = drive ? innerHeight - 300 : Infinity;
-    const tall = narrow ? Math.min(across * 0.7, 420) : Math.min(Math.max(innerHeight * 0.56, 320), 540, room);
+    const tall = narrow ? Math.min(across * 0.7, 420) : Math.min(Math.max(innerHeight * 0.56, 320), 540);
     const wide = narrow ? across * 0.86 : Math.min(across * 0.56, 960);
     let highest = 0;
     for (const c of cards) {
       const shape = narrow ? c.phone : c.wide;
-      // A strip of a window (the channel rack) may run wider, or it would be a sliver.
-      c.width = Math.min(shape > 3 && !narrow ? Math.min(across * 0.8, 1280) : wide, tall * shape);
+      c.width = Math.min(wide, tall * shape);
       highest = Math.max(highest, c.width / shape);
       c.card.style.width = `${c.width}px`;
       c.card.style.height = `${c.width / shape}px`;
@@ -233,9 +265,8 @@ for (const { flow, picks, cards } of galleries) {
     card(0).card.style.setProperty("--turn", "0deg");
     for (const side of [-1, 1]) {
       let edge = card(0).width / 2;
-      for (let step = 1; step <= (drive ? count - 1 : Math.floor((count - 1) / 2) + (side > 0 ? (count - 1) % 2 : 0)); step++) {
+      for (let step = 1; step <= Math.floor((count - 1) / 2) + (side > 0 ? (count - 1) % 2 : 0); step++) {
         const c = card(side * step);
-        if (!c) break;
         const k = Math.min(step, SCALE.length - 1);
         const seen = c.width * SCALE[k] * Math.cos((TURN[k] * Math.PI) / 180);
         const x = edge + seen * (0.5 - TUCK);
@@ -257,10 +288,6 @@ for (const { flow, picks, cards } of galleries) {
   }
 
   function go(index, byHand = false) {
-    if (drive) {
-      index = Math.max(0, Math.min(count - 1, index));
-      if (byHand) return steer(index);
-    }
     index = ((index % count) + count) % count;
     if (byHand) chosen = true;
     if (index === at) return;
@@ -284,7 +311,7 @@ for (const { flow, picks, cards } of galleries) {
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     if (onScreen) {
-      for (const step of [-2, -1, 0, 1, 2]) if (card(step)) dress(card(step).video);
+      for (const step of [-2, -1, 0, 1, 2]) dress(card(step).video);
       play();
     } else card(0).video.pause();
   }, { threshold: 0.2 }).observe(flow);
@@ -310,7 +337,7 @@ for (const { flow, picks, cards } of galleries) {
   for (const [index, button] of picks.entries()) {
     button.addEventListener("click", () => go(index, true));
     button.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse" || drive) return;
+      if (event.pointerType !== "mouse") return;
       clearTimeout(hovering);
       hovering = setTimeout(() => go(index, true), 80);
     });
@@ -381,95 +408,12 @@ for (const { flow, picks, cards } of galleries) {
     resizing = requestAnimationFrame(layout);
   });
   phone.addEventListener("change", layout);
-
-  // Steered by the scroll: the gallery holds on screen (style.css pins it) and each flick of a wheel or a trackpad brings
-  // the next window to the front at once, however long it coasts, with the page held still meanwhile. Coming in from
-  // above or below lands on the first or last window; a flick on past the end lets the page scroll on. A scrollbar,
-  // the keys or a touch scroll walk the same stretch, a window per part. A pick, a swipe or an arrow key jumps to that
-  // window's part. It never moves on by itself. A phone's list and a still page's don't hold.
-  if (drive) {
-    chosen = true;
-    const STEP = 0.6;
-    const hold = document.createElement("div");
-    drive.append(hold);
-    const pinned = () => flow.clientWidth > 0;
-    const top = () => drive.getBoundingClientRect().top + scrollY;
-    const part = () => innerHeight * STEP;
-    const end = () => top() + part() * (count - 1);
-    const jump = (y) => scrollTo({ top: y, behavior: "instant" });
-    const size = () => { hold.style.height = pinned() ? `${Math.round(part() * (count - 1))}px` : "0px"; };
-    const follow = () => {
-      if (pinned()) go(Math.round((scrollY - top()) / part()));
-    };
-    steer = (index) => {
-      if (!pinned()) return go(index);
-      jump(top() + index * part());
-      go(index);
-    };
-    let quiet = 0; // until when this flick's coast is still arriving
-    let swept = 0; // how far this flick has gone before it counts
-    let flicked = 0; // when the last step was taken
-    let was = 0; // the last event's size, so a fresh flick shows over a coast that's dying away
-    let free = false; // this flick went on past an end, so the rest of it is the page's
-    addEventListener("wheel", (event) => {
-      if (!pinned() || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      const now = performance.now();
-      const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-      const size = Math.abs(dy);
-      const fresh = size > Math.max(was * 1.8, 24) && now - flicked > 220;
-      was = size;
-      const coasting = now < quiet && !fresh;
-      quiet = now + 180;
-      if (!coasting) free = false;
-      if (free) return;
-      const y = scrollY, start = top(), stop = end();
-      // Arriving from above or below: land on the first or last window and let the rest of the flick die away.
-      if (y < start - 1) {
-        if (y + dy < start) return;
-        event.preventDefault();
-        jump(start);
-        go(0);
-        flicked = now;
-        swept = 0;
-        return;
-      }
-      if (y > stop + 1) {
-        if (y + dy > stop) return;
-        event.preventDefault();
-        jump(stop);
-        go(count - 1);
-        flicked = now;
-        swept = 0;
-        return;
-      }
-      // Held: one step per flick. At either end a fresh flick onwards is the page's again.
-      const onwards = Math.sign(dy);
-      if (!coasting && ((at === count - 1 && onwards > 0) || (at === 0 && onwards < 0))) {
-        free = true;
-        return;
-      }
-      event.preventDefault();
-      if (coasting) return;
-      swept += dy;
-      if (Math.abs(swept) < 12) {
-        quiet = 0;
-        return;
-      }
-      steer(at + Math.sign(swept));
-      swept = 0;
-      flicked = now;
-    }, { passive: false });
-    size();
-    addEventListener("scroll", follow, { passive: true });
-    addEventListener("resize", () => { size(); follow(); });
-  }
   go(0);
-  if (drive) dispatchEvent(new Event("scroll"));
 }
 
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
-const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .show, .pair, .aside), main.col > section > .cut")]
+const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .show, .desk, .pair, .aside), main.col > section > .cut")]
   .filter((element) => !element.matches(".head h2") && element.getBoundingClientRect().top > innerHeight);
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
