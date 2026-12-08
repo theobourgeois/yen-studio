@@ -148,7 +148,7 @@ const videos = [...document.querySelectorAll("video[data-clip]")];
 
 // "Everything you already know": FL's windows, each with its name and what it does. On a wide screen they're one row
 // held on the screen, a window at a time in the middle under its name in big type, turned in 3D as it comes and goes.
-// A flick of the wheel moves one window, however hard: the row moves on its own clock, so it's quick and never skips.
+// The row follows the page's scroll, smoothed, easing into each window and out of it.
 // The one in the middle plays. A phone, or someone who asked for less motion, gets them as a list, each under its
 // name and words, playing as any clip does.
 const desk = document.querySelector("[data-desk]");
@@ -202,9 +202,11 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
     const first = stage.getBoundingClientRect().top + scrollY;
     return { first, step: (stage.offsetHeight - innerHeight) / (n - 1) };
   };
+  // Where the scroll puts the row: a window at each whole number, eased in and out of each.
   const target = () => {
     const { first, step } = stops();
-    return Math.min(n - 1, Math.max(0, Math.round((scrollY - first) / step)));
+    const k = Math.min(n - 1, Math.max(0, (scrollY - first) / step)), at = Math.floor(k), frac = k - at;
+    return at + frac * frac * (3 - 2 * frac);
   };
   const play = (one) => {
     for (const { video } of wins) if (video !== one?.video) video.pause();
@@ -218,11 +220,11 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
   let last = 0;
   const draw = (time = performance.now()) => {
     const W = pin.clientWidth, H = innerHeight;
-    // The row eases to the window the scroll points at: fast at first, settling in a few tenths of a second.
+    // The row glides after the scroll rather than jumping with each tick of a wheel.
     const goal = target();
     const dt = Math.min(time - last, 64);
     last = time;
-    pos = !near || Math.abs(goal - pos) < 0.001 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt / 85));
+    pos = !near || Math.abs(goal - pos) < 0.001 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt / 110));
     wins.forEach((one, i) => {
       const d = i - pos;
       // Each as big as the others by area, so a long thin one (the rack) is wide rather than small.
@@ -255,64 +257,6 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
     const one = near && Math.abs(pos - now) < 0.25 ? wins[now] : null;
     if (one !== playing) play(one);
   };
-
-  // One flick, one window. Inside the row the wheel doesn't scroll the page: a fresh push moves the page to the next
-  // window's stop, and the rest of that push (a trackpad's glide) is spent doing nothing. At either end a fresh push
-  // goes on out; scrolling in from outside stops at the end window rather than sailing past it.
-  let armed = true;
-  let quietSince = 0;
-  let lastAbs = 0;
-  const go = (y) => {
-    scrollTo({ top: Math.round(y), behavior: "instant" });
-    armed = false;
-  };
-  let wheelAt = 0;
-  let wasAt = scrollY;
-  addEventListener("wheel", (event) => {
-    wheelAt = performance.now();
-    if (!near || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    const time = performance.now(), abs = Math.abs(event.deltaY), dir = Math.sign(event.deltaY);
-    // A new push: after a pause, or one harder than the glide it lands in.
-    if (time - quietSince > 180 || abs > lastAbs * 1.8 + 8) armed = true;
-    quietSince = time;
-    lastAbs = abs;
-    const { first, step } = stops();
-    const end = first + step * (n - 1), y = scrollY;
-    if (y < first - 1) {
-      if (dir > 0 && y + event.deltaY > first) { event.preventDefault(); go(first); }
-      return;
-    }
-    if (y > end + 1) {
-      if (dir < 0 && y + event.deltaY < end) { event.preventDefault(); go(end); }
-      return;
-    }
-    const at = Math.round((y - first) / step), next = at + dir;
-    if (armed && (next < 0 || next > n - 1)) return;
-    event.preventDefault();
-    if (armed && next >= 0 && next <= n - 1) go(first + step * next);
-  }, { passive: false });
-  // A hard push from far off can carry the page into the row before the wheel above sees it: it stops at the end.
-  addEventListener("scroll", () => {
-    const was = wasAt;
-    wasAt = scrollY;
-    if (performance.now() - wheelAt > 300) return;
-    const { first, step } = stops(), end = first + step * (n - 1);
-    if (was < first - 1 && scrollY > first + 1) go(first);
-    else if (was > end + 1 && scrollY < end - 1) go(end);
-  }, { passive: true });
-  // The keys that page down and up move a window too.
-  addEventListener("keydown", (event) => {
-    if (!near || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.("input, textarea, select, [contenteditable]")) return;
-    const dir = ["ArrowDown", "PageDown"].includes(event.key) || (event.key === " " && !event.shiftKey) ? 1
-      : ["ArrowUp", "PageUp"].includes(event.key) || (event.key === " " && event.shiftKey) ? -1 : 0;
-    if (!dir) return;
-    const { first, step } = stops();
-    if (scrollY < first - 1 || scrollY > first + step * (n - 1) + 1) return;
-    const next = Math.round((scrollY - first) / step) + dir;
-    if (next < 0 || next > n - 1) return;
-    event.preventDefault();
-    go(first + step * next);
-  });
 
   let running = false;
   const tick = (time) => {
