@@ -12,6 +12,8 @@
   css.textContent = `
     .sx-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
     .sx-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #synth .head { display: block; text-align: center; margin-bottom: 0; }
+    #synth .head p { margin: 16px auto 0; max-width: 30em; text-wrap: balance; }
   `;
   document.head.append(css);
 
@@ -89,6 +91,9 @@
   let lean = { x: 0, y: 0 }, leanTo = { x: 0, y: 0 };
   const size = () => {
     hold.style.height = `${Math.round(innerHeight * 3.4)}px`;
+    // The window sits in the middle of the pinned screen: pull it up to just under the heading.
+    const windowHeight = Math.min(innerWidth * 0.62, 900, innerHeight * 0.78 * 1344 / 982) * 982 / 1344;
+    stage.style.marginTop = `${Math.round(Math.min(0, 48 - (innerHeight - windowHeight) / 2))}px`;
     const r = devicePixelRatio || 1;
     canvas.width = canvas.offsetWidth * r; canvas.height = canvas.offsetHeight * r;
   };
