@@ -17,13 +17,13 @@
 
   // A clip, or a stretch of one, looping; it plays while `on` says so.
   const PLAY = { clip: "synth", from: 0.2, to: 14.4 };
-  const VOICE = { clip: "synth", from: 14.8, to: 21.2 };
+  const VOICE = { clip: "synth-voice" };
   const FX = { clip: "synth-fx" };
   function clip({ clip, from = 0, to = Infinity }) {
     const video = document.createElement("video");
     video.muted = true; video.loop = to === Infinity; video.playsInline = true; video.preload = "auto";
-    video.poster = `${root}clips/${clip}-wide.webp`;
-    video.src = `${root}clips/${clip}-wide.mp4`;
+    video.poster = `${root}clips/${clip}-wide.webp?v=2`;
+    video.src = `${root}clips/${clip}-wide.mp4?v=2`;
     video.addEventListener("loadedmetadata", () => { video.currentTime = from; }, { once: true });
     video.addEventListener("timeupdate", () => { if (video.currentTime >= to) video.currentTime = from; });
     return video;
