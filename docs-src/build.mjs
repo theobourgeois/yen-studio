@@ -196,7 +196,7 @@ function document(page, rendered) {
 <meta property="og:image" content="${SITE_URL}og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5a2ee6">
-<link rel="icon" type="image/png" href="${root}favicon.png?v=3">
+<link rel="icon" type="image/png" href="${root}favicon.png?v=4">
 <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
