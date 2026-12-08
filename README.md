@@ -1,6 +1,6 @@
 # Yen Studio
 
-Open your FL projects. Finish them here.
+The modern FL Studio.
 
 A free, native DAW for Mac. It opens your `.flp` files, works the way FL Studio taught you (patterns, a channel rack, a playlist, a piano roll and a mixer), and comes with 21 effects and a wavetable synth, so a track goes from the first loop to the master without buying a plugin. Your own VST3 and AU plugins work too. No account.
 
