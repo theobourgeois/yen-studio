@@ -193,17 +193,23 @@ for (const { flow, picks, cards } of galleries) {
   let wrapped = false;
   let last = 0;
   let onScreen = false;
+  // One marked `data-scroll` is steered by the page's scroll instead (below): its windows sit in a line, not a ring.
+  const drive = flow.closest("[data-scroll]")?.closest(".drive");
+  let steer = null;
 
   const offset = (index) => {
+    if (drive) return index - at;
     const ahead = (((index - at) % count) + count) % count;
     return ahead > count / 2 ? ahead - count : ahead;
   };
-  const card = (step) => cards[(((at + step) % count) + count) % count];
+  const card = (step) => drive ? cards[at + step] : cards[(((at + step) % count) + count) % count];
 
   function layout() {
     const across = flow.clientWidth;
     const narrow = phone.matches;
-    const tall = narrow ? Math.min(across * 0.7, 420) : Math.min(Math.max(innerHeight * 0.56, 320), 540);
+    // Held on screen, it all fits in the window: its heading, names and caption take about 380px with a margin.
+    const room = drive ? innerHeight - 380 : Infinity;
+    const tall = narrow ? Math.min(across * 0.7, 420) : Math.min(Math.max(innerHeight * 0.56, 320), 540, room);
     const wide = narrow ? across * 0.86 : Math.min(across * 0.56, 960);
     let highest = 0;
     for (const c of cards) {
@@ -226,8 +232,9 @@ for (const { flow, picks, cards } of galleries) {
     card(0).card.style.setProperty("--turn", "0deg");
     for (const side of [-1, 1]) {
       let edge = card(0).width / 2;
-      for (let step = 1; step <= Math.floor((count - 1) / 2) + (side > 0 ? (count - 1) % 2 : 0); step++) {
+      for (let step = 1; step <= (drive ? count - 1 : Math.floor((count - 1) / 2) + (side > 0 ? (count - 1) % 2 : 0)); step++) {
         const c = card(side * step);
+        if (!c) break;
         const k = Math.min(step, SCALE.length - 1);
         const seen = c.width * SCALE[k] * Math.cos((TURN[k] * Math.PI) / 180);
         const x = edge + seen * (0.5 - TUCK);
@@ -249,6 +256,10 @@ for (const { flow, picks, cards } of galleries) {
   }
 
   function go(index, byHand = false) {
+    if (drive) {
+      index = Math.max(0, Math.min(count - 1, index));
+      if (byHand) return steer(index);
+    }
     index = ((index % count) + count) % count;
     if (byHand) chosen = true;
     if (index === at) return;
@@ -272,7 +283,7 @@ for (const { flow, picks, cards } of galleries) {
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     if (onScreen) {
-      for (const step of [-2, -1, 0, 1, 2]) dress(card(step).video);
+      for (const step of [-2, -1, 0, 1, 2]) if (card(step)) dress(card(step).video);
       play();
     } else card(0).video.pause();
   }, { threshold: 0.2 }).observe(flow);
@@ -298,7 +309,7 @@ for (const { flow, picks, cards } of galleries) {
   for (const [index, button] of picks.entries()) {
     button.addEventListener("click", () => go(index, true));
     button.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse" || drive) return;
       clearTimeout(hovering);
       hovering = setTimeout(() => go(index, true), 80);
     });
@@ -369,7 +380,31 @@ for (const { flow, picks, cards } of galleries) {
     resizing = requestAnimationFrame(layout);
   });
   phone.addEventListener("change", layout);
+
+  // Steered by the scroll: the gallery holds on screen for a stretch of scrolling (style.css pins it), and each part of
+  // that stretch brings the next window to the front, so it never rests between two. It never moves on by itself; a
+  // pick, a swipe or a key scrolls to that window's part. A phone's list and a still page's don't hold.
+  if (drive) {
+    chosen = true;
+    const STEP = 0.8;
+    const hold = document.createElement("div");
+    drive.append(hold);
+    const pinned = () => flow.clientWidth > 0;
+    const top = () => drive.getBoundingClientRect().top + scrollY;
+    const size = () => { hold.style.height = pinned() ? `${Math.round(innerHeight * STEP * count)}px` : "0px"; };
+    const follow = () => {
+      if (pinned()) go(Math.floor((scrollY - top()) / (innerHeight * STEP)));
+    };
+    steer = (index) => {
+      if (!pinned()) return go(index);
+      scrollTo({ top: top() + (index ? (index + 0.1) * innerHeight * STEP : 0), behavior: "smooth" });
+    };
+    size();
+    addEventListener("scroll", follow, { passive: true });
+    addEventListener("resize", () => { size(); follow(); });
+  }
   go(0);
+  if (drive) dispatchEvent(new Event("scroll"));
 }
 
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and

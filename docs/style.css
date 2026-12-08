@@ -276,6 +276,10 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
 .picks.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .show + .aside { margin-top: var(--gap); }
 .stack { display: none; }
+/* "Write, move, mix.": the same gallery, held on screen while the scroll brings each window to the front (site.js). */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  #core .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+}
 @media (max-width: 900px), (prefers-reduced-motion: reduce) {
   [data-stack] > .picks, [data-stack] > .flow-box { display: none; }
   [data-stack] > .stack {
