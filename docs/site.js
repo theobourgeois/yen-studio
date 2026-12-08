@@ -363,3 +363,101 @@ phone.addEventListener("change", () => {
     if (video.onScreen && !video.stopped) video.play().catch(() => undefined);
   }
 });
+
+// The hero: the beat-making clip, turned in 3D among a few of the app's windows, some in front of it and some behind.
+// It holds in the middle of the screen for a short stretch of scrolling, while the windows fly off (past you, or
+// away) and the clip turns to face you, flat as every other clip. The pointer leans it a little. Asked for reduced
+// motion, it's just the clip.
+const deck = document.querySelector("[data-deck]");
+if (deck && !still) {
+  const scene = deck.querySelector(".scene");
+  const pin = document.createElement("div");
+  pin.className = "pin";
+  deck.prepend(pin);
+  pin.append(scene);
+  // The stretch it holds for: a sticky element can't travel into its parent's padding, so it's a block of its own.
+  const hold = document.createElement("div");
+  deck.append(hold);
+  // Where each window hangs, as fractions of the clip's width (x, y from its centre), z in px (in front > 0), w its
+  // width. `phone`: shown on a phone too.
+  const PANES = [
+    { clip: "strip", x: -0.5, y: -0.16, z: -320, w: 0.42 },
+    { clip: "serum", x: 0.53, y: -0.1, z: -380, w: 0.44, phone: true },
+    { clip: "fx-limiter", x: -0.36, y: -0.24, z: 160, w: 0.2 },
+    { clip: "fx-wide", x: 0.3, y: -0.22, z: 300, w: 0.17 },
+    { clip: "synth", x: 0.45, y: 0.2, z: 220, w: 0.24, phone: true },
+    { clip: "fx-eq", x: -0.43, y: 0.25, z: 280, w: 0.27, phone: true },
+  ];
+  const panes = PANES.map((p) => {
+    const img = document.createElement("img");
+    img.className = "pane";
+    img.alt = "";
+    img.decoding = "async";
+    img.src = `${root}clips/${p.clip}-wide.webp`;
+    scene.prepend(img);
+    return { ...p, img };
+  });
+  const TURN = { x: 16, y: -18, z: 3, s: 0.74 };
+
+  let lean = { x: 0, y: 0 };
+  let leanTo = { x: 0, y: 0 };
+  let ticking = false;
+  let run = 0;
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const clamp01 = (t) => Math.min(Math.max(t, 0), 1);
+
+  function size() {
+    const narrow = phone.matches;
+    run = narrow ? 0 : Math.round(innerHeight * 0.7);
+    const tall = scene.offsetHeight;
+    pin.style.top = `${Math.max(16, (innerHeight - tall) / 2)}px`;
+    hold.style.height = `${run}px`;
+  }
+
+  function frame() {
+    ticking = false;
+    const narrow = phone.matches;
+    // 0 until the clip reaches its place in the middle of the screen, 1 once the page has scrolled `run` past that.
+    // A phone doesn't hold: it turns as the clip comes up the screen to there.
+    const top = deck.getBoundingClientRect().top + scrollY;
+    const holdAt = top - parseFloat(pin.style.top);
+    const from = narrow ? 0 : holdAt;
+    const to = narrow ? Math.max(holdAt, 0) + innerHeight * 0.3 : holdAt + run;
+    const p = smooth(clamp01((scrollY - from) / (to - from)));
+    const q = 1 - p;
+    lean.x += (leanTo.x - lean.x) * 0.08;
+    lean.y += (leanTo.y - lean.y) * 0.08;
+    const k = narrow ? 0.6 : 1;
+    scene.style.transform = `rotateX(${(TURN.x * k - lean.y * 5) * q}deg) rotateY(${(TURN.y * k + lean.x * 8) * q}deg) ` +
+      `rotateZ(${TURN.z * k * q}deg) scale(${1 - (1 - TURN.s) * q})`;
+    const across = scene.offsetWidth;
+    for (const pane of panes) {
+      const shown = !narrow || pane.phone;
+      pane.img.style.display = shown ? "" : "none";
+      if (!shown) continue;
+      const front = pane.z > 0;
+      const spread = 1 + p * (front ? 1.2 : 0.5);
+      pane.img.style.width = `${pane.w * across}px`;
+      pane.img.style.transform = `translate(-50%, -50%) translate3d(${pane.x * across * spread}px, ` +
+        `${pane.y * across * spread}px, ${pane.z + p * (front ? 1200 : -1600)}px)`;
+      pane.img.style.opacity = String(clamp01(1 - p * (front ? 1.8 : 1.4)));
+      pane.img.style.filter = front ? "" : "brightness(0.78)";
+    }
+    if (Math.abs(leanTo.x - lean.x) + Math.abs(leanTo.y - lean.y) > 0.002) request();
+  }
+  const request = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  };
+  const resize = () => { size(); request(); };
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", resize);
+  phone.addEventListener("change", resize);
+  if (matchMedia("(hover: hover)").matches) {
+    addEventListener("pointermove", (event) => {
+      leanTo = { x: event.clientX / innerWidth - 0.5, y: event.clientY / innerHeight - 0.5 };
+      request();
+    }, { passive: true });
+  }
+  size();
+  frame();
+}

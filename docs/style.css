@@ -134,6 +134,27 @@ h1, h2, .giant {
 }
 .clip.shown { opacity: 1; }
 
+/* The hero: the beat-making clip in 3D among a few of the app's windows. It stays put in the middle of the screen
+   while the page scrolls a little; the windows fly off and the clip turns to face you (site.js sets each transform). */
+/* The windows in front stay under the words and the button above. */
+.line { position: relative; z-index: 1; }
+.deck { position: relative; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); overflow-x: clip; }
+.deck .pin { position: sticky; perspective: 2000px; }
+.deck .scene { position: relative; transform-style: preserve-3d; will-change: transform; }
+.deck .cut { transform: translateZ(0); }
+.pane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  height: auto;
+  border-radius: var(--corner);
+  background: var(--well);
+  box-shadow: 0 18px 40px -8px rgba(8, 3, 32, 0.55);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 /* Sections rise into place as they come on screen (site.js marks what's below the fold). */
 .rise { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .rise.risen { opacity: 1; transform: none; }
