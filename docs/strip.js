@@ -16,11 +16,11 @@
   const SY = 650, SW = 1480, SH = 350, FRAMES = 7;
   const css = document.createElement("style");
   css.textContent = `
-    .td-say { text-align: center; margin: 120px auto 0; max-width: 34em; }
+    .td-say { text-align: center; max-width: 34em; }
     .td-say h3 { font-size: clamp(30px, 3.4vw, 52px); }
     .td-say p { margin: 14px auto 0; text-wrap: balance; }
     .td-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
-    .td-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 2200px; perspective-origin: 50% 40%; }
+    .td-pin { position: absolute; inset: 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 56px); perspective: 2200px; perspective-origin: 50% 40%; }
     .td-world { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
     .td-world > * { position: absolute; }
     .td-base { inset: 0; background: url(${IMG}) 0 0 / ${W}px ${H}px; border-radius: 12px; box-shadow: 0 50px 120px -20px rgba(8, 3, 32, .8), 0 0 0 1px rgba(255,255,255,.08); }
@@ -55,8 +55,11 @@
   };
 
   const stage = document.createElement("div"); stage.className = "td-stage";
-  const pin = el("td-pin", stage), hold = el("", stage), world = el("td-world", pin);
+  // The heading stays at the top of the stuck screen; the window plays in the room under it.
+  const box = el("pin-box", stage); box.dataset.pin = "";
+  const pin = el("td-pin", box), hold = el("", stage), world = el("td-world", pin);
   say.after(stage);
+  say.classList.add("pin-head"); box.prepend(say);
   el("td-base", world);
   const dim = el("td-dim", world);
   const row = el("td-row", world);
@@ -88,8 +91,16 @@
 
   let near = false, running = false;
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !running) { running = true; requestAnimationFrame(tick); } }, { rootMargin: "200px 0px" }).observe(stage);
-  const size = () => { hold.style.height = `${Math.round(innerHeight * 6)}px`; };
-  addEventListener("resize", size); size();
+  // Where the heading ends on the stuck screen, and the room left under it.
+  let under = 0, room = innerHeight;
+  const size = () => {
+    hold.style.height = `${Math.round(innerHeight * 6)}px`;
+    under = say.offsetTop + say.offsetHeight + 12; room = innerHeight - under;
+    // The scene plays under the heading, fading out as it reaches it, so what rises goes behind it.
+    pin.style.top = `${under}px`;
+    pin.style.perspectiveOrigin = `50% ${Math.round(room * 0.4)}px`;
+  };
+  addEventListener("resize", size); new ResizeObserver(size).observe(say); size();
 
   function tick() {
     if (!near) { running = false; return; }
@@ -102,11 +113,11 @@
   const EDIT0 = 0.48, EDIT = 0.062;
 
   function draw(p) {
-    const vw = innerWidth, vh = innerHeight;
+    const vw = innerWidth;
     // The camera: the whole window, then down to its strip as the window lies back, following the plugin being edited,
     // then out again.
     const hero = span(p, 0, 0.12), lie = span(p, 0.1, 0.3) * (1 - span(p, 0.88, 0.98));
-    const fit = Math.min(vw * 0.86 / W, vh * 0.8 / H), close = Math.min(vw * 0.72 / (SW + 140), vh * 0.95 / H);
+    const fit = Math.min(vw * 0.86 / W, room * 0.86 / H), close = Math.min(vw * 0.72 / (SW + 140), room * 1.05 / H);
     const k = mix(fit, close, lie);
     const now = clamp01((p - EDIT0) / (EDIT * PARTS.length)) * PARTS.length;
     const edits = span(p, EDIT0 - 0.04, EDIT0) * (1 - span(p, EDIT0 + EDIT * PARTS.length, EDIT0 + EDIT * PARTS.length + 0.05));
@@ -114,7 +125,7 @@
     const followX = mix(focus.x + focus.w / 2, next.x + next.w / 2, span(now % 1, 0.8, 1));
     const rx = mix(mix(16, 0, hero), 62, lie), ry = mix(-12, 0, hero) + edits * mix(-8, 8, (followX - 60) / 1350);
     const fx = mix(mix(W / 2, 800, lie), mix(800, followX + 55, 0.15), edits), fy = mix(H / 2, 880, lie);
-    world.style.transform = `translate3d(${vw / 2}px, ${vh * mix(0.5, 0.62, lie)}px, 0) scale(${k}) rotateY(${ry}deg) rotateX(${rx}deg) translate3d(${-fx}px, ${-fy}px, 0)`;
+    world.style.transform = `translate3d(${vw / 2}px, ${room * mix(0.5, 0.62, lie)}px, 0) scale(${k}) rotateY(${ry}deg) rotateX(${rx}deg) translate3d(${-fx}px, ${-fy}px, 0)`;
     dim.style.opacity = String(0.55 * lie);
     row.style.opacity = String(span(p, 0.06, 0.12) * (1 - span(p, 0.88, 0.94)));
 

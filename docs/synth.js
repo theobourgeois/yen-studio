@@ -37,7 +37,7 @@
 
   const extra = document.createElement("style");
   extra.textContent = `
-    .fx-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 2400px; }
+    .fx-pin { position: absolute; inset: 0; overflow: hidden; perspective: 2400px; }
     .fx-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
     .fx-layer { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform; }
     .fx-layer video { display: block; width: 100%; aspect-ratio: 1344/982; border-radius: var(--corner); background: var(--well); box-shadow: 0 30px 70px -12px rgba(8, 3, 32, 0.7); }
@@ -48,6 +48,9 @@
   `;
   document.head.append(extra);
   const stage = document.createElement("div"); stage.className = "sx-stage";
+  // The heading stays at the top of the stuck screen; the windows play in the room under it.
+  const box = document.createElement("div"); box.className = "pin-box"; box.dataset.pin = "";
+  const head = section.querySelector(".head"); head.classList.add("pin-head");
   const pin = document.createElement("div"); pin.className = "fx-pin";
   const canvas = document.createElement("canvas"); canvas.className = "sx-wave";
   const scene = document.createElement("div"); scene.className = "fx-scene";
@@ -63,7 +66,7 @@
     el.append(tag); scene.append(el);
     return { el, video, tag };
   });
-  pin.append(canvas, scene); stage.append(pin);
+  pin.append(canvas, scene); box.append(head, pin); stage.append(box);
   const hold = document.createElement("div"); stage.append(hold);
   section.append(stage);
   playWhileSeen(stage, layers.map((l) => l.video));
@@ -87,11 +90,12 @@
   const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground").trim() || "#5a2ee6";
   let yaw = -0.5, yawTo = -0.5, pitch = 0.5, pitchTo = 0.5, ticking = false;
   let lean = { x: 0, y: 0 }, leanTo = { x: 0, y: 0 };
+  // Where the heading ends on the stuck screen, and the room left under it.
+  let under = 0, room = innerHeight;
   const size = () => {
     hold.style.height = `${Math.round(innerHeight * 3.4)}px`;
-    // The window sits in the middle of the pinned screen: pull it up to just under the heading.
-    const windowHeight = Math.min(innerWidth * 0.62, 900, innerHeight * 0.78 * 1344 / 982) * 982 / 1344;
-    stage.style.marginTop = `${Math.round(Math.min(0, 48 - (innerHeight - windowHeight) / 2))}px`;
+    under = head.offsetTop + head.offsetHeight + 12; room = innerHeight - under;
+    scene.style.top = `${under}px`;
     const r = devicePixelRatio || 1;
     canvas.width = canvas.offsetWidth * r; canvas.height = canvas.offsetHeight * r;
   };
@@ -101,7 +105,7 @@
     if (fade <= 0) return;
     g.globalAlpha = 1;
     const at = p * (FRAMES - 1);
-    const scale = Math.min(W * 0.42, H * 0.56), cx = W * 0.5, cy = H * 0.36;
+    const scale = Math.min(W * 0.42, H * 0.56), cx = W * 0.5, cy = (under + room * 0.36) * r;
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const project = (x, y, z) => {
       const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw;
@@ -142,7 +146,7 @@
     wave(smooth(clamp01((scrollY - top + innerHeight) / (stage.offsetHeight))), span(p, 0.04, 0.24));
     // Each screen's width is the row's; the window and the stack are it scaled up.
     const B = Math.min(innerWidth * 0.27, 470), gap = Math.min(innerWidth * 0.035, 52), H = B * 982 / 1344;
-    const big = Math.min(innerWidth * 0.62, 900, innerHeight * 0.78 * 1344 / 982) / B;
+    const big = Math.min(innerWidth * 0.62, 900, room * 0.86 * 1344 / 982) / B;
     layers.forEach((l, i) => {
       // The window: all at the middle, one on top of another.
       let x = 0, y = 0, z = -i * 2, ry = 0, rx = 0, s = big;
@@ -151,7 +155,7 @@
       ry = mix(ry, -36, apart); rx = mix(rx, 10, apart); s = mix(s, big * 0.8, apart);
       // The row: three screens facing you, the outer two turned in, like a desk of monitors.
       const side = i - 1;
-      x = mix(x, side * (B + gap), row); y = mix(y, innerHeight * 0.04, row); z = mix(z, Math.abs(side) * B * 0.12, row);
+      x = mix(x, side * (B + gap), row); y = mix(y, -Math.min(45, room * 0.06), row); z = mix(z, Math.abs(side) * B * 0.12, row);
       ry = mix(ry, -side * 16, row); rx = mix(rx, 0, row); s = mix(s, 1, row);
       l.el.style.width = `${B}px`;
       l.el.style.transform = `translate(-50%, -50%) translate3d(${x + lean.x * 20}px, ${y + lean.y * 12}px, ${z}px) rotateY(${ry + lean.x * 6}deg) rotateX(${rx - lean.y * 4}deg) scale(${s})`;
@@ -167,5 +171,6 @@
     const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
     yawTo = -0.5 + x * 0.6; pitchTo = 0.5 - y * 0.3; leanTo = { x, y }; request();
   }, { passive: true });
+  new ResizeObserver(() => { size(); request(); }).observe(head);
   size(); frame();
 })();
