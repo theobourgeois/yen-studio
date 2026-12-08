@@ -413,8 +413,8 @@ for (const { flow, picks, cards } of galleries) {
 
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
-const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .show, .desk, .pair, .aside), main.col > section > .cut")]
-  .filter((element) => !element.matches(".head h2") && element.getBoundingClientRect().top > innerHeight);
+const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.show, .desk, .pair, .aside), main.col > section > .cut")]
+  .filter((element) => element.getBoundingClientRect().top > innerHeight);
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
@@ -425,6 +425,43 @@ const rise = new IntersectionObserver((entries) => {
 for (const element of rising) {
   element.classList.add("rise");
   rise.observe(element);
+}
+
+// Each section's heading comes out from behind what's above it: tucked up under it, small and soft, it slides down
+// and forward with the scroll, so one part of the page grows out of the last. Tied to the scroll, both ways.
+if (!still) {
+  const heads = [...document.querySelectorAll("main.col > section > :is(.head, h2)")].map((element) => ({ element, top: 0, tuck: 0 }));
+  const ease = (t) => t * t * (3 - 2 * t);
+  const measure = () => {
+    for (const head of heads) {
+      const { element } = head;
+      element.style.transform = "";
+      const box = element.getBoundingClientRect();
+      head.top = box.top + scrollY;
+      // Up to the bottom of what's above, then half its own height further: it starts half hidden behind it.
+      let above = element.previousElementSibling ?? element.parentElement.previousElementSibling;
+      while (above?.lastElementChild && above.matches("section")) above = above.lastElementChild;
+      const bottom = above ? above.getBoundingClientRect().bottom + scrollY : head.top;
+      head.tuck = Math.min(Math.max(head.top - bottom, 0) + box.height * 0.5, innerHeight * 0.42);
+    }
+    place();
+  };
+  const place = () => {
+    for (const { element, top, tuck } of heads) {
+      // From its top at the screen's bottom to a third of the way down: slowly, over most of a screen.
+      const t = Math.min(Math.max((scrollY + innerHeight - top) / (innerHeight * 0.67), 0), 1);
+      const e = ease(t);
+      element.style.transform = e < 1 ? `translateY(${(-(1 - e) * tuck).toFixed(1)}px) scale(${(0.9 + 0.1 * e).toFixed(4)})` : "";
+      element.style.opacity = e < 1 ? (0.05 + 0.95 * e).toFixed(3) : "";
+      element.style.filter = e < 0.98 ? `blur(${((1 - e) * 10).toFixed(2)}px)` : "";
+      element.style.zIndex = e < 1 ? "-1" : "";
+    }
+  };
+  for (const { element } of heads) element.classList.add("tucks");
+  let queued = 0;
+  addEventListener("scroll", () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(place); }, { passive: true });
+  new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);
+  measure();
 }
 
 // A window narrowed past the line, or a phone turned: the clips it has already loaded change to that shape's cut.
