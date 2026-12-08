@@ -7,7 +7,7 @@
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData === true;
 const phone = matchMedia("(max-width: 640px)");
 
-// What a clip's Play and Pause buttons call it. The effects' are their buttons' names, so they aren't here.
+// What a clip's Play and Pause buttons call it. The galleries' are their buttons' names, so they aren't here.
 const NAMES = {
   hero: "beat-making", assistant: "assistant", song: "playlist", rack: "channel rack", stems: "stems",
   serum: "plugin", synth: "Y-Synth", strip: "channel strip", sampling: "Sampling",
@@ -19,6 +19,9 @@ const nameOf = (clip) => NAMES[clip] ?? picks.find((pick) => pick.dataset.clip =
 // `scripts/site-effects.ts` (the effects': 0.3 of it, at most 2.5 s) take them. Recut one there, change it here.
 const POSTER_AT = {
   hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, strip: 0.85, stems: 0.8, sampling: 0.85, assistant: 0.93,
+  // "Also in there.": the mixer's, the notepad's and export's posters are each at a moment its filming marked, and the
+  // piano roll's once its chords are all in.
+  "more-mixer": 0.557, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
 };
 const posterSeconds = (video) => {
   const fraction = POSTER_AT[video.dataset.clip];
@@ -87,11 +90,10 @@ const seen = new IntersectionObserver((entries) => {
   }
 }, { threshold: 0.2 });
 
-// The effects' gallery has a window for each effect, made from its button, which names its clip, shapes and words.
-const flow = document.querySelector("[data-flow]");
-const cards = !flow ? [] : picks.map((button) => {
-  const card = document.createElement("div");
-  card.className = "card far";
+// A gallery (the effects', and what else is in there) has a window for each pick, made from its button, which names its
+// clip, shapes and words. One marked `data-stack` is also a plain list of its clips, each under its name and words, which
+// a phone and someone who asked for less motion see instead (style.css says which).
+function clipOf(button) {
   const video = document.createElement("video");
   video.className = "clip";
   video.dataset.clip = button.dataset.clip;
@@ -99,14 +101,46 @@ const cards = !flow ? [] : picks.map((button) => {
   video.muted = true;
   video.preload = "none";
   video.setAttribute("aria-label", button.dataset.label);
-  video.inFlow = true;
-  card.append(video);
-  flow.append(card);
-  const shape = (name) => {
-    const [, width, height] = button.dataset.shape.match(new RegExp(`--${name}:(\\d+)/(\\d+)`));
-    return width / height;
-  };
-  return { button, card, video, wide: shape("wide"), phone: shape("phone"), width: 0 };
+  return video;
+}
+
+const galleries = [...document.querySelectorAll("[data-show]")].map((show) => {
+  const flow = show.querySelector("[data-flow]");
+  const buttons = [...show.querySelectorAll(".pick")];
+  const cards = buttons.map((button) => {
+    const card = document.createElement("div");
+    card.className = "card far";
+    const video = clipOf(button);
+    video.inFlow = true;
+    card.append(video);
+    flow.append(card);
+    const shape = (name) => {
+      const [, width, height] = button.dataset.shape.match(new RegExp(`--${name}:(\\d+)/(\\d+)`));
+      return width / height;
+    };
+    return { button, card, video, wide: shape("wide"), phone: shape("phone"), width: 0 };
+  });
+  if (show.hasAttribute("data-stack")) {
+    const stack = document.createElement("div");
+    stack.className = "stack";
+    for (const button of buttons) {
+      const item = document.createElement("div");
+      item.className = "item";
+      const name = document.createElement("h3");
+      name.textContent = button.textContent;
+      const say = document.createElement("p");
+      say.textContent = button.dataset.say;
+      const cut = document.createElement("div");
+      cut.className = "cut";
+      const video = clipOf(button);
+      video.setAttribute("style", button.dataset.shape);
+      cut.append(video);
+      item.append(name, say, cut);
+      stack.append(item);
+    }
+    show.append(stack);
+  }
+  return { flow, picks: buttons, cards };
 });
 
 const videos = [...document.querySelectorAll("video[data-clip]")];
@@ -143,11 +177,11 @@ for (const video of videos) {
   seen.observe(video);
 }
 
-// The effects' gallery: one window in front, playing on a loop, and two on each side, turned away and still. Pointing at
-// an effect's name, clicking one on the side, swiping (or a trackpad's sideways scroll) and the arrow keys bring one to
+// Each gallery: one window in front, playing on a loop, and two on each side, turned away and still. Pointing at
+// a name, clicking one on the side, swiping (or a trackpad's sideways scroll) and the arrow keys bring one to
 // the front. Until someone does, it moves on to the next after one whole loop (from its poster's moment round to it
 // again), through all of them.
-if (flow) {
+for (const { flow, picks, cards } of galleries) {
   const caption = flow.parentElement.querySelector("figcaption");
   const count = cards.length;
   // How far each step out from the front is made smaller and turned, and how much of each hides behind the one inside it.
@@ -340,7 +374,7 @@ if (flow) {
 
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
-const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .more > div, .show, .pair, .aside), main.col > section > .cut")]
+const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.head, h2, .show, .pair, .aside), main.col > section > .cut")]
   .filter((element) => !element.matches(".head h2") && element.getBoundingClientRect().top > innerHeight);
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
