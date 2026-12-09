@@ -10,7 +10,7 @@
     .sc-veil { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
     .sc-spot { position: absolute; opacity: 0; box-shadow: 0 0 26px 2px rgba(132,96,255,.6), 0 0 48px 200vmax rgba(8,4,24,.62); }
     .sc-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
-    .sc-pin { position: absolute; inset: 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 56px); }
+    .sc-pin { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 56px); }
     .sc-clip { position: absolute; left: 50%; overflow: hidden; background: #14181b; border-radius: 12px; transform: translateX(-50%);
       box-shadow: 0 50px 120px -20px rgba(8, 3, 32, .8), 0 0 0 1px rgba(255,255,255,.08); }
     .sc-clip video { display: block; width: 100%; height: 100%; }
@@ -79,9 +79,10 @@
       pin.style.top = `${under}px`;
       const k = Math.min(innerWidth * 0.92 / w, room * 0.92 / h);
       Object.assign(frame.style, { width: `${Math.round(w * k)}px`, height: `${Math.round(h * k)}px`, top: `${Math.round((room - h * k) / 2)}px` });
-      // The clip's shadow fades out in the room under it rather than stopping at the screen's edge in a line.
-      const below = Math.max(8, Math.round((room - h * k) / 2));
-      pin.style.maskImage = `linear-gradient(transparent, #000 56px, #000 calc(100% - ${below}px), transparent)`;
+      // The pin reaches past the screen's bottom so the clip's shadow, as the scene scrolls away, fades out under it
+      // rather than stopping at the screen's edge in a line (the room under the clip is often too little to fade in).
+      pin.style.bottom = "-200px";
+      pin.style.maskImage = "linear-gradient(transparent, #000 56px, #000 calc(100% - 200px), transparent)";
     };
     addEventListener("resize", size); new ResizeObserver(size).observe(head); size();
 

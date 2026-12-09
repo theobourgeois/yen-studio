@@ -12,7 +12,7 @@
   pair.replaceWith(say); say.classList.add("aw-say");
 
   // The add clip's frame (2400 × 1148), and where its strip sits in it: the edit clip, filmed at 2164 × 680, lies there.
-  const W = 2400, H = 1148, SX = 0, SY = 581, SW = 1803, SH = 567, EW = 2164, EK = SW / EW;
+  const TAIL = 200, W = 2400, H = 1148, SX = 0, SY = 581, SW = 1803, SH = 567, EW = 2164, EK = SW / EW;
   // The strip's parts that stand up, in the edit clip's pixels: the note effects, then each plugin, cut at the middle of
   // the gaps between them so the pointer is never lost crossing one; the strip's bar above them stays in the window.
   const TOP = 66, BOT = 668, CUTS = [0, 96, 804, 1498, EW];
@@ -22,7 +22,7 @@
     .aw-say h3 { font-size: clamp(30px, 3.4vw, 52px); }
     .aw-say p { margin: 14px auto 0; text-wrap: balance; }
     .aw-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
-    .aw-pin { position: absolute; inset: 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 56px); perspective: 2400px; }
+    .aw-pin { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 56px); perspective: 2400px; }
     .aw-world { position: absolute; left: 0; top: 0; width: ${W}px; height: ${H}px; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
     .aw-world > * { position: absolute; }
     .aw-add, .aw-edit { display: block; background: #14181b; }
@@ -75,6 +75,10 @@
     hold.style.height = `${Math.round(innerHeight * 5)}px`;
     under = say.offsetTop + say.offsetHeight + 12; room = innerHeight - under;
     pin.style.top = `${under}px`;
+    // The pin reaches past the screen's bottom so the window's shadow, as the scene scrolls away, fades out under it
+    // rather than stopping at the screen's edge in a line.
+    pin.style.bottom = `${-TAIL}px`;
+    pin.style.maskImage = `linear-gradient(transparent, #000 56px, #000 calc(100% - ${TAIL}px), transparent)`;
   };
   addEventListener("resize", size); new ResizeObserver(size).observe(say); size();
 
