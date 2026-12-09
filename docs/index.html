@@ -18,10 +18,9 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=22">
-<script src="site.js?v=22" defer></script>
-<script src="synth.js?v=11" defer></script>
+<script src="site.js?v=23" defer></script>
+<script src="synth.js?v=12" defer></script>
 <script src="knows.js?v=11" defer></script>
-<script src="strip.js?v=4" defer></script>
 <script src="wall.js?v=3" defer></script>
 <script src="anywhere.js?v=5" defer></script>
 <script src="scrub.js?v=3" defer></script>
@@ -158,22 +157,13 @@
   <div class="cut"><video class="clip" data-clip="auto-routing" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="A snare sample is dragged from the browser into the channel rack. It gets its own mixer insert, named Snare and coloured like the drums, which lights up, then the drums bus it's sent to lights up."></video></div>
 </section>
 
-<section id="strip">
-  <div class="pair">
-    <div class="say">
-      <h3>A channel strip for every sound.</h3>
-      <p>Every sound has its own insert: its note effects and plugins, each one edited right there in the strip.</p>
-    </div>
-    <div class="cut"><video class="clip" data-clip="strip" style="--wide:2400/1162;--phone:1844/1086" muted playsinline loop preload="none" aria-label="Chords is picked in the channel rack and its strip fills in below. A Chord note effect is added, a split by band puts Y-Sat on the mids only, and the pattern plays."></video></div>
-  </div>
-</section>
-
 <section id="more">
   <h2>Also in there.</h2>
   <div class="show" data-show data-stack>
     <ul class="picks row">
       <li><button type="button" class="pick" data-clip="more-recording" data-shape="--wide:1400/834;--phone:900/996" data-label="A vocal is recorded over its first take twice more while the song plays. The three takes stack up in one clip, their lanes open below it, and the best part of each is picked out." data-say="Audio and MIDI. Record take after take, then comp the best parts.">Recording</button></li>
       <li><button type="button" class="pick" data-clip="sampling" data-shape="--wide:2400/864;--phone:1584/1036" data-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays." data-say="Open a sample and it hears the beats and the key, and points out the best parts. Fit one to your song and drag it into a flip.">Sampling</button></li>
+      <li><button type="button" class="pick" data-clip="stems" data-shape="--wide:2400/900;--phone:1268/940" data-label="A clip is split, and its drums, bass and the rest appear on the tracks below it." data-say="Split a sample into vocals, drums, bass, guitar and piano, or turn a clip into notes. It runs on your Mac.">Stem separation</button></li>
       <li><button type="button" class="pick" data-clip="more-notes" data-shape="--wide:1400/608;--phone:900/576" data-label="A sung line opens as notes, each a little off its semitone. Correct pitch snaps them all on while it plays, then one note is dragged up a tone." data-say="Every note of a vocal or a sample, drawn where it lands. Snap them onto pitch, or drag one to another note.">Pitch editing</button></li>
       <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found on your Mac.">Notepad</button></li>
       <li><button type="button" class="pick" data-clip="more-export" data-shape="--wide:924/950;--phone:900/926" data-label="The export window: MP3, FLAC and MIDI are added to WAV, stems are switched on, and the export renders and lists the finished files, the song and each mixer track." data-say="WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.">Export</button></li>
