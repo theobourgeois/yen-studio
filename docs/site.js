@@ -23,7 +23,7 @@ const POSTER_AT = {
   hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, stems: 0.8, sampling: 0.85, assistant: 0.93,
   // "Also in there.": the mixer's, the notepad's and export's posters are each at a moment its filming marked, and the
   // piano roll's once its chords are all in.
-  "more-mixer": 0.536, "y-vocal-listen": 0.95, "auto-routing": 0.75, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
+  "more-mixer": 0.201, "y-vocal-listen": 0.95, "auto-routing": 0.75, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,
 };
 const posterSeconds = (video) => {
   const fraction = POSTER_AT[video.dataset.clip];
