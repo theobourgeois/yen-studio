@@ -539,18 +539,21 @@ if (!still) addEventListener("DOMContentLoaded", () => {
       let above = element.previousElementSibling ?? element.closest("section").previousElementSibling;
       while (above?.lastElementChild && above.matches("section")) above = above.lastElementChild;
       const bottom = above ? above.getBoundingClientRect().bottom + scrollY : head.top;
-      head.tuck = Math.min(Math.max(head.top - bottom, 0) + box.height * 0.5, innerHeight * 0.42);
+      head.tuck = Math.min(Math.max(head.top - bottom, 0) + box.height * 0.5, innerHeight * (phone.matches ? 0.05 : 0.42));
     }
     place();
   };
   const place = () => {
+    // A phone's screen is short and read as it comes: there a heading only rises a little and is clear before it's
+    // halfway up, never soft while it's read.
+    const small = phone.matches;
     for (const { element, top, tuck } of heads) {
       // From its top at the screen's bottom to a third of the way down: slowly, over most of a screen.
-      const t = Math.min(Math.max((scrollY + innerHeight - top) / (innerHeight * 0.67), 0), 1);
+      const t = Math.min(Math.max((scrollY + innerHeight - top) / (innerHeight * (small ? 0.3 : 0.67)), 0), 1);
       const e = ease(t);
-      element.style.transform = e < 1 ? `translateY(${(-(1 - e) * tuck).toFixed(1)}px) scale(${(0.9 + 0.1 * e).toFixed(4)})` : "";
+      element.style.transform = e < 1 ? `translateY(${(-(1 - e) * tuck).toFixed(1)}px)${small ? "" : ` scale(${(0.9 + 0.1 * e).toFixed(4)})`}` : "";
       element.style.opacity = e < 1 ? (0.05 + 0.95 * e).toFixed(3) : "";
-      element.style.filter = e < 0.98 ? `blur(${((1 - e) * 10).toFixed(2)}px)` : "";
+      element.style.filter = e < 0.98 && !small ? `blur(${((1 - e) * 10).toFixed(2)}px)` : "";
       element.style.zIndex = e < 1 ? "-1" : "";
     }
   };
@@ -586,13 +589,13 @@ if (deck && !still) {
   const hold = document.createElement("div");
   deck.append(hold);
   // Where each window hangs, as fractions of the clip's width (x, y from its centre), z in px (in front > 0), w its
-  // width. `phone`: shown on a phone too.
+  // width. `phone`: shown on a phone too (none are: at that size they were only faint shapes round the clip).
   const PANES = [
     { clip: "serum", shape: "2400/1354", x: 0.53, y: -0.1, z: -380, w: 0.44 },
     { clip: "fx-limiter", shape: "1400/862", x: -0.36, y: -0.24, z: 160, w: 0.2 },
-    { clip: "fx-wide", shape: "1120/1000", x: 0.3, y: -0.22, z: 300, w: 0.17, phone: true },
-    { clip: "synth", shape: "1344/982", x: 0.45, y: 0.2, z: 220, w: 0.24, phone: true },
-    { clip: "fx-eq", shape: "1400/784", x: -0.43, y: 0.25, z: 280, w: 0.27, phone: true },
+    { clip: "fx-wide", shape: "1120/1000", x: 0.3, y: -0.22, z: 300, w: 0.17 },
+    { clip: "synth", shape: "1344/982", x: 0.45, y: 0.2, z: 220, w: 0.24 },
+    { clip: "fx-eq", shape: "1400/784", x: -0.43, y: 0.25, z: 280, w: 0.27 },
   ];
   // Each window is its own clip, playing, from the moment its still was taken. They load once the hero is near, and
   // only play while they can be seen (the hero near the screen, the window not yet flown off).
