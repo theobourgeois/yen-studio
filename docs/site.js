@@ -523,7 +523,8 @@ for (const element of rising) {
 // Each section's heading comes out from behind what's above it: tucked up under it, small and soft, it slides down
 // and forward with the scroll, so one part of the page grows out of the last. Tied to the scroll, both ways. A scene's
 // heading rides at the top of its pinned screen (`.pin-head`, put there by its script, so this waits for them).
-if (!still) addEventListener("DOMContentLoaded", () => {
+// A phone or an upright tablet brings its headings in its own way (phone.js).
+if (!still && !matchMedia("(max-width: 900px)").matches) addEventListener("DOMContentLoaded", () => {
   const heads = [...document.querySelectorAll("main.col > section > :is(.head, h2), main.col > section [data-pin] > .pin-head")]
     .map((element) => ({ element, top: 0, tuck: 0 }));
   const ease = (t) => t * t * (3 - 2 * t);
@@ -579,7 +580,8 @@ phone.addEventListener("change", () => {
 // away) and the clip turns to face you, flat as every other clip. The pointer leans it a little. Asked for reduced
 // motion, it's just the clip.
 const deck = document.querySelector("[data-deck]");
-if (deck && !still) {
+// A phone opens on it with an entrance of its own instead (phone.css).
+if (deck && !still && !phone.matches) {
   const scene = deck.querySelector(".scene");
   const pin = document.createElement("div");
   pin.className = "pin";

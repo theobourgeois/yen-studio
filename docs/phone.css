@@ -1,0 +1,142 @@
+/* The phone, and a tablet held upright (up to 900px wide), where the wide screen's scroll scenes are off: made for a
+   thumb, not a squeezed desktop page (phone.js builds what this styles). Everything that moves here moves on the
+   compositor (transform and opacity), plays once as it comes on screen or as the page opens, and is never tied to each
+   scroll frame; asked for less motion, it all stands still. Nothing here reaches a screen wider than 900px. */
+
+@media (max-width: 900px) {
+  /* A notched phone turned sideways: the page's colour runs to the edges, its words keep clear of the notch. */
+  :root { --margin: max(clamp(16px, 4vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right)); }
+
+  /* Sections come on screen by phone.js, not site.js's rise. */
+  .rise, .rise.risen { opacity: 1; transform: none; transition: none; }
+
+  /* Brought in as each comes on screen (phone.js marks only what's below the fold at load, so nothing on screen
+     blinks). A clip settles up and in, a row of windows glides in from the side. */
+  .ph-in {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--ph-delay, 0s);
+  }
+  .ph-in.ph-clip { transform: translate3d(0, 36px, 0) scale(0.95); }
+  .ph-in.ph-on { opacity: 1; transform: none; }
+  /* A row's windows glide in inside it (`translate`, beside the scroll-run transform), so nothing pokes past the page. */
+  .ph-in.ph-row { transform: none; }
+  .ph-in.ph-row .ph-slide { translate: 72px 0; transition: translate 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .ph-in.ph-row .ph-slide:nth-child(2) { transition-delay: 0.05s; }
+  .ph-in.ph-row.ph-on .ph-slide { translate: none; }
+
+  /* A row you swipe: one window at a time in the middle, the next peeking in at the edge, the page's width edge to
+     edge. Native scrolling and snapping, so it coasts and settles like the phone's own. */
+  .ph-swipe { position: relative; margin-top: clamp(24px, 3vw, 40px); }
+  .desk.ph-strip, .stack.ph-strip {
+    --slide: min(80%, 560px);
+    --space: 12px;
+    display: flex;
+    gap: var(--space);
+    margin: 0 calc(50% - 50vw);
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    align-items: center;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ph-strip::-webkit-scrollbar { display: none; }
+  /* Room before the first and after the last, so each can stand in the middle. */
+  .ph-strip::before, .ph-strip::after { content: ""; flex: 0 0 calc((100% - var(--slide)) / 2 - var(--space)); }
+  .ph-strip:focus-visible { outline-offset: -4px; }
+  .ph-slide {
+    flex: 0 0 var(--slide);
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    text-align: center;
+  }
+  /* Each window at the width its shape allows, its name and words right under it. */
+  .ph-stage { display: flex; justify-content: center; }
+  .ph-stage .cut { flex: none; width: var(--fit, 100%); margin: 0; }
+  .ph-slide figcaption, .ph-slide h3 { margin-top: 16px; }
+  .desk .ph-slide b, .stack .ph-slide h3 { font: 900 22px/1.1 "Archivo", system-ui, sans-serif; font-stretch: 125%; letter-spacing: -0.01em; text-transform: none; }
+  .desk .ph-slide span, .stack .ph-slide p { display: block; margin: 6px auto 0; max-width: 30em; text-wrap: balance; }
+  .ph-slide:not(.ph-now) { cursor: pointer; }
+
+  /* Where you are along the row: a thin track, a light that slides along it with your thumb. */
+  .ph-bar { position: relative; width: var(--track, 84px); height: 3px; margin: 22px auto 0; border-radius: 2px; background: rgba(255, 255, 255, 0.24); overflow: hidden; }
+  .ph-bar i { position: absolute; inset: 0 auto 0 0; width: var(--thumb, 14px); border-radius: inherit; background: var(--type); will-change: transform; }
+
+  /* The nav: the sections' names stay, in a row the thumb can slide, edges fading out. */
+  .topnav-links { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent); mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
+}
+
+/* The side windows lean back and dim as they leave the middle, run by the row's own scroll, off the main thread. */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .ph-slide { animation: ph-focus linear both; animation-timeline: view(inline); }
+    /* A window's name and words are its own: they fade out before they could peek in at the edge. */
+    .ph-slide > :not(.ph-stage) { animation: ph-say linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes ph-say {
+  0%, 22% { opacity: 0; }
+  42%, 58% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@keyframes ph-focus {
+  0% { opacity: 0.5; transform: scale(0.92); transform-origin: 0% 50%; }
+  50% { opacity: 1; transform: none; transform-origin: 50% 50%; }
+  100% { opacity: 0.5; transform: scale(0.92); transform-origin: 100% 50%; }
+}
+
+@media (max-width: 560px) {
+  .topnav-in { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .topnav-brand span { display: none; }
+  .topnav-links { display: flex; justify-self: stretch; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .topnav-links::-webkit-scrollbar { display: none; }
+  .topnav-links a { padding: 0 10px; font-size: 13px; }
+  .topnav-docs { display: none; }
+  .topnav-brand { min-height: 44px; min-width: 32px; }
+}
+
+/* The phone's opening: as the page opens, the headline comes up line by line and the words and button follow; the
+   beat-making clip swings round from its tilt to face you once its picture is in (no scroll needed, none tied to it). */
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .headline, .line .say p, .line .button { animation: ph-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .line .say p:first-child { animation-delay: 0.1s; }
+  .line .say p.fine { animation-delay: 0.16s; }
+  .line .button { animation-delay: 0.22s; }
+  @supports selector(:has(*)) {
+    .deck { perspective: 1400px; }
+    .deck .scene { transform: var(--ph-tilt); }
+    .deck .scene:has(.clip.shown) { transform: none; animation: ph-face 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+  }
+}
+:root { --ph-tilt: translate3d(0, 48px, 0) rotateX(16deg) rotateY(-14deg) rotateZ(2deg) scale(0.84); }
+@keyframes ph-face { from { transform: var(--ph-tilt); } }
+@keyframes ph-up { from { opacity: 0; transform: translate3d(0, 28px, 0); } }
+
+/* Touch: no grey flash on a tap, a little give under the thumb instead, and no hover colour left stuck after one. */
+@media (hover: none) {
+  a, button, .clip { -webkit-tap-highlight-color: transparent; }
+  a:hover { color: inherit; }
+  .button:hover { background: var(--type); color: var(--ground); }
+  .topnav-get:hover { background: var(--type); color: var(--ground); }
+  .foot a:hover { color: inherit; }
+  .button, .topnav-get, .giant { transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.18s; }
+  .button:active, .topnav-get:active { transform: scale(0.96); }
+  .giant:active { opacity: 0.7; }
+}
+
+@media (max-width: 640px) {
+  /* The bar's Docs link, a thumb's height. */
+  .to-docs { padding: 13px 8px; margin-right: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-in { opacity: 1; transform: none; transition: none; }
+  .ph-strip { scroll-behavior: auto; }
+}
