@@ -15,7 +15,7 @@ import { NAV } from "./nav.mjs";
 const here = import.meta.dirname;
 const site = path.resolve(here, "../docs");
 const out = path.join(site, "docs");
-const SITE_URL = "https://theobourgeois.github.io/yen-studio/";
+const SITE_URL = "https://yenstudio.ca/";
 const DOWNLOAD = "https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg";
 
 const problems = [];
