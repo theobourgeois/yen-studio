@@ -1,5 +1,6 @@
-// Y-Synth's section on a wide screen: its window comes apart into three pages, which settle side by side as
-// 1 Play, 2 Voice, 3 Effects, while its wavetable sweeps behind them with the scroll. Phones and reduced motion keep
+// Y-Synth's section on a wide screen: its window comes apart into three pages, each in a finish of its own, which
+// settle side by side as 1 its voice (Arctic), 2 its effects (Silver), 3 its presets (Gold), while its wavetable
+// sweeps behind them with the scroll. Phones and reduced motion keep
 // the single clip. Uses site.js's globals (root, still).
 (() => {
   const section = document.querySelector("#synth");
@@ -16,9 +17,9 @@
   document.head.append(css);
 
   // A clip, or a stretch of one, looping; it plays while `on` says so.
-  const PLAY = { clip: "synth", from: 0.2, to: 14.4 };
-  const VOICE = { clip: "synth-voice" };
-  const FX = { clip: "synth-fx" };
+  const VOICE = { clip: "synth-sound" };
+  const FX = { clip: "synth-effects" };
+  const PRESETS = { clip: "synth-presets" };
   function clip({ clip, from = 0, to = Infinity }) {
     const video = document.createElement("video");
     video.muted = true; video.loop = to === Infinity; video.playsInline = true; video.preload = "auto";
@@ -55,9 +56,9 @@
   const canvas = document.createElement("canvas"); canvas.className = "sx-wave";
   const scene = document.createElement("div"); scene.className = "fx-scene";
   const LAYERS = [
-    [PLAY, "Play", "Drag between six versions of your sound, then turn five feel knobs."],
-    [VOICE, "Voice", "Three wavetables, a sub and noise, two filters. Drag an LFO onto any knob."],
-    [FX, "Effects", "Stack its effects in a rack, in any order."],
+    [VOICE, "Make any sound", "Complete control over your synth's voice."],
+    [FX, "16 effects", "Studio-grade effects, built in."],
+    [PRESETS, "100 presets built in", "Bass, leads, keys and pads to start from."],
   ];
   const layers = LAYERS.map(([source, name, line], i) => {
     const el = document.createElement("div"); el.className = "fx-layer";
