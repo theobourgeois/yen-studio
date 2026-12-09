@@ -9,7 +9,7 @@ const phone = matchMedia("(max-width: 640px)");
 
 // What a clip's Play and Pause buttons call it. The galleries' are their buttons' names, so they aren't here.
 const NAMES = {
-  hero: "beat-making", assistant: "assistant", song: "playlist", rack: "channel rack", stems: "stems",
+  hero: "beat-making", assistant: "assistant", song: "playlist", rack: "channel rack",
   serum: "plugin", synth: "Y-Synth", strip: "channel strip", sampling: "Sampling",
   "more-piano": "piano roll", "y-vocal-listen": "Y-Vocal", "auto-routing": "routing",
   "fx-anywhere-add": "effects", "fx-anywhere-edit": "effects", "more-automation": "automation", "more-mixer": "mixer",
@@ -20,7 +20,7 @@ const nameOf = (clip) => NAMES[clip] ?? picks.find((pick) => pick.dataset.clip =
 // When each poster is in its clip, as `scripts/site-cuts.ts` (`CUTS`, a fraction of the clip) and
 // `scripts/site-effects.ts` (the effects': 0.3 of it, at most 2.5 s) take them. Recut one there, change it here.
 const POSTER_AT = {
-  hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, strip: 0.85, stems: 0.8, sampling: 0.85, assistant: 0.93,
+  hero: 0.62, serum: 0.415, rack: 0.7, synth: 0.45, song: 0.72, strip: 0.85, sampling: 0.85, assistant: 0.93,
   // "Also in there.": the mixer's, the notepad's and export's posters are each at a moment its filming marked, and the
   // piano roll's once its chords are all in.
   "more-mixer": 0.536, "y-vocal-listen": 0.95, "auto-routing": 0.75, "more-notepad": 0.597, "more-export": 0.21, "more-piano": 0.75,

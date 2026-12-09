@@ -18,14 +18,13 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=21">
-<script src="site.js?v=20" defer></script>
+<script src="site.js?v=21" defer></script>
 <script src="synth.js?v=10" defer></script>
 <script src="knows.js?v=11" defer></script>
 <script src="strip.js?v=4" defer></script>
-<script src="stems.js?v=2" defer></script>
 <script src="wall.js?v=2" defer></script>
-<script src="anywhere.js?v=4" defer></script>
-<script src="scrub.js?v=1" defer></script>
+<script src="anywhere.js?v=5" defer></script>
+<script src="scrub.js?v=2" defer></script>
 </head>
 <body>
 
@@ -126,24 +125,6 @@
   <div class="cut"><video class="clip" data-clip="synth" style="--wide:1344/982;--phone:1344/982" muted playsinline loop preload="none" aria-label="Y-Synth's Play page: six versions of its sound sit around it on a map and the puck is dragged between them, then its feel knobs turn. On its Voice page the wavetable's position and the filter are turned."></video></div>
 </section>
 
-<section id="strip">
-  <div class="pair">
-    <div class="say">
-      <h3>A channel strip for every sound.</h3>
-      <p>Every sound has its own insert: its note effects and plugins, each one edited right there in the strip.</p>
-    </div>
-    <div class="cut"><video class="clip" data-clip="strip" style="--wide:2400/1162;--phone:1844/1086" muted playsinline loop preload="none" aria-label="Chords is picked in the channel rack and its strip fills in below. A Chord note effect is added, a split by band puts Y-Sat on the mids only, and the pattern plays."></video></div>
-  </div>
-</section>
-
-<section id="stems">
-  <div class="head">
-    <h2>Pull a sample apart.</h2>
-    <p>Separate vocals, drums, bass, guitar and piano, or turn a clip into notes. It all runs on your Mac; the models download once, the first time you say yes.</p>
-  </div>
-  <div class="cut"><video class="clip" data-clip="stems" style="--wide:2400/900;--phone:1268/940" muted playsinline loop preload="none" aria-label="A clip is split, and its drums, bass and the rest appear on the tracks below it."></video></div>
-</section>
-
 <section id="extras">
   <div class="head chapter">
     <h2>Everything you didn't know you needed.</h2>
@@ -161,7 +142,7 @@
   </div>
 </section>
 
-<section id="vocals" data-scrub="3.5">
+<section id="vocals" data-scrub="3.5" data-spot="1917 226 264 73 0.55 0.86">
   <div class="head">
     <h2>Mix your vocals automatically.</h2>
     <p>Put Y-Vocal on a vocal and press Listen. It hears it against the beat and sets the level and tone to sit in the mix.</p>
@@ -175,6 +156,16 @@
     <p>Drop a new sound in and it gets its own insert, named, coloured and sent to the right bus.</p>
   </div>
   <div class="cut"><video class="clip" data-clip="auto-routing" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="A snare sample is dragged from the browser into the channel rack. It gets its own mixer insert, named Snare and coloured like the drums, which lights up, then the drums bus it's sent to lights up."></video></div>
+</section>
+
+<section id="strip">
+  <div class="pair">
+    <div class="say">
+      <h3>A channel strip for every sound.</h3>
+      <p>Every sound has its own insert: its note effects and plugins, each one edited right there in the strip.</p>
+    </div>
+    <div class="cut"><video class="clip" data-clip="strip" style="--wide:2400/1162;--phone:1844/1086" muted playsinline loop preload="none" aria-label="Chords is picked in the channel rack and its strip fills in below. A Chord note effect is added, a split by band puts Y-Sat on the mids only, and the pattern plays."></video></div>
+  </div>
 </section>
 
 <section id="more">
@@ -208,7 +199,7 @@
       <a href="notices.txt">Licences</a>
     </nav>
     <div class="small">
-      <p>The clips are from the app itself, on a demo song, a test beat and a test vocal, without sound. The assistant's runs five times as fast during its turn, and the wait for stems is cut. The pointer is drawn on: the one the app shows at that spot. The meters and analysers come from a stand-in for the audio engine, except in the effects' clips and the third-party synth's, which run on the real one with the song turned down to nothing and their knobs moved by a script.</p>
+      <p>The clips are from the app itself, on a demo song, a test beat and a test vocal, without sound. The assistant's runs five times as fast during its turn. The pointer is drawn on: the one the app shows at that spot. The meters and analysers come from a stand-in for the audio engine, except in the effects' clips and the third-party synth's, which run on the real one with the song turned down to nothing and their knobs moved by a script.</p>
       <p>Yen Studio isn't made by or affiliated with Image-Line. FL Studio is a trademark of Image-Line. Serum is a trademark of Xfer Records. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc. Claude Code is a trademark of Anthropic. Codex is a trademark of OpenAI. Other names belong to their owners.</p>
     </div>
   </div>
