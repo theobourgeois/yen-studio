@@ -8,7 +8,7 @@
   const css = document.createElement("style");
   css.textContent = `
     .sc-veil { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-    .sc-spot { position: absolute; opacity: 0; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 32px 8px rgba(132,96,255,.85), 0 0 0 200vmax rgba(8,4,24,.58); }
+    .sc-spot { position: absolute; opacity: 0; box-shadow: 0 0 26px 2px rgba(132,96,255,.6), 0 0 48px 200vmax rgba(8,4,24,.62); }
     .sc-stage { position: relative; margin-inline: calc(50% - 50vw); overflow-x: clip; }
     .sc-pin { position: absolute; inset: 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 56px); }
     .sc-clip { position: absolute; left: 50%; overflow: hidden; background: #14181b; border-radius: 12px; transform: translateX(-50%);
