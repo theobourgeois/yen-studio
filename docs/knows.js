@@ -27,13 +27,16 @@
     .kb-ruler span { padding-left: 6px; border-left: 1px solid #3a4048; }
     .kb-lane { display: grid; grid-template-columns: repeat(8, 1fr); background: rgba(44, 50, 61, var(--form, 1)); border-top: 1px solid rgba(21, 24, 28, var(--form, 1)); }
     .kb-lane:last-child { border-radius: 0 0 10px 0; }
-    .kb-lane > div { position: relative; display: grid; border-left: 1px solid rgba(30, 34, 40, var(--form, 1)); }
-    .kb-clip { --frame: 1; margin: 2px 1px; border-radius: 3px; display: grid; grid-template-rows: 15px 1fr; min-width: 0;
-      background: rgba(48, 60, 82, var(--frame)); box-shadow: inset 0 0 0 1px rgba(89, 120, 166, calc(.7 * var(--frame))); transform-origin: 0 50%; }
-    .kb-clip.later { clip-path: inset(0 100% 0 0); transition: clip-path .22s ease-out; }
-    .kb-clip.later.on { clip-path: inset(0 0 0 0); }
-    .kb-clip > i { font-size: 10px; font-weight: 600; line-height: 15px; font-style: normal; padding-left: 5px; border-radius: 3px 3px 0 0; background: #5978a6; color: #eef3fa; white-space: nowrap; overflow: hidden; opacity: var(--frame); }
-    .kb-clip > i::before { content: "▾"; margin-right: 4px; }
+    .kb-lane > div { position: relative; display: grid; border-left: 1px solid rgba(26, 30, 36, var(--form, 1));
+      background: linear-gradient(90deg, transparent calc(25% - .5px), rgba(36, 41, 49, var(--form, 1)) 0 calc(25% + .5px), transparent 0 calc(50% - .5px), rgba(36, 41, 49, var(--form, 1)) 0 calc(50% + .5px), transparent 0 calc(75% - .5px), rgba(36, 41, 49, var(--form, 1)) 0 calc(75% + .5px), transparent 0); }
+    .kb-clip { --frame: 1; margin: 0 0 1px; display: grid; grid-template-rows: 15px 1fr; min-width: 0;
+      background: rgba(48, 61, 84, calc(.94 * var(--frame))); box-shadow: inset 1.5px 0 0 rgba(31, 39, 54, var(--frame)); }
+    /* Painted in as the app does it: a click, and the whole clip is there, with a small pop. */
+    .kb-clip.later { opacity: 0; transform: scale(.86); transition: opacity .07s linear, transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+    .kb-clip.later.on { opacity: 1; transform: none; }
+    .kb-clip > i { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; line-height: 15px; font-style: normal; padding-left: 5px;
+      background: #5a78a6; box-shadow: inset 1.5px 0 0 #3d5274; color: #f2f5fa; white-space: nowrap; overflow: hidden; opacity: var(--frame); }
+    .kb-clip > i::before { content: ""; flex: none; width: 7px; height: 5px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
     .kb-steps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 1.8px 1.5px; padding: 4px 4px 5px; }
     /* A step as the app draws one: dark-edged, a notch at its top, grey and maroon by the beat, lit pale. */
     .kb-steps u { position: relative; border-radius: 1.4px; background: linear-gradient(#383d46, #31353d); box-shadow: 0 0 0 .45px #121417; transition: transform .08s; }
@@ -46,7 +49,7 @@
     .kb-steps u.now { background: linear-gradient(#545b67, #4a505b); }
     .kb-steps u.hit { transform: scale(1.14); background: #fff; box-shadow: 0 0 3px .6px rgba(255, 255, 255, .9); }
     .kb-notes { position: relative; }
-    .kb-notes b { position: absolute; height: 2.5px; border-radius: 1px; background: #bac6da; }
+    .kb-notes b { position: absolute; height: 2.5px; background: #c6d0e0; }
     .kb-play { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #eef2f6; box-shadow: 0 0 12px #fff; }
     .kb-play::before { content: ""; position: absolute; top: 2px; left: -5px; width: 12px; height: 11px; background: #f1a93b; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
     /* The channel rack around the first pattern, up close: its window, each row's light, knobs, insert and name. */
@@ -59,14 +62,25 @@
     .kr-dashes i:nth-child(4n + 1) { background: #50565f; }
     .kr-dashes i.now { background: #5b9be0; box-shadow: 0 0 .6em rgba(91, 155, 224, .8); }
     .kr-rows { position: absolute; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); row-gap: 1.8px; padding: 4px 0 5px; }
-    .kr-row { display: flex; align-items: center; gap: .45em; min-height: 0; }
-    .kr-row i { display: block; font-style: normal; }
-    .kr-row .led { flex: none; width: .62em; aspect-ratio: 1; border-radius: 50%; background: #69acf0; box-shadow: 0 0 .5em rgba(105, 172, 240, .75); }
-    .kr-row .knob { flex: none; width: 1.5em; aspect-ratio: 1; border-radius: 50%;
-      background: radial-gradient(circle, #44484f 0 50%, #1b1e23 52% 58%, transparent 60%), conic-gradient(from 225deg, #5b9be0 0 var(--a, 0deg), #1b1e23 var(--a, 0deg) 270deg, transparent 270deg); }
-    .kr-row .num { flex: none; width: 2.1em; height: 1.75em; border-radius: .2em; background: #1e2126; color: #c3cad2; font-size: .9em; display: grid; place-items: center end; padding-right: .45em; box-sizing: border-box; }
-    .kr-row .name { flex: 1; height: 1.9em; border-radius: .22em; display: grid; place-items: center; color: #d4dae1; font-weight: 500;
-      background: linear-gradient(#3a404b, #30363f); box-shadow: 0 0 0 .08em #14161a, inset 0 .08em 0 rgba(255, 255, 255, .07); }
+    /* In the app's pixels (a 29px row is 2.5em here): a 10px light in a 20px target, 21px knobs, a 32x22 insert box,
+       the name's 22px button, the shuffle and the selector's sunken bar, 4px apart. */
+    .kr-row { --px: calc(2.5em / 29); display: flex; align-items: center; gap: calc(4 * var(--px)); min-height: 0; }
+    .kr-row i { display: grid; place-items: center; flex: none; font-style: normal; }
+    .kr-row .led { width: calc(20 * var(--px)); height: calc(20 * var(--px)); }
+    .kr-row .led::before { content: ""; width: calc(10 * var(--px)); height: calc(10 * var(--px)); box-sizing: border-box; border-radius: 50%;
+      background: #6aacf0; border: calc(1 * var(--px)) solid #1c4f86; box-shadow: 0 0 calc(5 * var(--px)) rgba(106, 172, 240, .7), inset 0 calc(1 * var(--px)) 0 rgba(255, 255, 255, .45); }
+    .kr-row .knob { width: calc(21 * var(--px)); height: calc(21 * var(--px)); }
+    .kr-row .knob svg { width: 100%; height: 100%; overflow: visible; }
+    .kr-row .num { width: calc(32 * var(--px)); height: calc(22 * var(--px)); box-sizing: border-box; place-items: center end; padding-right: calc(7 * var(--px));
+      border-radius: calc(4 * var(--px)); background: #1e2227; color: #d3d9e0; font-size: calc(13 * var(--px)); }
+    .kr-row .name { flex: 1; min-width: 0; height: calc(22 * var(--px)); box-sizing: border-box; margin-left: calc(2 * var(--px)); border-radius: calc(2 * var(--px));
+      border: calc(.6 * var(--px)) solid #0b0d10; background: linear-gradient(#3a4049, #2e343c); box-shadow: inset 0 calc(.6 * var(--px)) 0 rgba(255, 255, 255, .09);
+      color: #e3e8ee; font-size: calc(13 * var(--px)); line-height: 1; }
+    .kr-row .shuffle { width: calc(18 * var(--px)); height: calc(20 * var(--px)); color: #a3acb7; }
+    .kr-row .shuffle svg { width: calc(12 * var(--px)); height: calc(12 * var(--px)); }
+    .kr-row .sel { width: calc(16 * var(--px)); height: calc(24 * var(--px)); }
+    .kr-row .sel::before { content: ""; width: calc(6 * var(--px)); height: calc(22 * var(--px)); box-sizing: border-box; border-radius: calc(2 * var(--px));
+      background: #15191e; border: calc(.6 * var(--px)) solid #0b0d10; box-shadow: inset 0 calc(1 * var(--px)) calc(2 * var(--px)) rgba(0, 0, 0, .55); }
     .kb-cursor { position: absolute; left: 0; top: 0; width: 26px; filter: drop-shadow(0 4px 6px rgba(8, 3, 32, .5)); transition: scale .1s; }
     .kb-cursor.press { scale: .86; }
   `;
@@ -135,8 +149,8 @@
         b.append(n);
       }
       b.classList.add("later");
-      // The beat copies along its lane first, then the rest paints in bar by bar.
-      later.push({ b, order: row === 0 ? bar : 8 + bar * 4 + row });
+      // Painted a lane at a time, left to right, as the brush does it: the beat along its lane first, then the rest.
+      later.push({ b, order: row * 8 + bar });
     }
     lanes.append(lane);
   });
@@ -145,10 +159,26 @@
   world.append(panel, names, lanes); scene.append(world);
   const chrome = [panel, names, ruler];
   // The channel rack's window, drawn in world units around the first pattern so it zooms with it (measure() places it).
-  const INSERTS = ["1", "1", "1", "2"], VOLUME = ["200deg", "185deg", "150deg", "210deg"];
+  const INSERTS = ["1", "1", "1", "2"], VOLUME = [0.78, 0.74, 0.62, 0.8], PAN = [0, 0, -0.2, 0];
+  // The app's knob (music/knob.tsx at 21px, Dark's colours): an unlit track round the whole sweep, the value's arc in
+  // blue (from the middle for pan), a recessed well, a lit cap and its notch.
+  const knob = (f, bipolar) => {
+    const polar = (r, d) => { const a = ((d - 90) * Math.PI) / 180; return [10.5 + r * Math.cos(a), 10.5 + r * Math.sin(a)]; };
+    const arc = (r, from, to) => { const [a, b] = from <= to ? [from, to] : [to, from], [x1, y1] = polar(r, a), [x2, y2] = polar(r, b);
+      return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+    const angle = -135 + f * 270, start = bipolar ? 0 : -135, [ix, iy] = polar(2.79, angle), [px, py] = polar(5.19, angle);
+    return `<svg viewBox="0 0 21 21"><defs><linearGradient id="kcap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d515b"/><stop offset=".45" stop-color="#3b3e47"/><stop offset="1" stop-color="#2b2d34"/></linearGradient></defs>`
+      + `<path d="${arc(9.35, -135, 135)}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="2.31"/>`
+      + (Math.abs(angle - start) > 1 ? `<path d="${arc(9.35, start, angle)}" fill="none" stroke="#6aacf0" stroke-width="2.31"/>` : "")
+      + `<circle cx="10.5" cy="10.5" r="7.69" fill="#17191d" stroke="#3a3d45" stroke-width=".75"/><circle cx="10.5" cy="10.5" r="6.19" fill="url(#kcap)"/>`
+      + `<path d="${arc(5.79, -70, 70)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/><path d="${arc(5.79, 110, 250)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`
+      + `<line x1="${ix.toFixed(2)}" y1="${iy.toFixed(2)}" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" stroke="#d9dee6" stroke-width="1.26" stroke-linecap="round"/></svg>`;
+  };
+  // The app's shuffle glyph (music/icons/arrows.tsx).
+  const SHUFFLE = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M1.5 5.5 H4.4 C8.6 5.5 8.8 14.5 13 14.5 H15 M1.5 14.5 H4.4 C8.6 14.5 8.8 5.5 13 5.5 H15" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.4 2.2 L18.5 5.5 L14.4 8.8 Z M14.4 11.2 L18.5 14.5 L14.4 17.8 Z"/></svg>`;
   const rack = el("div", "kr", `<div class="kr-title">Channel rack</div>`);
   const dashes = el("div", "kr-dashes", "<i></i>".repeat(16)), rackRows = el("div", "kr-rows");
-  rackRows.innerHTML = ROWS.map(([n], r) => `<div class="kr-row"><i class="led"></i><i class="knob"></i><i class="knob" style="--a:${VOLUME[r]}"></i><i class="num">${INSERTS[r]}</i><i class="name">${n}</i></div>`).join("");
+  rackRows.innerHTML = ROWS.map(([n], r) => `<div class="kr-row"><i class="led"></i><i class="knob">${knob((PAN[r] + 1) / 2, true)}</i><i class="knob">${knob(VOLUME[r])}</i><i class="num">${INSERTS[r]}</i><i class="name">${n}</i><i class="shuffle">${SHUFFLE}</i><i class="sel"></i></div>`).join("");
   rack.append(dashes, rackRows);
   world.insertBefore(rack, lanes);
   const marks = [...dashes.children];
@@ -165,12 +195,14 @@
       cells: first.cells.map((c) => at(c.u.getBoundingClientRect())) };
     // The rack's window, in ems of a type size a tenth of the pattern's height: 0.8em sides, a 13em column of rows,
     // and its title and step marks above.
-    const q = geo.g, fs = q.h / 10, side = 0.8, rows = 13, top = 3.4;
+    const q = geo.g, fs = q.h / 10, side = 0.8, rows = 20.5, top = 3.4;
     const left = q.x - fs * (side + rows + side);
     Object.assign(rack.style, { fontSize: `${fs}px`, left: `${left}px`, top: `${q.y - fs * top}px`, width: `${q.x + q.w + fs * side - left}px`, height: `${q.h + fs * (top + side)}px` });
     Object.assign(dashes.style, { left: `${q.x - left}px`, top: `${fs * 2.85}px`, width: `${q.w}px` });
     Object.assign(rackRows.style, { left: `${fs * side}px`, top: `${fs * top}px`, width: `${fs * rows}px`, height: `${q.h}px` });
     geo.box = { x: left, y: q.y - fs * top, w: q.x + q.w + fs * side - left, h: q.h + fs * (top + side) };
+    // Where each painted clip is clicked: a little left of its middle.
+    geo.clips = later.map(({ b }) => { const r = b.getBoundingClientRect(); return { x: r.left - w.left + r.width * 0.4, y: r.top - w.top + r.height * 0.55 }; });
   };
   function frame(p, now) {
     if (!geo || geo.vw !== innerWidth) measure();
@@ -196,13 +228,19 @@
     const idx = (c) => first.cells.indexOf(c);
     const a = geo.cells[idx(order[Math.max(0, k - 1)])], b = geo.cells[idx(order[Math.min(k, order.length - 1)])];
     const glide = smooth(clamp01((f - k) * 1.6));
-    const pt = toScreen({ x: mix(a.x, b.x, glide), y: mix(a.y, b.y, glide) });
+    let pt = toScreen({ x: mix(a.x, b.x, glide), y: mix(a.y, b.y, glide) }), press = f - k > 0.8 || glide === 0;
+    // Then the clones and the other lanes are clicked in, one clip a click; then it plays.
+    const pf = span(p, 0.6, 0.84) * later.length, pk = Math.min(Math.floor(pf), later.length);
+    later.forEach((l, i) => l.b.classList.toggle("on", i < pk));
+    if (p > 0.45) {
+      const ca = geo.clips[Math.max(0, pk - 1)], cb = geo.clips[Math.min(pk, later.length - 1)], pg = smooth(clamp01((pf - pk) * 1.6));
+      pt = pk === 0 ? toScreen({ x: cb.x - 40, y: cb.y + 30 }) : toScreen({ x: mix(ca.x, cb.x, pg), y: mix(ca.y, cb.y, pg) });
+      if (pk === 0) pt = { x: mix(pt.x, toScreen(cb).x, smooth(clamp01(pf * 1.6))), y: mix(pt.y, toScreen(cb).y, smooth(clamp01(pf * 1.6))) };
+      press = pf - pk > 0.8 || (pk > 0 && pg === 0);
+    }
     cursor.style.transform = `translate(${pt.x - 4}px, ${pt.y - 2}px)`;
-    cursor.style.opacity = String(span(p, 0.0, 0.04) * (1 - span(p, 0.3, 0.36)));
-    cursor.classList.toggle("press", f - k > 0.8 || glide === 0);
-    // Clones and the other lanes paint in; then it plays.
-    const painted = Math.round(span(p, 0.6, 0.84) * later.length);
-    later.forEach((l, i) => l.b.classList.toggle("on", i < painted));
+    cursor.style.opacity = String(span(p, 0.0, 0.04) * (1 - span(p, 0.3, 0.36)) + span(p, 0.56, 0.6) * (1 - span(p, 0.84, 0.88)));
+    cursor.classList.toggle("press", press);
     const beat = now / 118, song = p > 0.84;
     const bar = Math.floor(beat / 16) % 8, step = Math.floor(beat) % 16;
     play.style.opacity = String(span(p, 0.84, 0.88));
