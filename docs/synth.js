@@ -58,7 +58,7 @@
   const LAYERS = [
     [VOICE, "Make any sound", "Complete control over your synth's voice."],
     [FX, "16 effects", "Studio-grade effects, built in."],
-    [PRESETS, "100 presets built in", "Bass, leads, keys and pads to start from."],
+    [PRESETS, "500+ presets built in", "Inspired by the greatest EDM artists."],
   ];
   const layers = LAYERS.map(([source, name, line], i) => {
     const el = document.createElement("div"); el.className = "fx-layer";
@@ -88,7 +88,6 @@
     table.push(row);
   }
   const g = canvas.getContext("2d");
-  const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground").trim() || "#5a2ee6";
   let yaw = -0.5, yawTo = -0.5, pitch = 0.5, pitchTo = 0.5, ticking = false;
   let lean = { x: 0, y: 0 }, leanTo = { x: 0, y: 0 };
   // Where the heading ends on the stuck screen, and the room left under it.
@@ -125,7 +124,10 @@
       const body = new Path2D(stroke);
       const [ex, ey] = project(1, -0.5, z), [sx, sy] = project(-1, -0.5, z);
       body.lineTo(ex, ey); body.lineTo(sx, sy); body.closePath();
-      g.fillStyle = ground; g.globalAlpha = 0.92; g.fill(body);
+      // Hidden lines: the row in front rubs out the lines behind it, rather than painting the page's colour over them,
+      // so the canvas stays clear and the title rising from behind the section isn't cut by the mesh's edge.
+      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.92; g.fill(body);
+      g.globalCompositeOperation = "source-over";
       const lit = Math.max(0, 1 - Math.abs(k - at) / 2.5);
       g.globalAlpha = fade;
       g.lineWidth = (1 + lit * 2.5) * r;
