@@ -308,73 +308,44 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
 .stack p { margin-top: 6px; }
 .stack .cut { margin-top: 16px; }
 
-/* "I lied, there's way more.": full-bleed rows of features scrolling lazily across the screen in alternating
-   directions (more-wall.js), or a clean multi-column list when reduced motion is on. */
+/* "I lied, there's way more.": every other feature, still, in tiles to read at a glance, like Apple's wall of the
+   small ones. A few that matter most take four tiles and bigger type; dense packing fills around them. */
 #way-more { padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(72px, 9vw, 136px); }
 #way-more .head.chapter { margin: clamp(16px, 2.5vw, 36px) 0 clamp(28px, 3.8vw, 52px); }
 .more-wall {
   list-style: none;
   margin: 0;
   padding: 0;
-  font: 650 clamp(15px, 1.35vw, 20px)/1.25 "Bricolage", system-ui, sans-serif;
-  letter-spacing: -0.015em;
-}
-.more-wall:not(.run) {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 14px 28px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  grid-auto-rows: minmax(84px, auto);
+  grid-auto-flow: dense;
+  gap: 10px;
 }
-.more-wall:not(.run) li { color: rgba(255, 255, 255, 0.9); }
-.more-wall.run {
-  --mg: clamp(26px, 2.8vw, 44px);
+.more-wall li {
   display: flex;
-  flex-direction: column;
-  gap: clamp(11px, 1.15vw, 16px);
-  margin-inline: calc(50% - 50vw);
-  padding: 8px 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  align-items: flex-end;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  font: 650 17px/1.22 "Bricolage", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-.more-row { overflow: hidden; }
-.more-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: more-slide var(--dur, 56s) linear var(--delay, 0s) infinite;
-  animation-play-state: paused;
-}
-.more-wall.run.on .more-track { animation-play-state: running; }
-.more-track.rev { animation-direction: reverse; }
-.more-half {
-  display: flex;
-  flex: none;
-  gap: var(--mg);
-  padding-right: var(--mg);
-}
-.more-item {
-  flex: none;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.88);
-  transition: color 0.18s ease;
-}
-@media (hover: hover) {
-  .more-wall.run .more-row:hover .more-track { animation-play-state: paused; }
-  .more-wall.run .more-row:hover .more-item { color: rgba(255, 255, 255, 0.42); }
-  .more-wall.run .more-row .more-item:hover { color: var(--type); }
-}
-@keyframes more-slide {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+.more-wall li.big {
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 @media (max-width: 640px) {
-  .more-wall { font-size: 15px; }
-  .more-wall.run {
-    --mg: 22px;
-    gap: 10px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-  }
+  .more-wall { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(64px, auto); gap: 8px; }
+  .more-wall li { padding: 10px 12px; border-radius: 12px; font-size: 14px; }
+  .more-wall li.big { grid-row: auto; padding: 14px 16px; font-size: 21px; }
 }
 
 /* The page ends in white, on the one line that matters. */
