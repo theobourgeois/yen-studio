@@ -88,6 +88,8 @@
     table.push(row);
   }
   const g = canvas.getContext("2d");
+  const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground").trim() || "#5a2ee6";
+  let drawn = true;
   let yaw = -0.5, yawTo = -0.5, pitch = 0.5, pitchTo = 0.5, ticking = false;
   let lean = { x: 0, y: 0 }, leanTo = { x: 0, y: 0 };
   // Where the heading ends on the stuck screen, and the room left under it.
@@ -124,16 +126,19 @@
       const body = new Path2D(stroke);
       const [ex, ey] = project(1, -0.5, z), [sx, sy] = project(-1, -0.5, z);
       body.lineTo(ex, ey); body.lineTo(sx, sy); body.closePath();
-      // Hidden lines: the row in front rubs out the lines behind it, rather than painting the page's colour over them,
-      // so the canvas stays clear and the title rising from behind the section isn't cut by the mesh's edge.
-      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.92; g.fill(body);
-      g.globalCompositeOperation = "source-over";
-      const lit = Math.max(0, 1 - Math.abs(k - at) / 2.5);
+      // Hidden lines: the row in front paints the page's colour over the lines behind it (a plain fill; rubbing them
+      // out with destination-out, or a shadow blur for the glow, costs a frame in Firefox and Chrome).
+      g.fillStyle = ground; g.globalAlpha = 0.92; g.fill(body);
+      const lit = Math.max(0, 1 - Math.abs(k - at) / 2.5), w = (1 + lit * 2.5) * r;
       g.globalAlpha = fade;
-      g.lineWidth = (1 + lit * 2.5) * r;
+      // The lit rows glow: two wide, faint strokes under the line.
+      if (lit > 0.05) {
+        g.strokeStyle = `rgba(255,255,255,${0.08 * lit})`; g.lineWidth = w + 14 * lit * r; g.stroke(stroke);
+        g.strokeStyle = `rgba(255,255,255,${0.16 * lit})`; g.lineWidth = w + 6 * lit * r; g.stroke(stroke);
+      }
+      g.lineWidth = w;
       g.strokeStyle = `rgba(255,255,255,${0.26 + lit * 0.74})`;
-      g.shadowColor = lit > 0.2 ? "rgba(255,255,255,.8)" : "transparent"; g.shadowBlur = lit * 18 * r;
-      g.stroke(stroke); g.shadowBlur = 0;
+      g.stroke(stroke);
     }
     g.globalAlpha = 1;
   }
@@ -146,7 +151,13 @@
     const row = span(p, 0.4, 0.66);
     yaw += (yawTo - yaw) * 0.07; pitch += (pitchTo - pitch) * 0.07;
     lean.x += (leanTo.x - lean.x) * 0.08; lean.y += (leanTo.y - lean.y) * 0.08;
-    wave(smooth(clamp01((scrollY - top + innerHeight) / (stage.offsetHeight))), span(p, 0.04, 0.24));
+    // The mesh fades as the section scrolls away, before the next title rises from behind it (its fill would cut that
+    // title), and isn't drawn at all off screen.
+    const leave = span(scrollY - (top + stage.offsetHeight - innerHeight), 0, innerHeight * 0.18);
+    const off = scrollY + innerHeight < top || leave >= 1;
+    canvas.style.opacity = String(1 - leave);
+    if (!off || drawn) wave(smooth(clamp01((scrollY - top + innerHeight) / (stage.offsetHeight))), off ? 0 : span(p, 0.04, 0.24));
+    drawn = !off;
     // Each screen's width is the row's; the window and the stack are it scaled up.
     const B = Math.min(innerWidth * 0.27, 470), gap = Math.min(innerWidth * 0.035, 52), H = B * 982 / 1344;
     const big = Math.min(innerWidth * 0.62, 900, room * 0.86 * 1344 / 982) / B;
