@@ -12,6 +12,8 @@
   const tiles = [...wall.children].map((li) => ({ li, video: li.querySelector("video") }));
   const HERO = 2; // Y-EQ
   const wide = matchMedia("(min-width: 901px)").matches && !still;
+  // A phone or an upright tablet plays only the tiles on screen (phone.js).
+  const each = !wide && matchMedia("(max-width: 900px)").matches;
 
   const sourceOf = (video, i) => `${root}clips/${video.dataset.fx}-${wide && i === HERO ? "wide" : "tile"}`;
   for (const [i, { video }] of tiles.entries()) {
@@ -30,8 +32,8 @@
     for (const { video } of tiles) yes ? video.play().catch(() => undefined) : video.pause();
   };
   new IntersectionObserver(([entry]) => { if (entry.isIntersecting) dress(); }, { rootMargin: "1600px 0px" }).observe(fx);
-  if (!still) new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: "600px 0px" }).observe(fx);
-  if (!still) new IntersectionObserver(([entry]) => play(entry.isIntersecting)).observe(wall);
+  if (!still && !each) new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: "600px 0px" }).observe(fx);
+  if (!still && !each) new IntersectionObserver(([entry]) => play(entry.isIntersecting)).observe(wall);
   if (!wide) {
     wall.classList.add("laid");
     let across = 0;

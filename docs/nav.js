@@ -43,7 +43,7 @@
 
   for (const { a, to } of links) a.addEventListener("click", (e) => {
     e.preventDefault();
-    const pinned = to.id === "knows" || to.id === "effects" || to.id === "synth";
+    const pinned = (to.id === "knows" || to.id === "effects" || to.id === "synth") && matchMedia("(min-width: 901px)").matches;
     const y = Math.max(0, to.getBoundingClientRect().top + scrollY - (pinned ? 0 : 64));
     const near = y - Math.sign(y - scrollY) * innerHeight * 0.6;
     history.replaceState(null, "", a.getAttribute("href"));

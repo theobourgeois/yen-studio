@@ -554,8 +554,8 @@ for (const element of rising) {
 }
 
 // The way-more wall's tiles land as they come, each row left to right, so the list pours in rather than sitting there.
-// A phone's narrow wall is left to phone.css.
-if (!still && !phone.matches) {
+// Up to 900px wide the wall is phone.js's.
+if (!still && !matchMedia("(max-width: 900px)").matches) {
   const land = new IntersectionObserver((entries) => {
     const come = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target)
       .sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
@@ -575,7 +575,8 @@ if (!still && !phone.matches) {
 // Each section's heading comes out from behind what's above it: tucked up under it, small and soft, it slides down
 // and forward with the scroll, so one part of the page grows out of the last. Tied to the scroll, both ways. A scene's
 // heading rides at the top of its pinned screen (`.pin-head`, put there by its script, so this waits for them).
-if (!still) addEventListener("DOMContentLoaded", () => {
+// A phone or an upright tablet brings its headings in its own way (phone.js).
+if (!still && !matchMedia("(max-width: 900px)").matches) addEventListener("DOMContentLoaded", () => {
   const heads = [...document.querySelectorAll("main.col > section > :is(.head, h2), main.col > section [data-pin] > .pin-head")]
     .map((element) => ({ element, top: 0, tuck: 0, was: -1 }));
   const ease = (t) => t * t * (3 - 2 * t);
@@ -628,6 +629,8 @@ if (!still) addEventListener("DOMContentLoaded", () => {
   const pins = [...document.querySelectorAll(".deck > .pin, .kn-pin, .bn-pin, .pin-box")]
     .map((pin) => ({ pin, stage: pin.parentElement, was: -1 }));
   const leave = () => {
+    // Up to 900px nothing is stuck, so there's nothing to let go of.
+    if (!wide.matches && pins[0]?.was <= 0) return;
     const lag = scrollY - glide.y;
     for (const one of pins) {
       // From the scene's bottom at the screen's bottom to half way up it: mostly gone before the heading reaches it.
@@ -661,7 +664,8 @@ phone.addEventListener("change", () => {
 // away) and the clip turns to face you, flat as every other clip. The pointer leans it a little. Asked for reduced
 // motion, it's just the clip.
 const deck = document.querySelector("[data-deck]");
-if (deck && !still) {
+// A phone opens on it with an entrance of its own instead (phone.css).
+if (deck && !still && !phone.matches) {
   const scene = deck.querySelector(".scene");
   const pin = document.createElement("div");
   pin.className = "pin";
