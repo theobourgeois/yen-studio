@@ -32,7 +32,24 @@
   new IntersectionObserver(([entry]) => { if (entry.isIntersecting) dress(); }, { rootMargin: "1600px 0px" }).observe(fx);
   if (!still) new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: "600px 0px" }).observe(fx);
   if (!still) new IntersectionObserver(([entry]) => play(entry.isIntersecting)).observe(wall);
-  if (!wide) return;
+  if (!wide) {
+    wall.classList.add("laid");
+    let across = 0;
+    const lay = () => {
+      const style = getComputedStyle(wall);
+      const cols = style.gridTemplateColumns.split(" ").length, rg = parseFloat(style.getPropertyValue("--rg")) || 0;
+      const tops = Array(cols).fill(0);
+      for (const { li } of tiles) {
+        const c = tops.indexOf(Math.min(...tops)), h = Math.ceil(li.getBoundingClientRect().height);
+        li.style.gridArea = `${tops[c] + 1} / ${c + 1} / span ${h} / span 1`;
+        tops[c] += h + rg;
+      }
+    };
+    // Only a new width moves the tiles (their heights follow it), on the next frame: placing them makes the wall taller.
+    new ResizeObserver(() => { if (wall.offsetWidth !== across) { across = wall.offsetWidth; requestAnimationFrame(lay); } }).observe(wall);
+    document.fonts?.ready.then(lay);
+    return;
+  }
 
   const css = document.createElement("style");
   css.textContent = `
