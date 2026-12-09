@@ -71,17 +71,17 @@
     if (!near) { running = false; return; }
     const top = stage.getBoundingClientRect().top + scrollY;
     const p = clamp01((scrollY - top) / (stage.offsetHeight - innerHeight));
-    seek(add, lin(p, 0.02, 0.46));
-    seek(edit, lin(p, 0.53, 0.97));
+    seek(add, lin(p, 0.02, 0.48));
+    seek(edit, lin(p, 0.51, 0.97));
     draw(p);
     requestAnimationFrame(tick);
   }
 
   function draw(p) {
-    // The whole window throughout, so the Playlist and its picked clip stay in view; the edit clip starts where the add
-    // clip ends, so it's laid over the strip once the three are in.
+    // The whole window throughout, so the Playlist and its picked clip stay in view. The edit clip starts on the add
+    // clip's last frame, pointer and all (filmed so), so it's swapped in over the strip once the three are in.
     const k = Math.min(innerWidth * 0.94 / W, room * 0.94 / H);
     world.style.transform = `translate3d(${innerWidth / 2}px, ${room / 2}px, 0) scale(${k}) translate3d(${-W / 2}px, ${-H / 2}px, 0)`;
-    edit.style.opacity = String(span(p, 0.47, 0.52));
+    edit.style.opacity = String(span(p, 0.485, 0.505));
   }
 })();
