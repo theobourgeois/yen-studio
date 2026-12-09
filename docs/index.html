@@ -17,13 +17,14 @@
 <link rel="icon" type="image/png" href="favicon.png?v=4">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <script src="site.js?v=23" defer></script>
-<script src="synth.js?v=12" defer></script>
+<script src="synth.js?v=13" defer></script>
 <script src="knows.js?v=11" defer></script>
 <script src="wall.js?v=3" defer></script>
-<script src="anywhere.js?v=5" defer></script>
-<script src="scrub.js?v=3" defer></script>
+<script src="anywhere.js?v=6" defer></script>
+<script src="scrub.js?v=4" defer></script>
+<script src="nav.js?v=1" defer></script>
 </head>
 <body>
 
@@ -136,7 +137,7 @@
       <h3>Add effects anywhere.</h3>
       <p>Click a track, tweak its effects right there. No window hunting.</p>
     </div>
-    <div class="cut"><video class="clip" data-clip="fx-anywhere-add" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="A Melody clip is picked in the Playlist and its strip shows under it. An EQ, a compressor and a reverb are added one after another."></video></div>
+    <div class="cut"><video class="clip" data-clip="fx-anywhere-add" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="With a Melody clip picked in the Playlist, an EQ, a compressor and a reverb are added to the strip under it one after another."></video></div>
     <div class="cut"><video class="clip" data-clip="fx-anywhere-edit" style="--wide:2164/680;--phone:1200/378" muted playsinline loop preload="none" aria-label="In the strip, the EQ's bell is dragged up, the compressor's threshold is turned down and the reverb's decay is lengthened."></video></div>
   </div>
 </section>
@@ -177,6 +178,20 @@
 </section>
 
 </main>
+
+<nav class="dock" aria-label="Sections">
+  <div class="dock-in">
+    <i class="dock-on" aria-hidden="true"></i>
+    <a href="#knows">Workflow</a>
+    <a href="#effects">Effects</a>
+    <a href="#synth">Y-Synth</a>
+    <a href="#anywhere">Anywhere</a>
+    <a href="#vocals">Vocals</a>
+    <a href="#routing">Routing</a>
+    <a href="#more">More</a>
+    <a class="dock-get" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download</a>
+  </div>
+</nav>
 
 <footer class="foot">
   <div class="col">

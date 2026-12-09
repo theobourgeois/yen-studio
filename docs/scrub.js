@@ -79,6 +79,9 @@
       pin.style.top = `${under}px`;
       const k = Math.min(innerWidth * 0.92 / w, room * 0.92 / h);
       Object.assign(frame.style, { width: `${Math.round(w * k)}px`, height: `${Math.round(h * k)}px`, top: `${Math.round((room - h * k) / 2)}px` });
+      // The clip's shadow fades out in the room under it rather than stopping at the screen's edge in a line.
+      const below = Math.max(8, Math.round((room - h * k) / 2));
+      pin.style.maskImage = `linear-gradient(transparent, #000 56px, #000 calc(100% - ${below}px), transparent)`;
     };
     addEventListener("resize", size); new ResizeObserver(size).observe(head); size();
 

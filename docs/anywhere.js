@@ -1,6 +1,6 @@
-// Effects anywhere: the real app, its Melody clip picked in the Playlist, adds an EQ, a compressor and a reverb to the
-// strip under it, one after another, as you scroll. Scroll on and the window lies back while the strip's plugins stand
-// up out of it, as the channel strip's scene does, and the pointer edits each one there, still following your scroll;
+// Effects anywhere: the real app, its Melody clip already picked in the Playlist and the pointer at Add effect, adds an
+// EQ, a compressor and a reverb to the strip under it, one after another, as you scroll. Scroll on and the window lies
+// back while the strip's plugins stand up out of it, and the pointer edits each one there, still following your scroll;
 // then they fold back in. Wide screens only; phones and reduced motion keep the two clips. Uses site.js's globals
 // (root, still).
 (() => {
