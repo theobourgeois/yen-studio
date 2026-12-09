@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=4">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script src="site.js?v=23" defer></script>
 <script src="synth.js?v=12" defer></script>
 <script src="knows.js?v=11" defer></script>
@@ -39,8 +39,8 @@
 <h1 class="headline">The modern <br>FL Studio.</h1>
 <div class="line">
   <div class="say">
-    <p>The workflow you know from FL, built new for Mac. It opens your .flp projects and has full VST3 and AU support. It comes with 21 effects and a Serum-level synth, and it's free.</p>
-    <p class="fine"><b>Pre-alpha:</b> expect bugs, and keep backups. Apple Silicon, macOS 14 or later. No account needed.</p>
+    <p>The workflow you've spent years honing finally got an upgrade. Bring your .flps. We don't mind.</p>
+    <p class="fine"><b>Pre-alpha:</b> expect some bugs. Currently for Apple Silicon Macs on macOS 14 or later. Windows soon. No account needed.</p>
   </div>
   <a class="button" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
 </div>
@@ -52,27 +52,27 @@
   </div>
   <div class="desk" data-desk>
     <figure class="win">
-      <figcaption><b>Channel rack</b> <span>Every sound in a row of steps. Left-click adds one, right-click deletes it.</span></figcaption>
+      <figcaption><b>Channel rack</b> <span>How you build your loops.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="rack" style="--wide:2400/422;--phone:1670/506" muted playsinline loop preload="none" aria-label="Steps are clicked on and off in the channel rack's kick, clap and hat."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Playlist</b> <span>Patterns painted onto tracks. Open an .flp and its patterns, playlist, mixer and samples come over; anything that can't is listed.</span></figcaption>
+      <figcaption><b>Playlist</b> <span>How you arrange your songs.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="song" style="--wide:2400/920;--phone:1210/956" muted playsinline loop preload="none" aria-label="Patterns are painted onto the playlist's tracks while the song plays."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Piano roll</b> <span>Slice, stretch, ghost notes, scale snap and chords stamped in.</span></figcaption>
+      <figcaption><b>Piano roll</b> <span>Same piano roll. Same shortcuts. Same muscle memory.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="more-piano" style="--wide:1400/858;--phone:900/970" muted playsinline loop preload="none" aria-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Mixer</b> <span>Sends, groups, VCA, a sidechain on any slot, and delay compensation.</span></figcaption>
+      <figcaption><b>Mixer</b> <span>Every sound on its own insert.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="more-mixer" style="--wide:1800/948;--phone:900/474" muted playsinline loop preload="none" aria-label="The whole mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, and its fader is pulled down."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Automation</b> <span>Clips for any knob, and modulators that make a control follow a track or a channel's notes.</span></figcaption>
+      <figcaption><b>Automation</b> <span>Make anything move. Literally any knob.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="more-automation" style="--wide:1400/1238;--phone:900/1390" muted playsinline loop preload="none" aria-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Plugins</b> <span>VST3 and Audio Units, as instruments and in mixer slots, in their own windows. Automation moves their knobs just as it moves ours.</span></figcaption>
+      <figcaption><b>Plugins</b> <span>Bring any of your favourite plugins and effects. Supports VST3 and AU.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="serum" style="--wide:2400/1354;--phone:2384/1532" muted playsinline loop preload="none" aria-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens."></video></div>
     </figure>
   </div>
@@ -88,7 +88,10 @@
   <div class="fx" data-wall>
     <div class="head">
       <h2>21 studio-grade effects, built in.</h2>
-      <p>The ones you reach for on every song, and a few you've never had. Each opens in its own window, and every knob on them automates.</p>
+      <div class="says">
+        <p>The ones you reach for on every song, and a few you've never had. Each opens in its own window, and every knob on them automates.</p>
+        <p>Professional-level effects you'd pay out the wazoo for, here for free. You're welcome btw.</p>
+      </div>
     </div>
     <ul class="wall">
     <li><div class="tile" style="--a: 560 / 334"><video data-fx="fx-vocal" muted playsinline loop preload="none" aria-label="Y-Vocal on a vocal: its meters move as the Clarity knob is turned up and back."></video></div><b>Y-Vocal</b> <span>Vocal chain</span></li>
@@ -118,7 +121,7 @@
 
 <section id="synth">
   <div class="head">
-    <h2>Y-Synth, a wavetable synth.</h2>
+    <h2>Y-Synth, the only synth you'll ever need.</h2>
     <p>Serum-level, built in and free.</p>
   </div>
   <div class="cut"><video class="clip" data-clip="synth" style="--wide:1344/982;--phone:1344/982" muted playsinline loop preload="none" aria-label="Y-Synth's Play page: six versions of its sound sit around it on a map and the puck is dragged between them, then its feel knobs turn. On its Voice page the wavetable's position and the filter are turned."></video></div>
@@ -134,7 +137,7 @@
   <div class="pair">
     <div class="say">
       <h3>Add effects anywhere.</h3>
-      <p>Pick a sound and its effects are right under it. Add a few, then edit each one in place.</p>
+      <p>Click a track, tweak its effects right there. No window hunting.</p>
     </div>
     <div class="cut"><video class="clip" data-clip="fx-anywhere-add" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="A Melody clip is picked in the Playlist and its strip shows under it. An EQ, a compressor and a reverb are added one after another."></video></div>
     <div class="cut"><video class="clip" data-clip="fx-anywhere-edit" style="--wide:2164/680;--phone:1200/378" muted playsinline loop preload="none" aria-label="In the strip, the EQ's bell is dragged up, the compressor's threshold is turned down and the reverb's decay is lengthened."></video></div>
@@ -144,7 +147,7 @@
 <section id="vocals" data-scrub="3.5" data-spot="1917 226 264 73 0.575 0.86">
   <div class="head">
     <h2>Mix your vocals automatically.</h2>
-    <p>Put Y-Vocal on a vocal and press Listen. It hears it against the beat and sets the level and tone to sit in the mix.</p>
+    <p>Y-Vocal listens to your vocal against the beat and builds the chain for you.</p>
   </div>
   <div class="cut"><video class="clip" data-clip="y-vocal-listen" style="--wide:2400/1350;--phone:1200/676" muted playsinline loop preload="none" aria-label="A vocal recording over the beat is picked in the Playlist and its strip shows under it. Y-Vocal is added and its window opens. Listen is pressed, it hears the vocal against the beat, and the song plays."></video></div>
 </section>
@@ -152,7 +155,7 @@
 <section id="routing" data-scrub="2">
   <div class="head">
     <h2>Every sound routes itself.</h2>
-    <p>Drop a new sound in and it gets its own insert, named, coloured and sent to the right bus.</p>
+    <p>Never worry about disorganised projects again. Clean room, clear mind 🧘</p>
   </div>
   <div class="cut"><video class="clip" data-clip="auto-routing" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="A snare sample is dragged from the browser into the channel rack. It gets its own mixer insert, named Snare and coloured like the drums, which lights up, then the drums bus it's sent to lights up."></video></div>
 </section>
