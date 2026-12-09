@@ -57,8 +57,8 @@
   const scene = document.createElement("div"); scene.className = "fx-scene";
   const LAYERS = [
     [VOICE, "Make any sound", "Complete control over your synth's voice."],
-    [FX, "16 effects", "Studio-grade effects, built in."],
-    [PRESETS, "500+ presets built in", "Inspired by the greatest EDM artists."],
+    [FX, "16 effects", "Distortion, chorus, reverb, EQ and more right inside the synth."],
+    [PRESETS, "500+ presets", "Basses, leads, pads, keys and plucks for whatever you make."],
   ];
   const layers = LAYERS.map(([source, name, line], i) => {
     const el = document.createElement("div"); el.className = "fx-layer";

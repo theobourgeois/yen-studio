@@ -10,8 +10,8 @@
   css.textContent = `
     .kn-stage { position: relative; margin: clamp(12px, 4vw, 56px) calc(50% - 50vw) 0; overflow-x: clip; }
     .kn-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
-    /* The chapter's title rides in the pin, a size down, so it stays over the beat being made. */
-    .kn-pin > .head.chapter { flex: none; margin: 0; padding: clamp(28px, 6vh, 64px) 16px 0; }
+    /* The chapter's title rides in the pin, a size down, below the sticky top nav. */
+    .kn-pin > .head.chapter { flex: none; margin: 0; padding: clamp(72px, calc(var(--nav-h, 56px) + 4vh), 96px) 16px 0; }
     .kn-pin > .head.chapter h2 { font-size: clamp(40px, min(5.6vw, 9vh), 88px); }
     .kn-scene { position: relative; flex: 1; min-height: 0; overflow: clip; }
     .kb-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: min(92vw, 1240px); display: grid; grid-template-columns: 120px 1fr; --lane: clamp(58px, 8.4vh, 80px);

@@ -92,8 +92,10 @@
     const rg = Math.round(cg * 1.5);
     cw = Math.floor((head.offsetWidth - (COLS - 1) * cg) / COLS);
     wall.style.setProperty("--cw", `${cw}px`);
-    const pad = Math.max(40, H * 0.07);
-    fx.style.paddingBlock = `${pad}px`;
+    const padTop = Math.max(76, 56 + H * 0.04);
+    const padBot = Math.max(40, H * 0.07);
+    fx.style.paddingTop = `${padTop}px`;
+    fx.style.paddingBottom = `${padBot}px`;
     fx.style.display = "flex";
     fx.style.flexDirection = "column";
     fx.style.gap = `${Math.max(32, H * 0.05)}px`;

@@ -195,8 +195,8 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
     // The names stand on one line whatever their size, so the windows under them don't move.
     band = most * 0.8;
     gap = Math.max(most * 0.3, 18);
-    // The words take two lines' room whatever they say, for the same reason.
-    room = innerHeight - say.offsetHeight - 2 * parseFloat(getComputedStyle(say).bottom);
+    // The words take two lines' room whatever they say, and the stage starts below the sticky top nav.
+    room = innerHeight - 56 - say.offsetHeight - 2 * parseFloat(getComputedStyle(say).bottom);
   };
   // Where the page stands at each window, and which window that is.
   const stops = () => {
@@ -231,8 +231,8 @@ if (desk && !still && matchMedia("(min-width: 901px)").matches) {
       // Each as big as the others by area, so a long thin one (the rack) is wide rather than small.
       const most = room - band - gap - H * 0.12;
       const w = Math.min(Math.sqrt(W * 0.6 * H * 0.5 * one.ratio), W * 0.82, most * one.ratio), h = w / one.ratio;
-      // Its name and it, one block centred in the room over the words.
-      const top = (room - band - gap - h) / 2;
+      // Its name and it, one block centred in the room between the top nav and the words.
+      const top = 56 + (room - band - gap - h) / 2;
       const cx = W / 2 + d * W * 0.72, cy = top + band + gap + h / 2;
       const turn = Math.max(-40, Math.min(40, -d * 30));
       const scale = 1 - Math.min(Math.abs(d), 1.5) * 0.14;

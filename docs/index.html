@@ -17,14 +17,14 @@
 <link rel="icon" type="image/png" href="favicon.png?v=4">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=29">
-<script src="site.js?v=23" defer></script>
-<script src="synth.js?v=13" defer></script>
-<script src="knows.js?v=11" defer></script>
-<script src="wall.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=31">
+<script src="site.js?v=24" defer></script>
+<script src="synth.js?v=15" defer></script>
+<script src="knows.js?v=12" defer></script>
+<script src="wall.js?v=4" defer></script>
 <script src="anywhere.js?v=6" defer></script>
 <script src="scrub.js?v=4" defer></script>
-<script src="nav.js?v=1" defer></script>
+<script src="nav.js?v=2" defer></script>
 </head>
 <body>
 
@@ -40,8 +40,8 @@
 <h1 class="headline">The modern <br>FL Studio.</h1>
 <div class="line">
   <div class="say">
-    <p>The workflow you've spent years honing finally got an upgrade. Bring your .flps. We don't mind.</p>
-    <p class="fine"><b>Pre-alpha:</b> expect some bugs. Currently for Apple Silicon Macs on macOS 14 or later. Windows soon. No account needed.</p>
+    <p>The workflow you've spent years honing finally got an upgrade. Free and native on Mac. Bring your .flps. We don't mind.</p>
+    <p class="fine"><b>Pre-alpha:</b> expect some bugs. Apple Silicon Macs on macOS 14 or later. No account needed. <a href="https://github.com/theobourgeois/yen-studio/releases">Windows soon.</a></p>
   </div>
   <a class="button" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
 </div>
@@ -53,11 +53,11 @@
   </div>
   <div class="desk" data-desk>
     <figure class="win">
-      <figcaption><b>Channel rack</b> <span>How you build your loops.</span></figcaption>
+      <figcaption><b>Channel rack</b> <span>Click in a drum loop in seconds.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="rack" style="--wide:2400/422;--phone:1670/506" muted playsinline loop preload="none" aria-label="Steps are clicked on and off in the channel rack's kick, clap and hat."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Playlist</b> <span>How you arrange your songs.</span></figcaption>
+      <figcaption><b>Playlist</b> <span>Put patterns, audio and automation on any track.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="song" style="--wide:2400/920;--phone:1210/956" muted playsinline loop preload="none" aria-label="Patterns are painted onto the playlist's tracks while the song plays."></video></div>
     </figure>
     <figure class="win">
@@ -65,7 +65,7 @@
       <div class="cut"><video class="clip" data-clip="more-piano" style="--wide:1400/858;--phone:900/970" muted playsinline loop preload="none" aria-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Mixer</b> <span>Every sound on its own insert.</span></figcaption>
+      <figcaption><b>Mixer</b> <span>Inserts, sends, sidechains and ⌘L, laid out the way you know it.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="more-mixer" style="--wide:1800/948;--phone:900/474" muted playsinline loop preload="none" aria-label="The whole mixer while the song plays: Chords and Melody are grouped onto a new bus named Keys, and its fader is pulled down."></video></div>
     </figure>
     <figure class="win">
@@ -73,7 +73,7 @@
       <div class="cut"><video class="clip" data-clip="more-automation" style="--wide:1400/1238;--phone:900/1390" muted playsinline loop preload="none" aria-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve."></video></div>
     </figure>
     <figure class="win">
-      <figcaption><b>Plugins</b> <span>Bring any of your favourite plugins and effects. Supports VST3 and AU.</span></figcaption>
+      <figcaption><b>Plugins</b> <span>Use your own VST3 and AU plugins.</span></figcaption>
       <div class="cut"><video class="clip" data-clip="serum" style="--wide:2400/1354;--phone:2384/1532" muted playsinline loop preload="none" aria-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens."></video></div>
     </figure>
   </div>
@@ -119,8 +119,8 @@
 
 <section id="synth">
   <div class="head">
-    <h2>Y-Synth, the only synth you'll ever need.</h2>
-    <p>Serum-level, built in and free.</p>
+    <h2>Y-Synth, the synth you'd normally pay for.</h2>
+    <p>Serum-level wavetable synth, included for free.</p>
   </div>
   <div class="cut"><video class="clip" data-clip="synth" style="--wide:1344/982;--phone:1344/982" muted playsinline loop preload="none" aria-label="Y-Synth's Play page: six versions of its sound sit around it on a map and the puck is dragged between them, then its feel knobs turn. On its Voice page the wavetable's position and the filter are turned."></video></div>
 </section>
@@ -163,12 +163,12 @@
   <div class="show" data-show data-stack>
     <ul class="picks row">
       <li><button type="button" class="pick" data-clip="more-recording" data-shape="--wide:1400/834;--phone:900/996" data-label="A vocal is recorded over its first take twice more while the song plays. The three takes stack up in one clip, their lanes open below it, and the best part of each is picked out." data-say="Audio and MIDI. Record take after take, then comp the best parts.">Recording</button></li>
-      <li><button type="button" class="pick" data-clip="sampling" data-shape="--wide:2400/864;--phone:1584/1036" data-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays." data-say="Open a sample and it hears the beats and the key, and points out the best parts. Fit one to your song and drag it into a flip.">Sampling</button></li>
-      <li><button type="button" class="pick" data-clip="stems" data-shape="--wide:2400/900;--phone:1268/940" data-label="A clip is split, and its drums, bass and the rest appear on the tracks below it." data-say="Split a sample into vocals, drums, bass, guitar and piano, or turn a clip into notes. It runs on your Mac.">Stem separation</button></li>
-      <li><button type="button" class="pick" data-clip="more-notes" data-shape="--wide:1400/608;--phone:900/576" data-label="A sung line opens as notes, each a little off its semitone. Correct pitch snaps them all on while it plays, then one note is dragged up a tone." data-say="Every note of a vocal or a sample, drawn where it lands. Snap them onto pitch, or drag one to another note.">Pitch editing</button></li>
-      <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found on your Mac.">Notepad</button></li>
+      <li><button type="button" class="pick" data-clip="sampling" data-shape="--wide:2400/864;--phone:1584/1036" data-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays." data-say="Open a sample and it finds the beats, the key and the best parts. Fit one to your song and drag it into a flip.">Sampling</button></li>
+      <li><button type="button" class="pick" data-clip="stems" data-shape="--wide:2400/900;--phone:1268/940" data-label="A clip is split, and its drums, bass and the rest appear on the tracks below it." data-say="Split a sample into vocals, drums, bass, guitar and piano, or turn a clip into MIDI notes. Runs locally on your Mac.">Stem separation</button></li>
+      <li><button type="button" class="pick" data-clip="more-notes" data-shape="--wide:1400/608;--phone:900/576" data-label="A sung line opens as notes, each a little off its semitone. Correct pitch snaps them all on while it plays, then one note is dragged up a tone." data-say="Every note of a vocal or sample, drawn where it lands. Snap them onto pitch, or drag one to another note.">Pitch editing</button></li>
+      <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found locally on your Mac.">Notepad</button></li>
       <li><button type="button" class="pick" data-clip="more-export" data-shape="--wide:924/950;--phone:900/926" data-label="The export window: MP3, FLAC and MIDI are added to WAV, stems are switched on, and the export renders and lists the finished files, the song and each mixer track." data-say="WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.">Export</button></li>
-      <li><button type="button" class="pick" data-clip="assistant" data-shape="--wide:2400/1148;--phone:806/1360" data-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar." data-say="Your own Claude Code or Codex does the chores. Each change waits for Undo all or Keep all.">Assistant</button></li>
+      <li><button type="button" class="pick" data-clip="assistant" data-shape="--wide:2400/1148;--phone:806/1360" data-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar." data-say="Your own Claude Code or Codex does the boring parts. Every change waits for Undo all or Keep all.">Assistant</button></li>
     </ul>
     <figure class="flow-box">
       <div class="flow" data-flow tabindex="0" aria-roledescription="carousel" aria-label="And much more, one at a time"></div>
@@ -184,7 +184,7 @@
   <ul class="more-wall">
     <li class="big">Auto-save so you never lose a project</li>
     <li class="big">10-minute score dump, even when you weren't recording</li>
-    <li class="big">808s tuned to C automatically</li>
+    <li class="big">808s tuned to C and auto-cut themselves</li>
     <li>Automatic delay compensation</li>
     <li>Typing keyboard to piano</li>
     <li>Ask the assistant to balance your mix</li>
@@ -194,16 +194,16 @@
     <li>Frequency, parallel &amp; mid/side Splits</li>
     <li>Crash recovery for live recordings</li>
     <li>Automatic crossfades on overlapping clips</li>
-    <li class="big">100 starter drums &amp; 100 Y-Synth presets</li>
+    <li class="big">A crashing plugin gets bypassed, not your song</li>
     <li>Slide notes &amp; portamento</li>
-    <li>One-file .yen projects with samples bundled</li>
+    <li>100 starter drums &amp; 500+ Y-Synth presets</li>
     <li>Per-note Chance, Repeat &amp; Every operators</li>
     <li>Live audio &amp; MIDI loop recording</li>
     <li>EQ Match built into Y-EQ</li>
     <li>10 built-in themes + custom theme editor</li>
     <li>Pre-fader sends &amp; sidechain routing</li>
     <li>Consolidate clips without freezing your mixer</li>
-    <li class="big">Spectrogram watermarks hidden in your audio</li>
+    <li class="big">One-file .yen projects with samples bundled</li>
     <li>VCA faders &amp; bus groups</li>
     <li>Ghost notes across channels</li>
     <li>Chord stamps &amp; scale highlighting</li>
@@ -213,33 +213,29 @@
     <li>Lyrics teleprompter synced to song markers</li>
     <li>Modulators: LFOs, envelope &amp; note followers</li>
     <li>Flips: nested mini-playlists without rendering</li>
-    <li>808s auto-cut themselves</li>
+    <li>Follows your headphones automatically when plugged in</li>
     <li>Linear Phase &amp; Natural Phase EQ modes</li>
     <li>Tap tempo</li>
     <li>Split pattern by channel</li>
     <li>Piano roll Strum, Flam, Flip &amp; Legato</li>
     <li>Built-in Arpeggiator &amp; Chopper</li>
-    <li>Seeded pattern &amp; velocity Randomizer</li>
+    <li>Seeded pattern &amp; velocity Randomiser</li>
     <li>Swing &amp; groove templates</li>
     <li>Solo safe mixer tracks</li>
     <li>Star your favourite plugins &amp; sample folders</li>
-    <li>Sample beat &amp; key detection</li>
     <li>Follow beats real-time audio stretching</li>
     <li>Non-destructive Unflip &amp; Unconsolidate</li>
-    <li>Take lanes &amp; comping</li>
-    <li>Local rhyme finder while you write lyrics</li>
-    <li>WAV, MP3, FLAC, OGG, M4A &amp; MIDI in one render, on every core</li>
     <li>Blend mode to hear earlier takes while looping</li>
     <li>Per-channel swing knob</li>
-    <li>A crashing plugin gets bypassed, not your song</li>
     <li>Graph editor for step velocity &amp; pitch</li>
     <li>Instant drum swap while the beat plays</li>
     <li>Time markers &amp; song sections</li>
     <li>Rotate channel rack steps left or right</li>
     <li>Resample &amp; Stretch modes per audio clip</li>
-    <li>Scale Lock, Harmonizer &amp; Chord Note FX</li>
+    <li>Scale Lock, Harmoniser &amp; Chord Note FX</li>
     <li>Note Echo, Gate, Latch &amp; Humanise Note FX</li>
-    <li class="big">Open your .flp projects, with an import report</li>
+    <li class="big">Spectrogram watermarks hidden in your audio</li>
+    <li>Import .flp projects with a full import report</li>
     <li>Modern &amp; vintage compressor styles in Y-C</li>
     <li>5 analog saturation styles in Y-Sat</li>
     <li>True-peak &amp; LUFS loudness metering in Y-L</li>
@@ -251,8 +247,7 @@
     <li>Fine knob control &amp; type-in exact values</li>
     <li>Drop .mid files straight into the Piano roll</li>
     <li>Borrow a groove from any pattern</li>
-    <li>Convert any audio clip straight to MIDI notes</li>
-    <li>Precomputed Normalize, Reverse &amp; quick fades</li>
+    <li>Precomputed Normalise, Reverse &amp; quick fades</li>
     <li>Seamless sample loop points</li>
     <li>Save &amp; reuse custom bus layout templates</li>
     <li>Export stems for every mixer track at once</li>
@@ -261,24 +256,38 @@
     <li>Export headroom guard so renders never clip</li>
     <li>Export tail modes: cut, ring out or wrap loop</li>
     <li>Copy &amp; paste knob values anywhere</li>
-    <li>Follows your headphones automatically when plugged in</li>
     <li>Auto-gain level matching in Y-C</li>
   </ul>
 </section>
 
+<section id="catch">
+  <div class="catch-in">
+    <h2>Wait, what's the catch?</h2>
+    <div class="catch-say">
+      <p>There isn't really one. Not gonna lie, I don't have pricing figured out yet. Maybe I add a one-time fee or a paid tier later, maybe not. Either way, if you grab it now, you have it free for life.</p>
+      <p>I just like making music and wanted a DAW that felt faster and more personal, so I built one and wanted to share it. No account needed, and your songs stay plain files on your Mac.</p>
+      <p>The only real caveat is that it's pre-alpha. It's not a 20-year-old program, so you'll run into bugs here and there. It's already pretty solid though, and if something breaks or feels off, <a href="https://github.com/theobourgeois/yen-studio/issues">open an issue on GitHub</a>. On Windows? <a href="https://github.com/theobourgeois/yen-studio/releases">Keep an eye on releases</a>, it's coming.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<nav class="dock" aria-label="Sections">
-  <div class="dock-in">
-    <i class="dock-on" aria-hidden="true"></i>
-    <a href="#knows">Workflow</a>
-    <a href="#effects">Effects</a>
-    <a href="#synth">Y-Synth</a>
-    <a href="#anywhere">Anywhere</a>
-    <a href="#vocals">Vocals</a>
-    <a href="#routing">Routing</a>
-    <a href="#more">More</a>
-    <a class="dock-get" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download</a>
+<nav class="topnav" aria-label="Sections">
+  <div class="topnav-in">
+    <a class="topnav-brand" href="#top" aria-label="Yen Studio, back to top"><img src="logo.svg" alt="" width="24" height="24"><span>Yen Studio</span></a>
+    <div class="topnav-links">
+      <i class="topnav-on" aria-hidden="true"></i>
+      <a href="#knows">Workflow</a>
+      <a href="#effects">Effects</a>
+      <a href="#synth">Y-Synth</a>
+      <a href="#extras">Upgrades</a>
+      <a href="#more">More</a>
+    </div>
+    <div class="topnav-go">
+      <a class="topnav-docs" href="docs/">Docs</a>
+      <a class="topnav-get" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download</a>
+    </div>
   </div>
 </nav>
 
