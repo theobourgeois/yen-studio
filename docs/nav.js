@@ -8,6 +8,9 @@
   const links = [...row.querySelectorAll("a[href^='#']")].map((a) => ({ a, to: document.querySelector(a.getAttribute("href")) })).filter((l) => l.to);
   const first = links[0]?.to;
   let on = null, ticking = false;
+  const veil = document.createElement("div");
+  veil.className = "veil";
+  document.body.append(veil);
 
   const light = (link) => {
     if (link === on) return;
@@ -43,9 +46,19 @@
     const pinned = to.id === "knows" || to.id === "effects" || to.id === "synth";
     const y = Math.max(0, to.getBoundingClientRect().top + scrollY - (pinned ? 0 : 64));
     const near = y - Math.sign(y - scrollY) * innerHeight * 0.6;
-    if (!still && Math.abs(y - scrollY) > innerHeight * 1.5) scrollTo({ top: near, behavior: "instant" });
-    scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
     history.replaceState(null, "", a.getAttribute("href"));
+    if (still || Math.abs(y - scrollY) <= innerHeight * 1.5) return scrollTo({ top: y, behavior: still ? "auto" : "smooth" });
+    // Far away: rather than play every scene on the way, the page dims to its colour, jumps to just short of the
+    // chapter and glides the rest as it clears.
+    veil.classList.add("on");
+    clearTimeout(veil.timer);
+    veil.timer = setTimeout(() => {
+      scrollTo({ top: near, behavior: "instant" });
+      requestAnimationFrame(() => {
+        veil.classList.remove("on");
+        scrollTo({ top: y, behavior: "smooth" });
+      });
+    }, 170);
   });
   frame();
 })();

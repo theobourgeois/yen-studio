@@ -456,6 +456,9 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
   pointer-events: none;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease-out;
 }
+/* A chapter far off is reached through the page's colour (nav.js): it dims in quickly, then clears as the page glides in. */
+.veil { position: fixed; inset: 0; z-index: 40; background: var(--ground); opacity: 0; pointer-events: none; transition: opacity 0.5s cubic-bezier(0.3, 0, 0.2, 1); }
+.veil.on { opacity: 1; transition-duration: 0.17s; transition-timing-function: ease-in; }
 .topnav.up {
   transform: translateY(0);
   opacity: 1;
