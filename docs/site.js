@@ -30,6 +30,39 @@ const posterSeconds = (video) => {
   return fraction === undefined ? Math.min(video.duration * 0.3, 2.5) : video.duration * fraction;
 };
 
+// The page's scroll, smoothed: what every scene tied to the scroll follows instead of `scrollY`, so a wheel's ticks
+// glide rather than jump and every scene eases after the page by the same amount, so they melt into one another.
+// `glide.y` is read lazily, once per frame whichever scene asks first; `glide.on(f)` runs f each frame it moves, for a
+// scene with no frame loop of its own. A jump (a link, Home, End) isn't flown through: it lands at once.
+const glide = (() => {
+  const LAG = 120;
+  let y = scrollY, at = performance.now(), moving = 0;
+  const followers = [];
+  const now = () => document.timeline?.currentTime ?? performance.now();
+  const step = (time) => {
+    if (time <= at) return;
+    const dt = Math.min(time - at, 50);
+    at = time;
+    const goal = scrollY;
+    y = still || Math.abs(goal - y) > innerHeight * 2 ? goal : y + (goal - y) * (1 - Math.exp(-dt / LAG));
+    if (Math.abs(goal - y) < 0.25) y = goal;
+  };
+  const loop = (time) => {
+    step(time);
+    for (const f of followers) f(y);
+    moving = y === scrollY ? 0 : requestAnimationFrame(loop);
+  };
+  addEventListener("scroll", () => {
+    if (moving) return;
+    at = Math.max(at, now() - 16);
+    moving = requestAnimationFrame(loop);
+  }, { passive: true });
+  return {
+    get y() { step(now()); return y; },
+    on(f) { followers.push(f); },
+  };
+})();
+
 // A page further down (the docs) says where the site's root is from it.
 const root = document.documentElement.dataset.root ?? "";
 const file = (video) => `${root}clips/${video.dataset.clip}-${phone.matches ? "phone" : "wide"}`;
@@ -546,20 +579,20 @@ if (!still) addEventListener("DOMContentLoaded", () => {
   const place = () => {
     // A phone's screen is short and read as it comes: there a heading only rises a little and is clear before it's
     // halfway up, never soft while it's read.
-    const small = phone.matches;
+    const small = phone.matches, y = glide.y;
     for (const { element, top, tuck } of heads) {
       // From its top at the screen's bottom to a third of the way down: slowly, over most of a screen.
-      const t = Math.min(Math.max((scrollY + innerHeight - top) / (innerHeight * (small ? 0.3 : 0.67)), 0), 1);
+      const t = Math.min(Math.max((y + innerHeight - top) / (innerHeight * (small ? 0.3 : 0.67)), 0), 1);
       const e = ease(t);
       element.style.transform = e < 1 ? `translateY(${(-(1 - e) * tuck).toFixed(1)}px)${small ? "" : ` scale(${(0.9 + 0.1 * e).toFixed(4)})`}` : "";
-      element.style.opacity = e < 1 ? (0.05 + 0.95 * e).toFixed(3) : "";
+      // Faint while it's still under what's above (words behind words read as a smudge), clear as it comes out.
+      element.style.opacity = e < 1 ? (0.04 + 0.96 * e * e).toFixed(3) : "";
       element.style.filter = e < 0.98 && !small ? `blur(${((1 - e) * 10).toFixed(2)}px)` : "";
       element.style.zIndex = e < 1 ? "-1" : "";
     }
   };
   for (const { element } of heads) element.classList.add("tucks");
-  let queued = 0;
-  addEventListener("scroll", () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(place); }, { passive: true });
+  glide.on(place);
   new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);
   measure();
 });
@@ -648,7 +681,7 @@ if (deck && !still) {
     const holdAt = top - parseFloat(pin.style.top);
     const from = narrow ? 0 : holdAt;
     const to = narrow ? Math.max(holdAt, 0) + innerHeight * 0.3 : holdAt + run;
-    const p = smooth(clamp01((scrollY - from) / (to - from)));
+    const p = smooth(clamp01((glide.y - from) / (to - from)));
     const q = 1 - p;
     lean.x += (leanTo.x - lean.x) * 0.08;
     lean.y += (leanTo.y - lean.y) * 0.08;
@@ -676,7 +709,7 @@ if (deck && !still) {
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   };
   const resize = () => { size(); request(); };
-  addEventListener("scroll", request, { passive: true });
+  glide.on(request);
   addEventListener("resize", resize);
   phone.addEventListener("change", resize);
   if (matchMedia("(hover: hover)").matches) {

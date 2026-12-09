@@ -105,7 +105,7 @@
     function tick(now) {
       if (!near) { running = false; return; }
       const top = stage.getBoundingClientRect().top + scrollY;
-      draw(clamp01((scrollY - top) / (stage.offsetHeight - innerHeight)), now);
+      draw(clamp01((glide.y - top) / (stage.offsetHeight - innerHeight)), now);
       requestAnimationFrame(tick);
     }
     addEventListener("resize", size); size();
@@ -229,8 +229,8 @@ const SHUFFLE = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M1.5 5.5 
     order.forEach((c, i) => c.u.classList.toggle("on", i < k));
     const idx = (c) => first.cells.indexOf(c);
     const a = geo.cells[idx(order[Math.max(0, k - 1)])], b = geo.cells[idx(order[Math.min(k, order.length - 1)])];
-    const glide = smooth(clamp01((f - k) * 1.6));
-    let pt = toScreen({ x: mix(a.x, b.x, glide), y: mix(a.y, b.y, glide) }), press = f - k > 0.8 || glide === 0;
+    const move = smooth(clamp01((f - k) * 1.6));
+    let pt = toScreen({ x: mix(a.x, b.x, move), y: mix(a.y, b.y, move) }), press = f - k > 0.8 || move === 0;
     // Then the clones and the other lanes are clicked in, one clip a click; then it plays.
     const pf = span(p, 0.6, 0.84) * later.length, pk = Math.min(Math.floor(pf), later.length);
     later.forEach((l, i) => l.b.classList.toggle("on", i < pk));
