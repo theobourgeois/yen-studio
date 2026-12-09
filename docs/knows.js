@@ -62,25 +62,25 @@
     .kr-dashes i:nth-child(4n + 1) { background: #50565f; }
     .kr-dashes i.now { background: #5b9be0; box-shadow: 0 0 .6em rgba(91, 155, 224, .8); }
     .kr-rows { position: absolute; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); row-gap: 1.8px; padding: 4px 0 5px; }
-    /* In the app's pixels (a 29px row is 2.5em here): a 10px light in a 20px target, 21px knobs, a 32x22 insert box,
+    /* In the app's pixels (drawn a little small, so a row keeps the app's air between buttons): a 10px light in a 20px target, 21px knobs, a 32x22 insert box,
        the name's 22px button, the shuffle and the selector's sunken bar, 4px apart. */
-    .kr-row { --px: calc(2.5em / 29); display: flex; align-items: center; gap: calc(4 * var(--px)); min-height: 0; }
+    .kr-row { --px: calc(2.5em / 33); display: flex; align-items: center; gap: calc(4 * var(--px)); min-height: 0; }
     .kr-row i { display: grid; place-items: center; flex: none; font-style: normal; }
     .kr-row .led { width: calc(20 * var(--px)); height: calc(20 * var(--px)); }
-    .kr-row .led::before { content: ""; width: calc(10 * var(--px)); height: calc(10 * var(--px)); box-sizing: border-box; border-radius: 50%;
-      background: #6aacf0; border: calc(1 * var(--px)) solid #1c4f86; box-shadow: 0 0 calc(5 * var(--px)) rgba(106, 172, 240, .7), inset 0 calc(1 * var(--px)) 0 rgba(255, 255, 255, .45); }
+    /* Hairlines as shadows, not borders: a border snaps to a whole pixel before the camera zooms in. */
+    .kr-row .led svg { width: calc(10 * var(--px)); height: calc(10 * var(--px)); overflow: visible; filter: drop-shadow(0 0 calc(2.5 * var(--px)) rgba(106, 172, 240, .7)); }
     .kr-row .knob { width: calc(21 * var(--px)); height: calc(21 * var(--px)); }
     .kr-row .knob svg { width: 100%; height: 100%; overflow: visible; }
     .kr-row .num { width: calc(32 * var(--px)); height: calc(22 * var(--px)); box-sizing: border-box; place-items: center end; padding-right: calc(7 * var(--px));
       border-radius: calc(4 * var(--px)); background: #1e2227; color: #d3d9e0; font-size: calc(13 * var(--px)); }
     .kr-row .name { flex: 1; min-width: 0; height: calc(22 * var(--px)); box-sizing: border-box; margin-left: calc(2 * var(--px)); border-radius: calc(2 * var(--px));
-      border: calc(.6 * var(--px)) solid #0b0d10; background: linear-gradient(#3a4049, #2e343c); box-shadow: inset 0 calc(.6 * var(--px)) 0 rgba(255, 255, 255, .09);
+      background: linear-gradient(#3a4049, #2e343c); box-shadow: 0 0 0 calc(1 * var(--px)) #0b0d10, inset 0 calc(1 * var(--px)) 0 rgba(255, 255, 255, .09);
       color: #e3e8ee; font-size: calc(13 * var(--px)); line-height: 1; }
     .kr-row .shuffle { width: calc(18 * var(--px)); height: calc(20 * var(--px)); color: #a3acb7; }
     .kr-row .shuffle svg { width: calc(12 * var(--px)); height: calc(12 * var(--px)); }
     .kr-row .sel { width: calc(16 * var(--px)); height: calc(24 * var(--px)); }
     .kr-row .sel::before { content: ""; width: calc(6 * var(--px)); height: calc(22 * var(--px)); box-sizing: border-box; border-radius: calc(2 * var(--px));
-      background: #15191e; border: calc(.6 * var(--px)) solid #0b0d10; box-shadow: inset 0 calc(1 * var(--px)) calc(2 * var(--px)) rgba(0, 0, 0, .55); }
+      background: #15191e; box-shadow: 0 0 0 calc(1 * var(--px)) #0b0d10, inset 0 calc(1 * var(--px)) calc(2 * var(--px)) rgba(0, 0, 0, .55); }
     .kb-cursor { position: absolute; left: 0; top: 0; width: 26px; filter: drop-shadow(0 4px 6px rgba(8, 3, 32, .5)); transition: scale .1s; }
     .kb-cursor.press { scale: .86; }
   `;
@@ -175,10 +175,12 @@
       + `<line x1="${ix.toFixed(2)}" y1="${iy.toFixed(2)}" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" stroke="#d9dee6" stroke-width="1.26" stroke-linecap="round"/></svg>`;
   };
   // The app's shuffle glyph (music/icons/arrows.tsx).
-  const SHUFFLE = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M1.5 5.5 H4.4 C8.6 5.5 8.8 14.5 13 14.5 H15 M1.5 14.5 H4.4 C8.6 14.5 8.8 5.5 13 5.5 H15" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.4 2.2 L18.5 5.5 L14.4 8.8 Z M14.4 11.2 L18.5 14.5 L14.4 17.8 Z"/></svg>`;
+  // SVG, not a CSS circle: a 10px light is a few pixels before the camera zooms in, and CSS snaps its border to whole pixels.
+const LED = `<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#6aacf0" stroke="#1c4f86"/><path d="M2.2 3.4a3.6 3.6 0 0 1 5.6 0" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".8" stroke-linecap="round"/></svg>`;
+const SHUFFLE = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M1.5 5.5 H4.4 C8.6 5.5 8.8 14.5 13 14.5 H15 M1.5 14.5 H4.4 C8.6 14.5 8.8 5.5 13 5.5 H15" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.4 2.2 L18.5 5.5 L14.4 8.8 Z M14.4 11.2 L18.5 14.5 L14.4 17.8 Z"/></svg>`;
   const rack = el("div", "kr", `<div class="kr-title">Channel rack</div>`);
   const dashes = el("div", "kr-dashes", "<i></i>".repeat(16)), rackRows = el("div", "kr-rows");
-  rackRows.innerHTML = ROWS.map(([n], r) => `<div class="kr-row"><i class="led"></i><i class="knob">${knob((PAN[r] + 1) / 2, true)}</i><i class="knob">${knob(VOLUME[r])}</i><i class="num">${INSERTS[r]}</i><i class="name">${n}</i><i class="shuffle">${SHUFFLE}</i><i class="sel"></i></div>`).join("");
+  rackRows.innerHTML = ROWS.map(([n], r) => `<div class="kr-row"><i class="led">${LED}</i><i class="knob">${knob((PAN[r] + 1) / 2, true)}</i><i class="knob">${knob(VOLUME[r])}</i><i class="num">${INSERTS[r]}</i><i class="name">${n}</i><i class="shuffle">${SHUFFLE}</i><i class="sel"></i></div>`).join("");
   rack.append(dashes, rackRows);
   world.insertBefore(rack, lanes);
   const marks = [...dashes.children];
