@@ -97,7 +97,7 @@
     const tick = () => {
       if (!near) { running = false; return; }
       const top = stage.getBoundingClientRect().top + scrollY;
-      const p = clamp01((scrollY - top) / (stage.offsetHeight - innerHeight));
+      const p = clamp01((glide.y - top) / (stage.offsetHeight - innerHeight));
       seek(clamp01((p - 0.03) / 0.94));
       drawSpot();
       requestAnimationFrame(tick);

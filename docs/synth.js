@@ -145,18 +145,18 @@
   const mix = (a, b, t) => a + (b - a) * t;
   function frame() {
     ticking = false;
-    const top = stage.getBoundingClientRect().top + scrollY;
-    const p = clamp01((scrollY - top) / (stage.offsetHeight - innerHeight));
+    const top = stage.getBoundingClientRect().top + scrollY, y = glide.y;
+    const p = clamp01((y - top) / (stage.offsetHeight - innerHeight));
     const apart = span(p, 0.06, 0.28);
     const row = span(p, 0.4, 0.66);
     yaw += (yawTo - yaw) * 0.07; pitch += (pitchTo - pitch) * 0.07;
     lean.x += (leanTo.x - lean.x) * 0.08; lean.y += (leanTo.y - lean.y) * 0.08;
     // The mesh fades as the section scrolls away, before the next title rises from behind it (its fill would cut that
     // title), and isn't drawn at all off screen.
-    const leave = span(scrollY - (top + stage.offsetHeight - innerHeight), 0, innerHeight * 0.18);
-    const off = scrollY + innerHeight < top || leave >= 1;
+    const leave = span(y - (top + stage.offsetHeight - innerHeight), 0, innerHeight * 0.18);
+    const off = y + innerHeight < top || leave >= 1;
     canvas.style.opacity = String(1 - leave);
-    if (!off || drawn) wave(smooth(clamp01((scrollY - top + innerHeight) / (stage.offsetHeight))), off ? 0 : span(p, 0.04, 0.24));
+    if (!off || drawn) wave(smooth(clamp01((y - top + innerHeight) / (stage.offsetHeight))), off ? 0 : span(p, 0.04, 0.24));
     drawn = !off;
     // Each screen's width is the row's; the window and the stack are it scaled up.
     const B = Math.min(innerWidth * 0.27, 470), gap = Math.min(innerWidth * 0.035, 52), H = B * 982 / 1344;
@@ -179,7 +179,7 @@
     if (Math.abs(yawTo - yaw) + Math.abs(pitchTo - pitch) + Math.abs(leanTo.x - lean.x) + Math.abs(leanTo.y - lean.y) > 0.002) request();
   }
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  addEventListener("scroll", request, { passive: true });
+  glide.on(request);
   addEventListener("resize", () => { size(); request(); });
   addEventListener("pointermove", (e) => {
     const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;

@@ -30,6 +30,39 @@ const posterSeconds = (video) => {
   return fraction === undefined ? Math.min(video.duration * 0.3, 2.5) : video.duration * fraction;
 };
 
+// The page's scroll, smoothed: what every scene tied to the scroll follows instead of `scrollY`, so a wheel's ticks
+// glide rather than jump and every scene eases after the page by the same amount, so they melt into one another.
+// `glide.y` is read lazily, once per frame whichever scene asks first; `glide.on(f)` runs f each frame it moves, for a
+// scene with no frame loop of its own. A jump (a link, Home, End) isn't flown through: it lands at once.
+const glide = (() => {
+  const LAG = 120;
+  let y = scrollY, at = performance.now(), moving = 0;
+  const followers = [];
+  const now = () => document.timeline?.currentTime ?? performance.now();
+  const step = (time) => {
+    if (time <= at) return;
+    const dt = Math.min(time - at, 50);
+    at = time;
+    const goal = scrollY;
+    y = still || Math.abs(goal - y) > innerHeight * 2 ? goal : y + (goal - y) * (1 - Math.exp(-dt / LAG));
+    if (Math.abs(goal - y) < 0.25) y = goal;
+  };
+  const loop = (time) => {
+    step(time);
+    for (const f of followers) f(y);
+    moving = y === scrollY ? 0 : requestAnimationFrame(loop);
+  };
+  addEventListener("scroll", () => {
+    if (moving) return;
+    at = Math.max(at, now() - 16);
+    moving = requestAnimationFrame(loop);
+  }, { passive: true });
+  return {
+    get y() { step(now()); return y; },
+    on(f) { followers.push(f); },
+  };
+})();
+
 // A page further down (the docs) says where the site's root is from it.
 const root = document.documentElement.dataset.root ?? "";
 const file = (video) => `${root}clips/${video.dataset.clip}-${phone.matches ? "phone" : "wide"}`;
@@ -506,7 +539,7 @@ for (const { flow, picks, cards } of galleries) {
 
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
-const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.show, .desk, .pair, .aside), main.col > section > .cut")]
+const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.show, .desk, .pair, .aside, .catch-in), main.col > section > .cut, .foot .giant")]
   .filter((element) => element.getBoundingClientRect().top > innerHeight && !element.closest(".bn-stage"));
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
@@ -520,17 +553,38 @@ for (const element of rising) {
   rise.observe(element);
 }
 
+// The way-more wall's tiles land as they come, each row left to right, so the list pours in rather than sitting there.
+// Up to 900px wide the wall is phone.js's.
+if (!still && !matchMedia("(max-width: 900px)").matches) {
+  const land = new IntersectionObserver((entries) => {
+    const come = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target)
+      .sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
+    come.forEach((tile, i) => {
+      tile.style.setProperty("--d", `${Math.min(i * 45, 360)}ms`);
+      tile.classList.add("landed");
+      land.unobserve(tile);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  for (const tile of document.querySelectorAll(".more-wall li")) {
+    if (tile.getBoundingClientRect().top < innerHeight) continue;
+    tile.classList.add("tile");
+    land.observe(tile);
+  }
+}
+
 // Each section's heading comes out from behind what's above it: tucked up under it, small and soft, it slides down
 // and forward with the scroll, so one part of the page grows out of the last. Tied to the scroll, both ways. A scene's
 // heading rides at the top of its pinned screen (`.pin-head`, put there by its script, so this waits for them).
-if (!still) addEventListener("DOMContentLoaded", () => {
+// A phone or an upright tablet brings its headings in its own way (phone.js).
+if (!still && !matchMedia("(max-width: 900px)").matches) addEventListener("DOMContentLoaded", () => {
   const heads = [...document.querySelectorAll("main.col > section > :is(.head, h2), main.col > section [data-pin] > .pin-head")]
-    .map((element) => ({ element, top: 0, tuck: 0 }));
+    .map((element) => ({ element, top: 0, tuck: 0, was: -1 }));
   const ease = (t) => t * t * (3 - 2 * t);
   const measure = () => {
     for (const head of heads) {
       const { element } = head;
       element.style.transform = "";
+      head.was = -1;
       const box = element.getBoundingClientRect();
       // A pinned heading's place on the page is where its screen starts, wherever the screen is stuck now.
       const pin = element.closest("[data-pin]");
@@ -546,22 +600,53 @@ if (!still) addEventListener("DOMContentLoaded", () => {
   const place = () => {
     // A phone's screen is short and read as it comes: there a heading only rises a little and is clear before it's
     // halfway up, never soft while it's read.
-    const small = phone.matches;
-    for (const { element, top, tuck } of heads) {
+    const small = phone.matches, y = glide.y;
+    for (const head of heads) {
+      const { element, top, tuck } = head;
       // From its top at the screen's bottom to a third of the way down: slowly, over most of a screen.
-      const t = Math.min(Math.max((scrollY + innerHeight - top) / (innerHeight * (small ? 0.3 : 0.67)), 0), 1);
+      const t = Math.min(Math.max((y + innerHeight - top) / (innerHeight * (small ? 0.3 : 0.67)), 0), 1);
       const e = ease(t);
+      // Only what moved: most headings are far off, settled or not yet come.
+      if (e === head.was) continue;
+      head.was = e;
       element.style.transform = e < 1 ? `translateY(${(-(1 - e) * tuck).toFixed(1)}px)${small ? "" : ` scale(${(0.9 + 0.1 * e).toFixed(4)})`}` : "";
-      element.style.opacity = e < 1 ? (0.05 + 0.95 * e).toFixed(3) : "";
+      // Faint while it's still under what's above (words behind words read as a smudge), clear as it comes out.
+      element.style.opacity = e < 1 ? (0.04 + 0.96 * e * e).toFixed(3) : "";
       element.style.filter = e < 0.98 && !small ? `blur(${((1 - e) * 10).toFixed(2)}px)` : "";
       element.style.zIndex = e < 1 ? "-1" : "";
     }
   };
   for (const { element } of heads) element.classList.add("tucks");
-  let queued = 0;
-  addEventListener("scroll", () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(place); }, { passive: true });
+  glide.on(place);
   new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);
   measure();
+});
+
+// Each stuck scene, once it lets go and the page carries it up, sinks back a little and fades, so the next heading
+// (tucked behind it) comes up through it rather than after it: one scene melts into the next. Wide screens only.
+if (!still) addEventListener("DOMContentLoaded", () => {
+  const wide = matchMedia("(min-width: 901px)");
+  const pins = [...document.querySelectorAll(".deck > .pin, .kn-pin, .bn-pin, .pin-box")]
+    .map((pin) => ({ pin, stage: pin.parentElement, was: -1 }));
+  const leave = () => {
+    // Up to 900px nothing is stuck, so there's nothing to let go of.
+    if (!wide.matches && pins[0]?.was <= 0) return;
+    const lag = scrollY - glide.y;
+    for (const one of pins) {
+      // From the scene's bottom at the screen's bottom to half way up it: mostly gone before the heading reaches it.
+      const bottom = wide.matches ? one.stage.getBoundingClientRect().bottom + lag : innerHeight;
+      const t = Math.min(Math.max((innerHeight * 0.98 - bottom) / (innerHeight * 0.5), 0), 1);
+      const e = Math.round(t * t * (3 - 2 * t) * 1000) / 1000;
+      if (e === one.was) continue;
+      one.was = e;
+      one.pin.style.transform = e ? `scale(${(1 - 0.06 * e).toFixed(4)})` : "";
+      one.pin.style.transformOrigin = e ? "50% 100%" : "";
+      one.pin.style.opacity = e ? (1 - 0.88 * e).toFixed(3) : "";
+    }
+  };
+  glide.on(leave);
+  addEventListener("resize", leave);
+  leave();
 });
 
 // A window narrowed past the line, or a phone turned: the clips it has already loaded change to that shape's cut.
@@ -579,7 +664,8 @@ phone.addEventListener("change", () => {
 // away) and the clip turns to face you, flat as every other clip. The pointer leans it a little. Asked for reduced
 // motion, it's just the clip.
 const deck = document.querySelector("[data-deck]");
-if (deck && !still) {
+// A phone opens on it with an entrance of its own instead (phone.css).
+if (deck && !still && !phone.matches) {
   const scene = deck.querySelector(".scene");
   const pin = document.createElement("div");
   pin.className = "pin";
@@ -648,7 +734,7 @@ if (deck && !still) {
     const holdAt = top - parseFloat(pin.style.top);
     const from = narrow ? 0 : holdAt;
     const to = narrow ? Math.max(holdAt, 0) + innerHeight * 0.3 : holdAt + run;
-    const p = smooth(clamp01((scrollY - from) / (to - from)));
+    const p = smooth(clamp01((glide.y - from) / (to - from)));
     const q = 1 - p;
     lean.x += (leanTo.x - lean.x) * 0.08;
     lean.y += (leanTo.y - lean.y) * 0.08;
@@ -676,7 +762,7 @@ if (deck && !still) {
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   };
   const resize = () => { size(); request(); };
-  addEventListener("scroll", request, { passive: true });
+  glide.on(request);
   addEventListener("resize", resize);
   phone.addEventListener("change", resize);
   if (matchMedia("(hover: hover)").matches) {

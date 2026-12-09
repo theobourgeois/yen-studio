@@ -93,7 +93,7 @@
   function tick() {
     if (!near) { running = false; return; }
     const top = stage.getBoundingClientRect().top + scrollY;
-    const p = clamp01((scrollY - top) / (stage.offsetHeight - innerHeight));
+    const p = clamp01((glide.y - top) / (stage.offsetHeight - innerHeight));
     seek(add, lin(p, 0.02, 0.36));
     seek(edit, lin(p, 0.52, 0.86));
     draw(p);
