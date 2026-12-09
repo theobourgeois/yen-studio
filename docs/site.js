@@ -539,7 +539,7 @@ for (const { flow, picks, cards } of galleries) {
 
 // The landing page's sections rise into place as they come on screen, once. What's already on screen stays put, and
 // so does everything for someone who asked for less motion.
-const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.show, .desk, .pair, .aside), main.col > section > .cut")]
+const rising = still ? [] : [...document.querySelectorAll("main.col > section :is(.show, .desk, .pair, .aside, .catch-in), main.col > section > .cut, .foot .giant")]
   .filter((element) => element.getBoundingClientRect().top > innerHeight && !element.closest(".bn-stage"));
 const rise = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
@@ -551,6 +551,25 @@ const rise = new IntersectionObserver((entries) => {
 for (const element of rising) {
   element.classList.add("rise");
   rise.observe(element);
+}
+
+// The way-more wall's tiles land as they come, each row left to right, so the list pours in rather than sitting there.
+// A phone's narrow wall is left to phone.css.
+if (!still && !phone.matches) {
+  const land = new IntersectionObserver((entries) => {
+    const come = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target)
+      .sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
+    come.forEach((tile, i) => {
+      tile.style.setProperty("--d", `${Math.min(i * 45, 360)}ms`);
+      tile.classList.add("landed");
+      land.unobserve(tile);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  for (const tile of document.querySelectorAll(".more-wall li")) {
+    if (tile.getBoundingClientRect().top < innerHeight) continue;
+    tile.classList.add("tile");
+    land.observe(tile);
+  }
 }
 
 // Each section's heading comes out from behind what's above it: tucked up under it, small and soft, it slides down

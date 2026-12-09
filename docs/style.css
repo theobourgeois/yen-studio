@@ -357,6 +357,9 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
+/* Its tiles land in a wave as they come on screen (site.js). */
+.more-wall li.tile { transition: opacity 0.7s ease-out var(--d, 0ms), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms); }
+.more-wall li.tile:not(.landed) { opacity: 0; transform: translateY(32px) scale(0.95); }
 @media (max-width: 640px) {
   .more-wall { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(64px, auto); gap: 8px; }
   .more-wall li { padding: 10px 12px; border-radius: 12px; font-size: 14px; }
