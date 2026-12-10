@@ -387,7 +387,7 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
   mask-image: linear-gradient(180deg, #000 55%, transparent);
 }
 /* A file on the desktop: the real Finder icon sits on the tile itself, in its own colours, top right like a Mac's desktop. */
-.more-wall li > img.desk {
+.more-wall li > img.on-desktop {
   object-position: right top;
   mix-blend-mode: normal;
   filter: none;
