@@ -362,7 +362,7 @@ h2 + .show { margin-top: clamp(24px, 3vw, 40px); }
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-/* Each tile shows the feature itself: its screenshot at the top, faded into the tile before the words.
+/* A big tile shows its feature: a screenshot at the top, faded into the tile before the words. Small tiles are words only.
    Luminosity keeps the screenshot's light and dark but takes the tile's purple, so dark UI never reads as grey. */
 .more-wall li > img {
   position: absolute;
