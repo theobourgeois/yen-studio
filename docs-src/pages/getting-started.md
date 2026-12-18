@@ -7,7 +7,7 @@ Yen Studio is a music app for the Mac. It works the way FL Studio does: a channe
 
 ## Install Yen Studio
 
-You need a Mac with Apple Silicon, running macOS 14 or later. There's no Windows version yet, and there's no account to make.
+You need a Mac with Apple Silicon, running macOS 14 or later. You can make music locally without an account. Sign in if you want to share songs or work with friends in a Space.
 
 1. [Download Yen Studio](https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg).
 2. Open the download and drag Yen Studio to Applications.
