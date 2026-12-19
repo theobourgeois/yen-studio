@@ -47,6 +47,8 @@
         tops[c] += h + rg;
       }
     };
+    // Reserve the wall’s height before the browser scrolls to a bookmarked chapter below it.
+    if (location.hash) lay();
     // Only a new width moves the tiles (their heights follow it), on the next frame: placing them makes the wall taller.
     new ResizeObserver(() => { if (wall.offsetWidth !== across) { across = wall.offsetWidth; requestAnimationFrame(lay); } }).observe(wall);
     document.fonts?.ready.then(lay);
