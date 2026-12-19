@@ -7,34 +7,84 @@ function openChapter() {
 openChapter();
 addEventListener("hashchange", openChapter);
 
-const project = document.querySelector("#project");
-const version = document.querySelector(".version");
-const confirmation = document.querySelector(".confirmation");
-const scene = document.querySelector(".scene");
-const share = document.querySelector(".share");
-const shared = document.querySelector(".shared");
-function showWeb(on) {
-  scene.classList.toggle("show-web", on);
-  shared.hidden = !on;
-  project.setAttribute("aria-hidden", String(on));
-  share.querySelector("span").textContent = on ? "← DAW" : "Share";
-  share.setAttribute("aria-label", on ? "Back to the project in the DAW" : "Share demo — show “demo 04” on the web");
-  confirmation.textContent = on ? "Demo shared. The track is on the web and phone." : "Back in the DAW.";
+// The links stay in the normal tab order on phones, even without scripting.
+const menu = document.querySelector(".menu");
+const nav = menu.closest("nav");
+const narrow = matchMedia("(max-width: 700px)");
+function setMenu(open) {
+  menu.hidden = !narrow.matches;
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close" : "Menu";
 }
-share.addEventListener("click", () => showWeb(shared.hidden));
-share.hidden = false;
-
-// Show the bar Mika marked in the arrangement, even when starting from the web view.
-let take = 1;
-version.addEventListener("click", () => {
-  take = take === 1 ? 2 : 1;
-  if (!shared.hidden) showWeb(false);
-  project.srcset = `home/daw${take}-small.webp 1270w, home/daw${take}.webp 2540w`;
-  document.querySelector(".phone img").src = `home/phone${take}.webp`;
-  shared.querySelector("img").src = `home/web${take}.webp`;
-  version.textContent = take === 1 ? "Show v2 →" : "← Show v1";
-  confirmation.textContent = take === 1
-    ? "Original arrangement. The drums continue at 0:14."
-    : "Version 2. The drums drop out for one bar at 0:14.";
+setMenu(false);
+narrow.addEventListener("change", () => setMenu(false));
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+nav.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
 });
-version.hidden = false;
+for (const type of ["click", "focusin"]) {
+  document.addEventListener(type, event => {
+    if (event.target !== menu && (event.target.closest("a") && type === "click" || !nav.contains(event.target))) {
+      setMenu(false);
+    }
+  });
+}
+
+// Use the native scroll position. A jump, a page-up or a direction change
+// selects the same photograph as scrolling to that point one pixel at a time.
+const journal = document.querySelector(".journal");
+const entries = Array.from(journal.querySelectorAll(".entry"));
+const digits = journal.querySelector(".number span span");
+const motion = matchMedia("screen and (prefers-reduced-motion: no-preference) and (min-width: 821px) and (min-height: 560px)");
+let active, pending;
+
+function showEntry(index) {
+  if (index === active) return;
+  entries[active]?.classList.remove("current");
+  active = index;
+  const entry = entries[index];
+  entry.classList.add("current");
+  journal.dataset.step = index + 1;
+  digits.style.transform = `translateY(${(1 - entry.dataset.version) * 100}%)`;
+}
+
+function readPosition() {
+  pending = 0;
+  const focus = innerHeight * .56;
+  const next = entries.findIndex(entry => entry.getBoundingClientRect().bottom > focus);
+  showEntry(next < 0 ? entries.length - 1 : next);
+}
+
+function onScroll() {
+  if (!pending) pending = requestAnimationFrame(readPosition);
+}
+
+function watch(on) {
+  if (on) {
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    readPosition();
+  } else {
+    removeEventListener("scroll", onScroll);
+    removeEventListener("resize", onScroll);
+    cancelAnimationFrame(pending);
+    pending = 0;
+  }
+}
+
+const observer = new IntersectionObserver(([change]) => watch(change.isIntersecting && motion.matches));
+function layout() {
+  journal.classList.toggle("pinned", motion.matches);
+  if (motion.matches) {
+    readPosition();
+    observer.observe(journal);
+  } else {
+    observer.disconnect();
+    watch(false);
+  }
+}
+layout();
+motion.addEventListener("change", layout);
