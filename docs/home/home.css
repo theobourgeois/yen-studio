@@ -538,3 +538,10 @@ footer nav {
   .actions .button { font-size: min(4.65cqw, max(15.5px, 1.9svh)); }
   .record .phone { width: min(max(60%, 208px), max(205px, 24.45svh)); }
 }
+
+/* Without a menu button the navigation occupies two rows. */
+@media (scripting: none) and (max-width: 470px) {
+  #links { padding-bottom: 0; }
+  h1 { font-size: min(16.15cqw, max(50px, 6svh)); }
+  .lede { margin-block: .68em .8em; }
+}
