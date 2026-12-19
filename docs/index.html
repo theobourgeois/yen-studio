@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yen Studio: the modern FL Studio, free for Mac</title>
-<meta name="description" content="Yen Studio is a free, native DAW for Mac, in pre-alpha. It opens your .flp files and comes with 21 effects and a wavetable synth built in: channel rack, piano roll, playlist and mixer, the way you already work.">
+<title>Yen Studio: every beat, demo and bounce you make, in one place</title>
+<meta name="description" content="Upload your beats and demos, listen to every version, and share them with the people you make them for. Notes on the second, reactions, jams, lyrics and freestyles. And a free DAW for Mac.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yen Studio: the modern FL Studio">
-<meta property="og:description" content="A free, native DAW for Mac. Opens your .flp files, with 21 effects and a wavetable synth built in.">
+<meta property="og:title" content="Yen Studio: your favourite song isn't out yet">
+<meta property="og:description" content="Every beat, demo and bounce you make, in one place, with the people you make it for.">
 <link rel="canonical" href="https://yen.studio/">
 <meta property="og:url" content="https://yen.studio/">
 <meta property="og:image" content="https://yen.studio/og.jpg">
@@ -18,286 +18,464 @@
 <link rel="icon" type="image/png" href="favicon.png?v=4">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=38">
-<link rel="stylesheet" href="phone.css?v=1">
-<script src="site.js?v=29" defer></script>
-<script src="synth.js?v=16" defer></script>
-<script src="knows.js?v=15" defer></script>
-<script src="wall.js?v=5" defer></script>
-<script src="anywhere.js?v=8" defer></script>
-<script src="scrub.js?v=6" defer></script>
-<script src="nav.js?v=4" defer></script>
-<script src="phone.js?v=1" defer></script>
+<link rel="stylesheet" href="home/home.css?v=1">
+<script src="home/home.js?v=1" defer></script>
 </head>
 <body>
 
-<div class="col">
-<header class="bar">
-  <a class="brand" href="./"><img src="logo.svg" alt="" width="44" height="44">Yen Studio<span class="stage">Pre-alpha</span></a>
-  <span class="go"><a class="to-docs" href="docs/">Docs</a><a class="get" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download</a></span>
+<header class="top">
+  <div class="col">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="36" height="36"><span>Yen Studio</span></a>
+    <nav aria-label="Main">
+      <a class="opt" href="daw/">DAW</a>
+      <a href="pricing/">Pricing</a>
+      <a class="opt" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download</a>
+      <a class="in" href="https://app.yen.studio/">Sign in</a>
+    </nav>
+  </div>
 </header>
-</div>
 
-<main class="col">
+<main>
 
-<h1 class="headline">The modern <br>FL Studio.</h1>
-<div class="line">
-  <div class="say">
-    <p>The workflow you've spent years honing finally got an upgrade. Free and native on Mac. Bring your .flps. We don't mind.</p>
-    <p class="fine"><b>Pre-alpha:</b> expect some bugs. Apple Silicon Macs on macOS 14 or later. No account needed. <a href="https://github.com/theobourgeois/yen-studio/releases">Windows soon.</a></p>
-  </div>
-  <a class="button" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
-</div>
-<div class="deck" data-deck><div class="scene"><div class="cut"><video class="clip" data-clip="hero" style="--wide:2400/1350;--phone:1900/1102" muted playsinline loop preload="none" aria-label="A melody is drawn in an empty piano roll, with a slip or two fixed along the way. It's copied along the playlist, the 808 and drums are cut away before a drop, and the song plays through it."></video></div></div></div>
-
-<section id="knows">
-  <div class="head chapter">
-    <h2>Everything you already know.</h2>
-  </div>
-  <div class="desk" data-desk>
-    <figure class="win">
-      <figcaption><b>Channel rack</b> <span>Click in a drum loop in seconds.</span></figcaption>
-      <div class="cut"><video class="clip" data-clip="rack" style="--wide:2400/422;--phone:1670/506" muted playsinline loop preload="none" aria-label="Steps are clicked on and off in the channel rack's kick, clap and hat."></video></div>
-    </figure>
-    <figure class="win">
-      <figcaption><b>Playlist</b> <span>Put patterns, audio and automation on any track.</span></figcaption>
-      <div class="cut"><video class="clip" data-clip="song" style="--wide:2400/920;--phone:1210/956" muted playsinline loop preload="none" aria-label="Patterns are painted onto the playlist's tracks while the song plays."></video></div>
-    </figure>
-    <figure class="win">
-      <figcaption><b>Piano roll</b> <span>Same piano roll. Same shortcuts. Same muscle memory.</span></figcaption>
-      <div class="cut"><video class="clip" data-clip="more-piano" style="--wide:1400/858;--phone:900/970" muted playsinline loop preload="none" aria-label="An empty piano roll: a chord of the scale is stamped in on each beat, the chords are stretched to fill the bar, and the third is sliced in two."></video></div>
-    </figure>
-    <figure class="win">
-      <figcaption><b>Mixer</b> <span>Inserts, sends, sidechains and ⌘L, laid out the way you know it.</span></figcaption>
-      <div class="cut"><video class="clip" data-clip="more-mixer" style="--wide:1800/948;--phone:900/474" muted playsinline loop preload="none" aria-label="The whole mixer while the song plays, each sound on a coloured insert sent to its bus: the drums bus and the mix bus show what feeds them, then Chords and Melody are grouped onto a new purple bus named Keys, and its fader is pulled down."></video></div>
-    </figure>
-    <figure class="win">
-      <figcaption><b>Automation</b> <span>Make anything move. Literally any knob.</span></figcaption>
-      <div class="cut"><video class="clip" data-clip="more-automation" style="--wide:1400/1238;--phone:900/1390" muted playsinline loop preload="none" aria-label="An automation clip for Y-Phaser's frequency on the chords: a point on its curve is dragged up, then the song plays and the frequency knob follows the curve."></video></div>
-    </figure>
-    <figure class="win">
-      <figcaption><b>Plugins</b> <span>Use your own VST3 and AU plugins.</span></figcaption>
-      <div class="cut"><video class="clip" data-clip="serum" style="--wide:2400/1354;--phone:2384/1532" muted playsinline loop preload="none" aria-label="A third-party synth opens from the channel rack while the song plays. Its presets are stepped through, a warp knob and the filter are turned, a preset is picked from its browser, and its effects page opens."></video></div>
-    </figure>
-  </div>
-</section>
-
-<section id="needs">
-  <div class="head chapter">
-    <h2>With everything you need.</h2>
-  </div>
-</section>
-
-<section id="effects">
-  <div class="fx" data-wall>
-    <div class="head">
-      <h2>21 studio-grade effects, built in.</h2>
-      <p>Professional-level effects you'd pay out the wazoo for, here for free. You're welcome btw.</p>
+<section class="hero">
+  <div class="col">
+    <h1>Your favourite song isn't out yet.</h1>
+    <p class="lede">Every beat, demo and bounce you make, in one place, with the people you make it for.</p>
+    <div class="acts">
+      <a class="btn" href="https://app.yen.studio/">Get started free</a>
+      <a class="btn ghost" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
     </div>
-    <ul class="wall">
-    <li><div class="tile" style="--a: 560 / 334"><video data-fx="fx-vocal" muted playsinline loop preload="none" aria-label="Y-Vocal on a vocal: its meters move as the Clarity knob is turned up and back."></video></div><b>Y-Vocal</b> <span>Vocal chain</span></li>
-    <li><div class="tile" style="--a: 560 / 344"><video data-fx="fx-tune" muted playsinline loop preload="none" aria-label="Y-Tune on a vocal: the pitch heard is drawn on the graph, and the retune speed is turned and back."></video></div><b>Y-Tune</b> <span>Pitch correction</span></li>
-    <li><div class="tile" style="--a: 560 / 314"><video data-fx="fx-eq" muted playsinline loop preload="none" aria-label="Y-EQ on a beat: the analyser moves under the bands, and a band is dragged along the curve and back."></video></div><b>Y-EQ</b> <span>Dynamic EQ</span></li>
-    <li><div class="tile" style="--a: 560 / 324"><video data-fx="fx-compressor" muted playsinline loop preload="none" aria-label="Y-C on a beat: the level and gain reduction scroll by, and the threshold is turned down and back up."></video></div><b>Y-C</b> <span>Compressor</span></li>
-    <li><div class="tile" style="--a: 560 / 334"><video data-fx="fx-deesser" muted playsinline loop preload="none" aria-label="Y-DS on a vocal: the S's it catches show as they pass, and the threshold is turned down and back."></video></div><b>Y-DS</b> <span>De-esser</span></li>
-    <li><div class="tile" style="--a: 560 / 344"><video data-fx="fx-limiter" muted playsinline loop preload="none" aria-label="Y-L on a beat: the level and gain reduction scroll by beside the loudness meters, and the gain is turned up and back."></video></div><b>Y-L</b> <span>Limiter</span></li>
-    <li><div class="tile" style="--a: 560 / 318"><video data-fx="fx-clipper" muted playsinline loop preload="none" aria-label="Y-Clip on a beat: the wave is drawn as it's cut, and the push is turned up and back."></video></div><b>Y-Clip</b> <span>Clipper</span></li>
-    <li><div class="tile" style="--a: 560 / 358"><video data-fx="fx-gate" muted playsinline loop preload="none" aria-label="Y-Gate on a vocal: it shuts between the lines, and the threshold is turned up and back."></video></div><b>Y-Gate</b> <span>Gate and ducker</span></li>
-    <li><div class="tile" style="--a: 560 / 322"><video data-fx="fx-reverb" muted playsinline loop preload="none" aria-label="Y-R on a beat: the decay drawn across frequency stretches as the decay knob is turned up and back."></video></div><b>Y-R</b> <span>Reverb</span></li>
-    <li><div class="tile" style="--a: 560 / 260"><video data-fx="fx-delay" muted playsinline loop preload="none" aria-label="Y-Delay on a beat, set to a rhythm echo: its taps move as the rhythm knob is turned and back."></video></div><b>Y-Delay</b> <span>Tape delay</span></li>
-    <li><div class="tile" style="--a: 560 / 324"><video data-fx="fx-saturation" muted playsinline loop preload="none" aria-label="Y-Sat on a beat: the drive is turned up and back."></video></div><b>Y-Sat</b> <span>Saturation</span></li>
-    <li><div class="tile" style="--a: 560 / 436"><video data-fx="fx-multiband" muted playsinline loop preload="none" aria-label="Y-Multiband on a beat: each band's meter moves, and the depth is turned down and back."></video></div><b>Y-Multiband</b> <span>Multiband</span></li>
-    <li><div class="tile" style="--a: 560 / 500"><video data-fx="fx-wide" muted playsinline loop preload="none" aria-label="Y-Wide on a beat: the mid and side spectra and the correlation move, and the width is narrowed and widened again."></video></div><b>Y-Wide</b> <span>Stereo imager</span></li>
-    <li><div class="tile" style="--a: 560 / 278"><video data-fx="fx-chorus" muted playsinline loop preload="none" aria-label="Y-Chorus on a beat: its sweep is drawn as it moves, and the depth is turned up and back."></video></div><b>Y-Chorus</b> <span>Chorus</span></li>
-    <li><div class="tile" style="--a: 560 / 302"><video data-fx="fx-phaser" muted playsinline loop preload="none" aria-label="Y-Phaser on a beat: its notches sweep, and the feedback is turned up and back."></video></div><b>Y-Phaser</b> <span>Phaser</span></li>
-    <li><div class="tile" style="--a: 560 / 378"><video data-fx="fx-flanger" muted playsinline loop preload="none" aria-label="Y-Flanger on a beat: its sweep moves in time, and the feedback is turned up and back."></video></div><b>Y-Flanger</b> <span>Flanger</span></li>
-    <li><div class="tile" style="--a: 560 / 410"><video data-fx="fx-pan" muted playsinline loop preload="none" aria-label="Y-Pan on a beat: the meter swings across the stereo field, and the rate is turned up and back."></video></div><b>Y-Pan</b> <span>Auto-pan</span></li>
-    <li><div class="tile" style="--a: 560 / 380"><video data-fx="fx-time" muted playsinline loop preload="none" aria-label="Y-Time on a beat: its envelope plays in time with the song, a repeat, then a scratch over it, then the repeat again."></video></div><b>Y-Time</b> <span>Repeats and tape stops</span></li>
-    <li><div class="tile" style="--a: 560 / 382"><video data-fx="fx-pitch" muted playsinline loop preload="none" aria-label="Y-Pitch: the pitch wheel above its keyboard is dragged round a quarter turn and back."></video></div><b>Y-Pitch</b> <span>Pitch wheels</span></li>
-    <li><div class="tile" style="--a: 560 / 330"><video data-fx="fx-dive" muted playsinline loop preload="none" aria-label="Y-Dive on a beat: Underwater is picked, and its lever is pulled down into it and springs back."></video></div><b>Y-Dive</b> <span>Lo-fi spaces</span></li>
-    <li><div class="tile" style="--a: 560 / 332"><video data-fx="fx-mutant" muted playsinline loop preload="none" aria-label="Y-Mutant on a beat: a roll moves it to a new sound on its map, and Undo takes it back."></video></div><b>Y-Mutant</b> <span>Effect generator</span></li>
-    </ul>
-  </div>
-</section>
 
-<section id="synth">
-  <div class="head">
-    <h2>Y-Synth, the synth you'd normally pay for.</h2>
-    <p>Serum-level wavetable synth, included for free.</p>
-  </div>
-  <div class="cut"><video class="clip" data-clip="synth" style="--wide:1344/982;--phone:1344/982" muted playsinline loop preload="none" aria-label="Y-Synth's Play page: six versions of its sound sit around it on a map and the puck is dragged between them, then its feel knobs turn. On its Voice page the wavetable's position and the filter are turned."></video></div>
-</section>
-
-<section id="extras">
-  <div class="head chapter">
-    <h2>Everything you didn't know you needed.</h2>
-  </div>
-</section>
-
-<section id="anywhere">
-  <div class="pair">
-    <div class="say">
-      <h3>Add effects anywhere.</h3>
-      <p>Click a track, tweak its effects right there. No window hunting.</p>
+    <div class="scene" data-live aria-hidden="true">
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span>app.yen.studio</span></div>
+        <div class="lib">
+          <aside>
+            <b>Yen Studio</b>
+            <div class="on">Library</div>
+            <div>Lyrics</div>
+            <div>Liked</div>
+            <div style="margin-top:14px"><span class="av a2" style="width:18px;height:18px"></span><span class="sk dim"></span></div>
+            <div><span class="av a1" style="width:18px;height:18px"></span><span class="sk dim" style="--sw:60px"></span></div>
+          </aside>
+          <main>
+            <h4>Library</h4>
+            <div class="chips"><span class="chip on">All</span><span class="chip">Beats</span><span class="chip">Songs</span><span class="chip">Freestyles</span></div>
+            <div class="tr on"><span class="cv" style="background-image:url(home/c-kaleido.webp)"></span><div class="grow"><div class="ti"><span class="eq"><i></i><i></i><i></i></span>beat 140 cmin</div><div class="meta">140 bpm · C min · 3 versions</div></div><div class="wave" data-seed="11" data-n="60" data-p="0.36"></div><span class="t">2:48</span></div>
+            <div class="tr"><span class="cv" style="background-image:url(home/c-red.webp)"></span><div class="grow"><div class="ti">808 idea</div><div class="meta">150 bpm · F# min</div></div><div class="wave" data-seed="4" data-n="60"></div><span class="t">1:12</span></div>
+            <div class="tr"><span class="cv" style="background-image:url(home/c-violet.webp)"></span><div class="grow"><div class="ti">hook demo</div><div class="meta">128 bpm · A min · 6 versions</div></div><div class="wave" data-seed="7" data-n="60"></div><span class="t">2:32</span></div>
+            <div class="tr"><span class="cv" style="background-image:url(home/c-amber.webp)"></span><div class="grow"><div class="ti">bounce 3</div><div class="meta">96 bpm · D maj</div></div><div class="wave" data-seed="21" data-n="60"></div><span class="t">3:05</span></div>
+            <div class="tr"><span class="cv" style="background-image:url(home/c-teal.webp)"></span><div class="grow"><div class="ti">untitled 7</div><div class="meta">138 bpm · G min</div></div><div class="wave" data-seed="15" data-n="60"></div><span class="t">0:58</span></div>
+            <div class="tr"><span class="cv" style="background-image:url(home/c-fire.webp)"></span><div class="grow"><div class="ti">pluck loop</div><div class="meta">92 bpm · E min</div></div><div class="wave" data-seed="30" data-n="60"></div><span class="t">0:32</span></div>
+            <div class="tr"><span class="cv" style="background-image:url(home/c-pink.webp)"></span><div class="grow"><div class="ti">verse draft</div><div class="meta">120 bpm · B min · 2 versions</div></div><div class="wave" data-seed="9" data-n="60"></div><span class="t">2:10</span></div>
+          </main>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="art" style="background-image:url(home/c-kaleido.webp)"></div>
+          <div class="nm"><b>beat 140 cmin</b><span class="ic">🔥 ♡ ⋯</span></div>
+          <div class="meta">2 hours ago · 140 bpm · C min</div>
+          <div class="chips"><span class="chip">v1</span><span class="chip">v2</span><span class="chip on">v3</span></div>
+          <div class="wave mirror" data-seed="11" data-n="64" data-head data-run="hero"><span class="pill" data-time="168">0:42 <i>|</i> 2:48</span></div>
+          <div class="ctl"><span>⤨</span><span>⏮</span><span class="play pause"></span><span>⏭</span><span>↻</span></div>
+          <div class="floats"></div>
+        </div>
+      </div>
     </div>
-    <div class="cut"><video class="clip" data-clip="fx-anywhere-add" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="With a Melody clip picked in the Playlist, an EQ, a compressor and a reverb are added to the strip under it one after another."></video></div>
-    <div class="cut"><video class="clip" data-clip="fx-anywhere-edit" style="--wide:2164/680;--phone:1200/378" muted playsinline loop preload="none" aria-label="In the strip, the EQ's bell is dragged up, the compressor's threshold is turned down and the reverb's decay is lengthened."></video></div>
   </div>
 </section>
 
-<section id="vocals" data-scrub="3.5" data-spot="1917 226 264 73 0.575 0.86">
-  <div class="head">
-    <h2>Mix your vocals automatically.</h2>
-    <p>Y-Vocal listens to your vocal against the beat and builds the chain for you.</p>
+<section class="sec" id="listen">
+  <div class="col">
+    <h2>Your music deserves the same listening experience as the music you stream.</h2>
+    <div class="cards">
+
+      <article class="feat" style="--w:6">
+        <div class="ui up" data-live aria-hidden="true">
+          <div class="types"><span>WAV</span><span>MP3</span><span>AIFF</span><span>FLAC</span><span>M4A</span></div>
+          <div class="file" style="--i:0"><span class="cv" style="background-image:url(home/c-teal.webp)"></span><div class="grow"><div class="ti">untitled 7.wav</div><div class="hbar"><i></i></div></div><div class="chips"><span class="chip">138 BPM</span><span class="chip">G min</span></div></div>
+          <div class="file" style="--i:1"><span class="cv" style="background-image:url(home/c-amber.webp)"></span><div class="grow"><div class="ti">bounce 3.mp3</div><div class="hbar"><i></i></div></div><div class="chips"><span class="chip">96 BPM</span><span class="chip">D maj</span></div></div>
+          <div class="file" style="--i:2"><span class="cv" style="background-image:url(home/c-pink.webp)"></span><div class="grow"><div class="ti">verse draft.m4a</div><div class="hbar"><i></i></div></div><div class="chips"><span class="chip">120 BPM</span><span class="chip">B min</span></div></div>
+        </div>
+        <div class="cap"><h3>Upload anything</h3><p>WAV, MP3, AIFF, FLAC or M4A, from your computer or your phone.</p></div>
+      </article>
+
+      <article class="feat" style="--w:6">
+        <div class="ui tk" data-live aria-hidden="true">
+          <div class="rowc a"><div class="fn">beat <em>150bpm</em> <em>cmin</em>.wav</div><div class="chips"><span class="chip" style="--i:0">150 BPM</span><span class="chip" style="--i:1">C min</span></div></div>
+          <div class="rowc b"><div class="fn">untitled 7.wav</div><div class="chips"><span class="chip" style="--i:0">138 BPM</span><span class="chip" style="--i:1">G min</span><span class="scan"></span></div></div>
+        </div>
+        <div class="cap"><h3>Tempo and key, detected</h3><p>Every upload gets its BPM and key. If the file name already says it, that wins.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui hk" data-live aria-hidden="true">
+          <div class="row"><span class="cv" style="background-image:url(home/c-violet.webp)"></span><div class="grow"><div class="ti">hook demo</div><div class="meta">128 bpm · A min</div></div></div>
+          <div class="wave" data-seed="7" data-n="56" data-shape="hook" data-head><span class="zone"><span>Hook</span></span></div>
+          <div class="hgo"><span class="chip">↷ Hook</span></div>
+        </div>
+        <div class="cap"><h3>Jump to the hook</h3><p>We find the strongest bars of every track. One tap takes you there.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui vs" data-live aria-hidden="true">
+          <div class="top2"><span class="cv" style="background-image:url(home/c-kaleido.webp)"></span><div class="grow"><div class="ti">beat 140 cmin</div><div class="meta">4 versions</div></div></div>
+          <div class="chips"><span class="chip" style="--i:0">v1</span><span class="chip" style="--i:1">v2</span><span class="chip" style="--i:2">v3</span><span class="chip on" style="--i:3">v4</span></div>
+          <div class="wave" data-seed="11" data-n="48" data-sets="4" data-head><span class="pill">1:17 <i>|</i> 2:48</span></div>
+        </div>
+        <div class="cap"><h3>Every version, one song</h3><p>Mix, master, vocals up: switch between them without losing your place.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui lp" data-live aria-hidden="true">
+          <div class="row"><span class="cv" style="background-image:url(home/c-red.webp)"></span><div class="grow"><div class="ti">808 idea</div><div class="meta">150 bpm · F# min</div></div></div>
+          <div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          <div class="area"><div class="wave" data-seed="4" data-n="56"></div><span class="sel"><span class="phead"></span></span><span class="touch"></span></div>
+          <div class="badge"><span class="chip">⟲ Bars 3–4</span></div>
+        </div>
+        <div class="cap"><h3>Loop any part</h3><p>Hold the waveform and drag. The loop snaps to bars.</p></div>
+      </article>
+
+    </div>
+    <div class="acts"><a class="btn" href="https://app.yen.studio/">Upload your first track</a></div>
   </div>
-  <div class="cut"><video class="clip" data-clip="y-vocal-listen" style="--wide:2400/1350;--phone:1200/676" muted playsinline loop preload="none" aria-label="A vocal recording over the beat is picked in the Playlist and its strip shows under it. Y-Vocal is added and its window opens. Listen is pressed, it hears the vocal against the beat, and the song plays."></video></div>
 </section>
 
-<section id="routing" data-scrub="2">
-  <div class="head">
-    <h2>Every sound routes itself.</h2>
-    <p>Never worry about disorganised projects again. Clean room, clear mind 🧘</p>
+<section class="sec" id="share">
+  <div class="col">
+    <h2>Your friends are your first audience.</h2>
+    <div class="cards">
+
+      <article class="feat" style="--w:7">
+        <div class="ui lk" data-live aria-hidden="true">
+          <div class="msg">
+            <span class="av a3" style="width:36px;height:36px"></span>
+            <div class="body">
+              <div class="row" style="gap:8px"><span class="sk" style="--sw:70px"></span><span class="f" style="font-size:12px">Today at 11:42 PM</span></div>
+              <div class="url">app.yen.studio/s/9fk2Qm7x</div>
+              <div class="embed">
+                <div class="vid" style="background-image:url(home/c-kaleido.webp)"><span class="play"></span><div class="wave" data-seed="11" data-n="34"></div></div>
+                <div class="grow"><div class="site">Yen Studio</div><div class="ti">beat 140 cmin</div><div class="meta">140 bpm · C min · 2:48</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><h3>Links that just play</h3><p>Anyone with the link can listen, no account needed. It even plays right in Discord.</p></div>
+      </article>
+
+      <article class="feat" style="--w:5">
+        <div class="ui pk" data-live aria-hidden="true">
+          <div class="field"><span>@name or email</span></div>
+          <div class="who">
+            <div class="row" style="--i:0"><span class="av a1"></span><span class="sk"></span><span class="chip">Invited</span></div>
+            <div class="row" style="--i:1"><span class="av a2"></span><span class="sk" style="--sw:84px"></span><span class="chip">Invited</span></div>
+            <div class="row" style="--i:2"><span class="av a4"></span><span class="sk" style="--sw:52px"></span><span class="chip">Invited</span></div>
+          </div>
+          <div class="link"><span class="u">app.yen.studio/s/9fk2Qm7x</span><span class="sw"></span></div>
+        </div>
+        <div class="cap"><h3>Or only who you pick</h3><p>Invite people by name or email. Turn a link off and it stops working.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui wl" data-live aria-hidden="true">
+          <div class="row" style="--i:0"><span class="av a2"></span><div class="grow"><span class="sk"></span><div class="meta">6 plays · heard 100%</div><div class="prog"><i style="--v:100%"></i></div></div><span class="ago">3h</span></div>
+          <div class="row" style="--i:1"><span class="av a5"></span><div class="grow"><span class="sk" style="--sw:88px"></span><div class="meta">2 plays · heard 74%</div><div class="prog"><i style="--v:74%"></i></div></div><span class="ago">5h</span></div>
+          <div class="row" style="--i:2"><span class="av a3"></span><div class="grow"><span class="sk" style="--sw:50px"></span><div class="meta">1 play · heard 31%</div><div class="prog"><i style="--v:31%"></i></div></div><span class="ago">1d</span></div>
+        </div>
+        <div class="cap"><h3>See who listened</h3><p>Who played it, and how far they got.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui hm" data-live aria-hidden="true">
+          <div class="row"><span class="cv" style="background-image:url(home/c-violet.webp)"></span><div class="grow"><div class="ti">hook demo</div><div class="meta">41 plays</div></div></div>
+          <div class="heat" data-heat="48"></div>
+          <div class="wave" data-seed="7" data-n="48" data-shape="hook"></div>
+          <div class="tag"><span class="chip">Replayed most · 1:24</span></div>
+        </div>
+        <div class="cap"><h3>The parts they replay</h3><p>A heatmap on the waveform shows where people go back.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui rx" data-live aria-hidden="true">
+          <div class="row"><span class="cv" style="background-image:url(home/c-red.webp)"></span><div class="grow"><div class="ti">808 idea</div><div class="meta">150 bpm · F# min</div></div></div>
+          <div class="wave" data-seed="4" data-n="48" data-head data-run="rx"></div>
+          <div class="ticks"></div>
+          <div class="floats"></div>
+        </div>
+        <div class="cap"><h3>Reactions on the moment</h3><p>Tap 🔥 when it hits. It lands on the waveform at that second.</p></div>
+      </article>
+
+      <article class="feat full" style="--w:12">
+        <div class="ui jm" data-live aria-hidden="true">
+          <div class="bar2">
+            <span class="cv" style="background-image:url(home/c-pink.webp)"></span>
+            <div><div class="ti">Jam · verse draft</div><div class="meta">4 listening</div></div>
+            <div class="avs" style="margin-left:18px"><span class="av a1"></span><span class="av a2"></span><span class="av a3"></span><span class="av a4 late"></span></div>
+            <div class="join"><span class="chip">Join</span></div>
+          </div>
+          <div class="three">
+            <div class="mini"><div class="row"><span class="av a1"></span><span class="sk"></span></div><div class="wave" data-seed="9" data-n="56" data-head></div><div class="t" data-clock="130">1:18 / 2:10</div></div>
+            <div class="mini"><div class="row"><span class="av a2"></span><span class="sk" style="--sw:84px"></span></div><div class="wave" data-seed="9" data-n="56" data-head></div><div class="t" data-clock="130">1:18 / 2:10</div></div>
+            <div class="mini"><div class="row"><span class="av a3"></span><span class="sk" style="--sw:52px"></span></div><div class="wave" data-seed="9" data-n="56" data-head></div><div class="t" data-clock="130">1:18 / 2:10</div></div>
+          </div>
+        </div>
+        <div class="cap"><h3>Listen together</h3><p>Start a jam and everyone hears the same second, wherever they are.</p></div>
+      </article>
+
+    </div>
+    <div class="acts"><a class="btn" href="https://app.yen.studio/">Share a song</a></div>
   </div>
-  <div class="cut"><video class="clip" data-clip="auto-routing" style="--wide:2400/1148;--phone:1200/574" muted playsinline loop preload="none" aria-label="A snare sample is dragged from the browser into the channel rack. It gets its own mixer insert, named Snare and coloured like the drums, which lights up, then the drums bus it's sent to lights up."></video></div>
 </section>
 
-<section id="more">
-  <h2>And much more.</h2>
-  <div class="show" data-show data-stack>
-    <ul class="picks row">
-      <li><button type="button" class="pick" data-clip="more-recording" data-shape="--wide:1400/834;--phone:900/996" data-label="A vocal is recorded over its first take twice more while the song plays. The three takes stack up in one clip, their lanes open below it, and the best part of each is picked out." data-say="Audio and MIDI. Record take after take, then comp the best parts.">Recording</button></li>
-      <li><button type="button" class="pick" data-clip="sampling" data-shape="--wide:2400/864;--phone:1584/1036" data-label="A recording opens in the Sampling window. The best part it found is picked, fitted to the song and dragged into a new flip, which plays." data-say="Open a sample and it finds the beats, the key and the best parts. Fit one to your song and drag it into a flip.">Sampling</button></li>
-      <li><button type="button" class="pick" data-clip="stems" data-shape="--wide:2400/900;--phone:1268/940" data-label="A clip is split, and its drums, bass and the rest appear on the tracks below it." data-say="Split a sample into vocals, drums, bass, guitar and piano, or turn a clip into MIDI notes. Runs locally on your Mac.">Stem separation</button></li>
-      <li><button type="button" class="pick" data-clip="more-notes" data-shape="--wide:1400/608;--phone:900/576" data-label="A sung line opens as notes, each a little off its semitone. Correct pitch snaps them all on while it plays, then one note is dragged up a tone." data-say="Every note of a vocal or sample, drawn where it lands. Snap them onto pitch, or drag one to another note.">Pitch editing</button></li>
-      <li><button type="button" class="pick" data-clip="more-notepad" data-shape="--wide:920/1040;--phone:900/1018" data-label="The lyrics notepad: a new line is typed under a verse, rhymes for the line above's last word, glow, pop up, and &quot;show&quot; is picked to finish the line." data-say="Lyrics beside the song, with rhymes found locally on your Mac.">Notepad</button></li>
-      <li><button type="button" class="pick" data-clip="more-export" data-shape="--wide:924/950;--phone:900/926" data-label="The export window: MP3, FLAC and MIDI are added to WAV, stems are switched on, and the export renders and lists the finished files, the song and each mixer track." data-say="WAV, MP3, FLAC, MIDI or stems, on every core. A .yen file holds your song and its samples.">Export</button></li>
-      <li><button type="button" class="pick" data-clip="assistant" data-shape="--wide:2400/1148;--phone:806/1360" data-label="The assistant is asked to put every channel on its own insert, add effects to the 808 and duck the chords to the kick. The mixer fills up, then the changes wait in a review bar." data-say="Your own Claude Code or Codex does the boring parts. Every change waits for Undo all or Keep all.">Assistant</button></li>
-    </ul>
-    <figure class="flow-box">
-      <div class="flow" data-flow tabindex="0" aria-roledescription="carousel" aria-label="And much more, one at a time"></div>
-      <figcaption aria-live="polite"><b>Recording</b> <span>Audio and MIDI. Record take after take, then comp the best parts.</span></figcaption>
-    </figure>
+<section class="sec" id="feedback">
+  <div class="col">
+    <h2>Feedback that turns into the next version.</h2>
+    <div class="cards">
+
+      <article class="feat" style="--w:8">
+        <div class="ui nt" data-live aria-hidden="true">
+          <div class="wave" data-seed="21" data-n="56" data-head>
+            <span class="mk" style="left:26%;--i:0"><span class="av a2"></span></span>
+            <span class="rng" style="left:58%;width:16%;--i:1"></span>
+            <span class="mk" style="left:66%;--i:1"><span class="av a5"></span></span>
+          </div>
+          <div class="thread">
+            <div class="note" style="--i:0"><span class="av a2"></span><div><span class="at t">0:42</span><p>kick's fighting the 808 here</p></div></div>
+            <div class="note" style="--i:1"><span class="av a5"></span><div><span class="at">1:36–1:58</span><p>this part drags. 4 bars?</p></div></div>
+            <div class="note reply" style="--i:2"><span class="av a1"></span><div><p>cutting it now</p></div></div>
+          </div>
+        </div>
+        <div class="cap"><h3>Notes on the second</h3><p>Comment on a moment, or on a looped section. Replies stay with it.</p></div>
+      </article>
+
+      <article class="feat">
+        <div class="ui ck" data-live aria-hidden="true">
+          <div class="note done" style="--i:0"><span class="box"></span><div><span class="at">0:42</span><p>kick's fighting the 808 here</p></div></div>
+          <div class="note done" style="--i:1"><span class="box"></span><div><span class="at">1:36</span><p>this part drags. 4 bars?</p></div></div>
+          <div class="note"><span class="box"></span><div><span class="at">2:20</span><p>vocal a bit quiet on the outro</p></div></div>
+        </div>
+        <div class="cap"><h3>Check them off</h3><p>Fixed it in the next bounce? Tick it.</p></div>
+      </article>
+
+      <article class="feat" style="--w:6">
+        <div class="ui co" data-live aria-hidden="true">
+          <div class="ver old">
+            <span class="chip">v2</span>
+            <div class="n fixed"><span class="at">0:42</span>kick's fighting the 808</div>
+            <div class="n open" style="--i:0"><span class="at">1:36</span>this part drags</div>
+            <div class="n open" style="--i:1"><span class="at">2:20</span>vocal quiet on the outro</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="ver new">
+            <span class="chip">v3</span>
+            <div class="n" style="--i:0"><span class="at">1:36</span>this part drags</div>
+            <div class="n" style="--i:1"><span class="at">2:20</span>vocal quiet on the outro</div>
+          </div>
+        </div>
+        <div class="cap"><h3>Open notes carry over</h3><p>Anything you haven't fixed follows the song to its next version.</p></div>
+      </article>
+
+      <article class="feat" style="--w:6">
+        <div class="ui gp" data-live aria-hidden="true">
+          <div class="bar2"><b style="font-size:16px">Shared space</b><span class="meta">48 songs</span><div class="avs"><span class="av a1"></span><span class="av a2"></span><span class="av a3"></span><span class="av a4"></span><span class="av a5"></span></div></div>
+          <div class="tiles">
+            <div class="gtile new"><div class="cv" style="background-image:url(home/c-fire.webp)"><span class="av a3"></span></div><div class="ti">pluck loop</div><div class="meta">just now</div></div>
+            <div class="gtile"><div class="cv" style="background-image:url(home/c-violet.webp)"><span class="av a1"></span></div><div class="ti">hook demo</div><div class="meta">2h</div></div>
+            <div class="gtile"><div class="cv" style="background-image:url(home/c-teal.webp)"><span class="av a5"></span></div><div class="ti">untitled 7</div><div class="meta">5h</div></div>
+            <div class="gtile"><div class="cv" style="background-image:url(home/c-amber.webp)"><span class="av a2"></span></div><div class="ti">bounce 3</div><div class="meta">1d</div></div>
+          </div>
+        </div>
+        <div class="cap"><h3>One library for the group</h3><p>A shared space where everyone posts and everyone hears.</p></div>
+      </article>
+
+    </div>
+    <div class="acts"><a class="btn" href="https://app.yen.studio/">Get feedback on a song</a></div>
   </div>
 </section>
 
-<section id="way-more">
-  <div class="head chapter">
-    <h2>I lied, there's way more.</h2>
+<section class="sec" id="write">
+  <div class="col">
+    <h2>Keep writing after you leave the studio.</h2>
+    <div class="cards">
+
+      <article class="feat" style="--w:6">
+        <div class="ui ly" data-live aria-hidden="true">
+          <div class="tabs"><b>verse draft</b><span>beat 140 cmin</span></div>
+          <div class="lines" data-type>
+            <div class="h">[Verse]</div>
+            <div>Up all <span class="rh c1">night</span> with the speakers on <span class="rh c2">low</span></div>
+            <div>Same four bars till they finally feel <span class="rh c1">right</span></div>
+            <div>Bounce it to my phone so I can <span class="rh c2">know</span></div>
+            <div>If it still hits in the car <span class="rh c3">tonight</span></div>
+          </div>
+        </div>
+        <div class="cap"><h3>Lyrics on the beat</h3><p>Write with rhymes as you type.</p></div>
+      </article>
+
+      <article class="feat" style="--w:6">
+        <div class="ui fs" data-live aria-hidden="true">
+          <div class="lab">Beat</div>
+          <div class="wave beat" data-seed="11" data-n="64"></div>
+          <div class="lab">Your take</div>
+          <div class="wave voice" data-seed="40" data-n="64" data-shape="voice" data-head></div>
+          <div class="foot2"><span class="recb"><i></i></span><span class="clock" data-clock="28">0:17</span><div class="chips"><span class="chip"><i></i>Y-Tune</span><span class="chip"><i></i>Y-Vocal</span></div></div>
+        </div>
+        <div class="cap"><h3>Freestyle over any beat</h3><p>Record on your phone with tuning and a vocal chain already on.</p></div>
+      </article>
+
+      <article class="feat" style="--w:6">
+        <div class="ui vn" data-live aria-hidden="true">
+          <div class="ln">Same four bars till they finally feel right</div>
+          <div class="ln">Bounce it to my phone so I can know</div>
+          <div class="memo"><span class="play"></span><div class="wave" data-seed="52" data-n="40" data-shape="voice"></div><span class="t">0:07 · from 1:12</span></div>
+          <div class="ln">If it still hits in the car tonight</div>
+          <div class="ln f">…</div>
+        </div>
+        <div class="cap"><h3>Voice notes in your lyrics</h3><p>Hum the melody from a spot in the song, right next to the words.</p></div>
+      </article>
+
+      <article class="feat" style="--w:6">
+        <div class="ui pr" data-live aria-hidden="true">
+          <div class="roll" data-prompter>
+            <div class="h">Verse · bar 9</div>
+            <div>Up all night with the speakers on low</div>
+            <div>Same four bars till they finally feel right</div>
+            <div>Bounce it to my phone so I can know</div>
+            <div>If it still hits in the car tonight</div>
+            <div class="h">Hook · bar 17</div>
+            <div>Play it again, play it again</div>
+            <div>Turn it up, play it again</div>
+          </div>
+          <div class="bar3"><span>0:31</span><div class="wave" data-seed="11" data-n="70"></div><span>2:48</span></div>
+        </div>
+        <div class="cap"><h3>Prompter</h3><p>Your lyrics, big, with the line you're on lit as the beat plays.</p></div>
+      </article>
+
+    </div>
+    <div class="acts"><a class="btn" href="https://app.yen.studio/">Start writing</a></div>
   </div>
-  <ul class="more-wall">
-    <li class="big"><img src="more/played-score-dump.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span>10-minute score dump, even when you weren't recording</span></li>
-    <li class="big"><img src="more/mix-view.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span>Mix View: see where any sound sits against the mix</span></li>
-    <li class="big"><img src="more/loop-takes.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span>Live audio &amp; MIDI loop recording</span></li>
-    <li><span>Auto-save so you never lose a project</span></li>
-    <li><span>808s tuned to C and auto-cut themselves</span></li>
-    <li><span>A crashing plugin gets bypassed, not your song</span></li>
-    <li><span>Automatic delay compensation</span></li>
-    <li><span>Typing keyboard to piano</span></li>
-    <li><span>Ask the assistant to balance your mix</span></li>
-    <li><span>Full undo history window</span></li>
-    <li><span>Smart drum shuffle</span></li>
-    <li><span>11 non-destructive Note FX</span></li>
-    <li><span>Frequency, parallel &amp; mid/side Splits</span></li>
-    <li class="big"><img src="more/auto-crossfades.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span>Automatic crossfades on overlapping clips</span></li>
-    <li><span>Crash recovery for live recordings</span></li>
-    <li><span>Slide notes &amp; portamento</span></li>
-    <li><span>100 starter drums &amp; 500+ Y-Synth presets</span></li>
-    <li><span>Per-note Chance, Repeat &amp; Every operators</span></li>
-    <li><span>EQ Match built into Y-EQ</span></li>
-    <li><span>10 built-in themes + custom theme editor</span></li>
-    <li><span>Pre-fader sends &amp; sidechain routing</span></li>
-    <li><span>Consolidate clips without freezing your mixer</span></li>
-    <li class="big"><img class="on-desktop" src="more/yen-bundle.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span>One-file .yen projects with samples bundled</span></li>
-    <li><span>VCA faders &amp; bus groups</span></li>
-    <li><span>Ghost notes across channels</span></li>
-    <li><span>Chord stamps &amp; scale highlighting</span></li>
-    <li><span>Punch-in and punch-out recording</span></li>
-    <li><span>Copy and paste mixer track state</span></li>
-    <li><span>Tempo automation</span></li>
-    <li><span>Lyrics teleprompter synced to song markers</span></li>
-    <li><span>Modulators: LFOs, envelope &amp; note followers</span></li>
-    <li><span>Flips: nested mini-playlists without rendering</span></li>
-    <li><span>Follows your headphones automatically when plugged in</span></li>
-    <li><span>Linear Phase &amp; Natural Phase EQ modes</span></li>
-    <li><span>Tap tempo</span></li>
-    <li><span>Split pattern by channel</span></li>
-    <li><span>Piano roll Strum, Flam, Flip &amp; Legato</span></li>
-    <li><span>Built-in Arpeggiator &amp; Chopper</span></li>
-    <li><span>Seeded pattern &amp; velocity Randomiser</span></li>
-    <li><span>Swing &amp; groove templates</span></li>
-    <li><span>Solo safe mixer tracks</span></li>
-    <li><span>Star your favourite plugins &amp; sample folders</span></li>
-    <li><span>Follow beats real-time audio stretching</span></li>
-    <li><span>Non-destructive Unflip &amp; Unconsolidate</span></li>
-    <li><span>Blend mode to hear earlier takes while looping</span></li>
-    <li><span>Per-channel swing knob</span></li>
-    <li><span>Graph editor for step velocity &amp; pitch</span></li>
-    <li><span>Instant drum swap while the beat plays</span></li>
-    <li><span>Time markers &amp; song sections</span></li>
-    <li><span>Rotate channel rack steps left or right</span></li>
-    <li><span>Resample &amp; Stretch modes per audio clip</span></li>
-    <li><span>Scale Lock, Harmoniser &amp; Chord Note FX</span></li>
-    <li><span>Note Echo, Gate, Latch &amp; Humanise Note FX</span></li>
-    <li class="big"><img src="more/spectrogram-yenstudio.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span>Spectrogram watermarks hidden in your audio</span></li>
-    <li><span>Import .flp projects with a full import report</span></li>
-    <li><span>Modern &amp; vintage compressor styles in Y-C</span></li>
-    <li><span>5 analog saturation styles in Y-Sat</span></li>
-    <li><span>True-peak &amp; LUFS loudness metering in Y-L</span></li>
-    <li><span>Automatic bus colour coding</span></li>
-    <li><span>Shift-slice across every playlist track at once</span></li>
-    <li><span>Per-clip gain, fades &amp; reverse</span></li>
-    <li><span>Make unique for patterns and audio clips</span></li>
-    <li><span>Fine knob control &amp; type-in exact values</span></li>
-    <li><span>Drop .mid files straight into the Piano roll</span></li>
-    <li><span>Borrow a groove from any pattern</span></li>
-    <li><span>Precomputed Normalise, Reverse &amp; quick fades</span></li>
-    <li><span>Seamless sample loop points</span></li>
-    <li><span>Save &amp; reuse custom bus layout templates</span></li>
-    <li><span>Export stems for every mixer track at once</span></li>
-    <li><span>A/B compare in most native effects</span></li>
-    <li><span>Up to 16× oversampling in Y-C &amp; Y-L</span></li>
-    <li><span>Export headroom guard so renders never clip</span></li>
-    <li><span>Export tail modes: cut, ring out or wrap loop</span></li>
-    <li><span>Copy &amp; paste knob values anywhere</span></li>
-    <li><span>Auto-gain level matching in Y-C</span></li>
-  </ul>
 </section>
 
-<section id="catch">
-  <div class="catch-in">
-    <h2>Wait, what's the catch?</h2>
-    <div class="catch-say">
-      <p>There isn't really one. Not gonna lie, I don't have pricing figured out yet. Maybe I add a one-time fee or a paid tier later, maybe not. Either way, if you grab it now, you have it free for life.</p>
-      <p>I just like making music and wanted a DAW that felt faster and more personal, so I built one and wanted to share it. No account needed, and your songs stay plain files on your Mac.</p>
-      <p>The only real caveat is that it's pre-alpha. It's not a 20-year-old program, so you'll run into bugs here and there. It's already pretty solid though, and if something breaks or feels off, <a href="https://github.com/theobourgeois/yen-studio/issues">open an issue on GitHub</a>. On Windows? <a href="https://github.com/theobourgeois/yen-studio/releases">Keep an eye on releases</a>, it's coming.</p>
+<section class="sec daw" id="daw">
+  <div class="col">
+    <h2>Oh, and we made a DAW.</h2>
+    <p class="sub">Yen Studio is a free DAW for Mac, and everything above is built into it.</p>
+    <div class="shot"><img src="home/daw.webp" width="1600" height="835" alt="Yen Studio's playlist and channel rack: chords, melody, drums, 808 and hats on the playlist, a drum pattern in the rack." loading="lazy"></div>
+    <div class="cards">
+
+      <article class="feat" style="--w:3">
+        <div class="ui sd" data-live aria-hidden="true">
+          <div class="tb"><span class="bpm">140.000</span><span class="share">⇪ Share</span></div>
+          <div class="steps">
+            <div style="--i:0"><i></i>Bounced</div>
+            <div style="--i:1"><i></i>Stems</div>
+            <div style="--i:2"><i></i>Cover</div>
+            <div class="last" style="--i:3"><i></i>In your library</div>
+          </div>
+        </div>
+        <div class="cap"><h3>Send it from your session</h3><p>One click puts the bounce in your library, with its stems and cover.</p></div>
+      </article>
+
+      <article class="feat" style="--w:3">
+        <div class="ui st" data-live aria-hidden="true">
+          <div class="stem solo" style="--c:#8a7bff"><span>Drums</span><div class="wave" data-seed="61" data-n="30"></div><span class="b s">S</span><span class="b m">M</span></div>
+          <div class="stem other" style="--c:#6aacf0"><span>808</span><div class="wave" data-seed="62" data-n="30"></div><span class="b s">S</span><span class="b m">M</span></div>
+          <div class="stem other" style="--c:#c58cf0"><span>Melody</span><div class="wave" data-seed="63" data-n="30"></div><span class="b s">S</span><span class="b m">M</span></div>
+          <div class="stem other muted" style="--c:#ff7eb6"><span>Vocals</span><div class="wave" data-seed="64" data-n="30" data-shape="voice"></div><span class="b s">S</span><span class="b m">M</span></div>
+        </div>
+        <div class="cap"><h3>Stems in the player</h3><p>Songs from the DAW come with stems. Solo the drums, mute the vocals.</p></div>
+      </article>
+
+      <article class="feat" style="--w:3">
+        <div class="ui fl" data-live aria-hidden="true">
+          <div class="file"><span class="doc"></span><div><div class="ti">old session.flp</div><div class="meta">Opened in Yen Studio</div></div></div>
+          <div class="pl">
+            <span class="hclip" style="--i:0;--c:#c58cf0;left:0;top:6px;width:50%"></span>
+            <span class="hclip" style="--i:1;--c:#c58cf0;left:50%;top:6px;width:50%"></span>
+            <span class="hclip" style="--i:2;--c:#9a7bff;left:0;top:34px;width:37%"></span>
+            <span class="hclip" style="--i:3;--c:#9a7bff;left:50%;top:34px;width:50%"></span>
+            <span class="hclip" style="--i:4;--c:#7a6bff;left:0;top:62px;width:100%"></span>
+            <span class="hclip" style="--i:5;--c:#5aa8ff;left:25%;top:90px;width:75%"></span>
+          </div>
+        </div>
+        <div class="cap"><h3>Opens FL Studio projects</h3><p>Bring your old sessions with you.</p></div>
+      </article>
+
+      <article class="feat" style="--w:3">
+        <div class="ui pg" data-live aria-hidden="true">
+          <div class="row"><b>Plugins</b><span class="meta" style="margin-left:auto">VST3 · AU</span></div>
+          <div class="scanbar"><i></i></div>
+          <div class="plug" style="--i:0;--c:linear-gradient(135deg,#6be0ff,#2b5fd9)"><span class="ico"></span><span class="sk"></span><span class="chip">VST3</span></div>
+          <div class="plug" style="--i:1;--c:linear-gradient(135deg,#ff9a6b,#c4366b)"><span class="ico"></span><span class="sk" style="--sw:84px"></span><span class="chip">AU</span></div>
+          <div class="plug" style="--i:2;--c:linear-gradient(135deg,#b2ff7a,#22a06b)"><span class="ico"></span><span class="sk" style="--sw:52px"></span><span class="chip">VST3</span></div>
+          <div class="plug" style="--i:3;--c:linear-gradient(135deg,#ffe17a,#e0852b)"><span class="ico"></span><span class="sk" style="--sw:72px"></span><span class="chip">AU</span></div>
+        </div>
+        <div class="cap"><h3>Your plugins</h3><p>VST3 and AU.</p></div>
+      </article>
+
+    </div>
+    <div class="acts">
+      <a class="btn" href="daw/">See the DAW</a>
+      <a class="btn ghost" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="col">
+    <h2>Free until you need more room.</h2>
+    <p class="sub">Every feature is in both plans. Yen+ is for when your music outgrows 5 GB.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">Free</div>
+        <div class="price">$0</div>
+        <p class="for">For getting your music in one place.</p>
+        <ul>
+          <li><b>5 GB</b> for your music</li>
+          <li>Upload, versions, tempo and key</li>
+          <li>Links, invites, listens and reactions</li>
+          <li>Notes, jams, lyrics and freestyles</li>
+          <li>The DAW for Mac, no account needed</li>
+        </ul>
+        <a class="btn" href="https://app.yen.studio/">Get started free</a>
+      </div>
+      <div class="plan plus">
+        <div class="name">Yen+</div>
+        <div class="price">US$10<small>/month</small></div>
+        <p class="for">For when your library gets big.</p>
+        <ul>
+          <li><b>100 GB</b> for your music</li>
+          <li>Everything in Free</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a class="btn" href="https://app.yen.studio/">Get Yen+</a>
+      </div>
+    </div>
+    <div class="acts"><a class="btn ghost" href="pricing/">Compare plans</a></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="col">
+    <h2>You shouldn't have to finish something to enjoy it.</h2>
+    <div class="acts">
+      <a class="btn" href="https://app.yen.studio/">Get started free</a>
+      <a class="btn ghost" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<nav class="topnav" aria-label="Sections">
-  <div class="topnav-in">
-    <a class="topnav-brand" href="#top" aria-label="Yen Studio, back to top"><img src="logo.svg" alt="" width="24" height="24"><span>Yen Studio</span></a>
-    <div class="topnav-links">
-      <i class="topnav-on" aria-hidden="true"></i>
-      <a href="#knows">Workflow</a>
-      <a href="#effects">Effects</a>
-      <a href="#synth">Y-Synth</a>
-      <a href="#extras">Upgrades</a>
-      <a href="#more">More</a>
-    </div>
-    <div class="topnav-go">
-      <a class="topnav-docs" href="docs/">Docs</a>
-      <a class="topnav-get" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download</a>
-    </div>
-  </div>
-</nav>
-
 <footer class="foot">
   <div class="col">
-    <a class="giant" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
+    <a class="giant" href="https://app.yen.studio/">Get started free</a>
     <nav aria-label="More">
+      <a href="daw/">The DAW</a>
+      <a href="pricing/">Pricing</a>
       <a href="docs/">Docs</a>
       <a href="https://github.com/theobourgeois/yen-studio/releases">Releases</a>
       <a href="https://github.com/theobourgeois/yen-studio/issues">Report a problem</a>
@@ -305,8 +483,8 @@
       <a href="notices.txt">Licences</a>
     </nav>
     <div class="small">
-      <p>The clips are from the app itself, on a demo song, a test beat and a test vocal, without sound. The assistant's runs five times as fast during its turn. The pointer is drawn on: the one the app shows at that spot. The meters and analysers come from a stand-in for the audio engine, except in the effects' clips and the third-party synth's, which run on the real one with the song turned down to nothing and their knobs moved by a script.</p>
-      <p>Yen Studio isn't made by or affiliated with Image-Line. FL Studio is a trademark of Image-Line. Serum is a trademark of Xfer Records. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc. Claude Code is a trademark of Anthropic. Codex is a trademark of OpenAI. Other names belong to their owners.</p>
+      <p>The cards on this page redraw the app's own screens, with made-up files. The DAW picture is a screenshot of the app.</p>
+      <p>Yen Studio isn't made by or affiliated with Image-Line. FL Studio is a trademark of Image-Line. Discord is a trademark of Discord Inc. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc. Other names belong to their owners.</p>
     </div>
   </div>
 </footer>
