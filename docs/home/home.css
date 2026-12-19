@@ -242,9 +242,12 @@ h1 {
   width: var(--rail);
   height: calc(100svh + var(--step));
   scroll-margin-bottom: calc(-1 * var(--step));
-  padding-block: var(--copy-top) 0;
+  padding-block: 0;
   font-size: clamp(19px, min(.057 * var(--rail), 2.65svh), 24px);
 }
+/* Only the first and last entries travel with the player at the edges.
+   Between them, both copies are already in place when visibility switches. */
+.pinned .entry:first-child { padding-top: var(--copy-top); }
 .pinned .entry + .entry { margin-top: -100svh; }
 .pinned .entry:last-child { --step: 34svh; }
 .pinned .entry h3 { font-size: min(.122 * var(--rail), 6.3svh); }
@@ -252,8 +255,9 @@ h1 {
 .pinned .copy {
   position: sticky;
   top: var(--copy-top);
-  min-height: calc(100svh - var(--copy-top));
+  will-change: transform;
 }
+.pinned .entry:last-child .copy { min-height: calc(100svh - var(--copy-top)); }
 .pinned .entry:not(.current) .copy {
   opacity: 0;
   pointer-events: none;

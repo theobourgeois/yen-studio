@@ -22,8 +22,8 @@ function readPosition() {
   let index = 0;
   if (bottom <= 0) index = entries.length - 1;
   else if (top <= 0) {
-    // Each entry has the same inset as its sticky copy. Its heading reaches
-    // the reading line within half a pixel of the viewport edge in both directions.
+    // The top of each entry marks the handoff. Round fractional pixels
+    // the same way in both directions, even on a quick reversal.
     while (index + 1 < entries.length && entries[index + 1].getBoundingClientRect().top <= .5) index++;
   }
   if (index === active) return;
