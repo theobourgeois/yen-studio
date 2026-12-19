@@ -42,29 +42,40 @@ const digits = journal.querySelector(".number span span");
 const motion = matchMedia("screen and (prefers-reduced-motion: no-preference) and (min-width: 821px) and (min-height: 560px)");
 let active, pending;
 
-function showEntry(index) {
+function showEntry(index, inView) {
+  // Animate only neighbouring entries. A jump can skip the entire section.
+  if (!inView || index !== active) {
+    journal.classList.toggle("animate", inView && Math.abs(index - active) === 1);
+  }
   if (index === active) return;
-  entries[active]?.classList.remove("current");
   active = index;
-  const entry = entries[index];
-  entry.classList.add("current");
+  entries.forEach((entry, i) => {
+    entry.classList.toggle("current", i === index);
+    entry.classList.toggle("past", i < index);
+  });
   journal.dataset.step = index + 1;
-  digits.style.transform = `translateY(${(1 - entry.dataset.version) * 100}%)`;
+  digits.style.transform = `translateY(${(1 - entries[index].dataset.version) * 100}%)`;
 }
 
 function readPosition() {
   pending = 0;
+  const { top, bottom } = journal.getBoundingClientRect();
+  if (top >= innerHeight || bottom <= 0) {
+    showEntry(top >= innerHeight ? 0 : entries.length - 1, false);
+    return;
+  }
   const focus = innerHeight * .56;
   const next = entries.findIndex(entry => entry.getBoundingClientRect().bottom > focus);
-  showEntry(next < 0 ? entries.length - 1 : next);
+  showEntry(next < 0 ? entries.length - 1 : next, true);
 }
 
 function onScroll() {
   if (!pending) pending = requestAnimationFrame(readPosition);
 }
 
-function watch(on) {
-  if (on) {
+function layout() {
+  journal.classList.toggle("pinned", motion.matches);
+  if (motion.matches) {
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     readPosition();
@@ -76,18 +87,5 @@ function watch(on) {
   }
 }
 
-const observer = new IntersectionObserver(([change]) => watch(change.isIntersecting && motion.matches), {
-  rootMargin: "50% 0px"
-});
-function layout() {
-  journal.classList.toggle("pinned", motion.matches);
-  if (motion.matches) {
-    showEntry(0);
-    observer.observe(journal);
-  } else {
-    observer.disconnect();
-    watch(false);
-  }
-}
 layout();
 motion.addEventListener("change", layout);

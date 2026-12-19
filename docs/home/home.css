@@ -282,17 +282,25 @@ h1 {
   opacity: 0;
   transition: opacity .32s, transform .48s cubic-bezier(.2,.8,.25,1);
 }
-.current .shot, [data-step="2"] .melody .shot, [data-step="3"] .melody .shot { opacity: 1; }
-[data-step="1"] .melody .shot, [data-step="6"] .final .shot {
+/* Lay each new mix over the one before it. The artwork stays solid and
+   all the players move as one as the first and last mixes centre. */
+.pinned .current .shot, .pinned .past :is(.melody, .mix) .shot { opacity: 1; }
+.pinned:is([data-step="1"], [data-step="6"]) :is(.melody, .mix, .final) .shot {
   transform: translateY(calc(.18 * var(--frame)));
 }
+.pinned .comment { opacity: 0; transition: opacity .15s; }
+.pinned:is([data-step="4"], [data-step="5"]) .comment { opacity: 1; transition-delay: .14s; }
 .pinned :is(.take,.lyrics) .shot {
   width: 85%;
   padding-top: calc(50svh + .107 * var(--frame));
   transform: translateY(18px);
+  transition-duration: .14s, .36s;
 }
 .pinned .take .shot { width: 30%; }
-.pinned .current :is(.take,.lyrics) .shot { transform: none; }
+.pinned .current :is(.take,.lyrics) .shot { transform: none; transition-delay: .15s; }
+
+/* Finish changes immediately on jumps or if motion is turned off mid-scroll. */
+.journal:not(.pinned.animate) * { transition-property: none; }
 
 /* A full screen for the arrangement */
 .reveal { background: #111214; color: white; }
@@ -375,7 +383,7 @@ footer nav {
   .entry { padding-top: clamp(65px, 14cqw, 100px); }
   .entry h3 { font-size: min(9.6cqw, 52px); }
   .date { font-size: .88em; }
-  .date span { font-size: 4.4em; }
+  .date span { font-size: min(26cqw, 112px); }
   .native { display: block; }
   .web { display: none; }
   .shot { gap: 12px; }
@@ -417,7 +425,6 @@ footer nav {
   .club .listeners { width: min(100%, 360px); }
   .club figure { width: 100%; }
   .club figcaption { max-width: 19em; font-size: 17px; }
-  .date span { font-size: 3.8em; }
   .reveal h2 { font-size: 12cqw; }
   .daw-link { font-size: 9.3cqw; }
   .plans { margin-top: 1.7em; }
