@@ -149,14 +149,14 @@ h1 span { color: var(--violet); }
   .show-web .note { left: auto; right: 24%; top: 23%; }
 }
 
-.web, .mac .wrap { display: flex; justify-content: space-between; align-items: center; }
+.web, .daw .wrap { display: flex; justify-content: space-between; align-items: center; }
 .web { max-width: 1110px; gap: 8%; padding: clamp(70px, 10vw, 154px) 0 7vw; }
 .browser { width: 49%; flex: none; background: black; border-radius: 18px; overflow: hidden; box-shadow: 0 15px 46px -10px #15082644; }
 .browser div { background: #242327; color: white; text-align: center; position: relative; font-size: .87rem; line-height: 38px; }
 .browser i { position: absolute; left: 17px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #ff6459; box-shadow: 16px 0 #ffbd46, 32px 0 #3ac157; }
 h2 { font-size: clamp(2.75rem, 4.4vw, 4.25rem); }
 h3 { font-size: 1.43rem; line-height: 1.16; letter-spacing: -.035em; margin-top: 38px; }
-.story p { margin-top: 20px; color: var(--muted); }
+.story p { margin-top: 20px; color: var(--muted); text-wrap: pretty; }
 .story h3 + p { margin-top: 9px; }
 .text-link { color: var(--violet); font-weight: 680; letter-spacing: -.018em; font-size: 1.18rem; margin-top: 12px; padding: 10px 0; }
 .questions { max-width: 1110px; padding-bottom: clamp(72px, 9vw, 140px); }
@@ -169,13 +169,13 @@ details[open] summary::after { content: "−"; }
 details p { max-width: 74ch; padding: 0 0 28px; color: var(--muted); font-size: 1.12rem; line-height: 1.55; }
 details a { text-decoration: underline; }
 
-.mac { background: var(--violet); color: white; overflow: hidden; }
-.mac .wrap { max-width: 1110px; position: relative; }
-.mac .story { width: 44%; padding-block: clamp(65px, 8vw, 118px); }
-.mac img { width: 61%; position: absolute; left: 53%; top: 17%; transform: rotate(6deg); border-radius: 13px; box-shadow: 0 22px 46px #16094655; }
-.mac p { color: white; max-width: 36ch; }
-.mac .button { background: white; color: var(--violet); margin-top: 29px; }
-.mac .button:focus-visible { outline-color: white; }
+.daw { background: var(--violet); color: white; overflow: hidden; }
+.daw .wrap { max-width: 1110px; position: relative; }
+.daw .story { width: 44%; padding-block: clamp(65px, 8vw, 118px); }
+.daw img { width: 61%; position: absolute; left: 53%; top: 17%; transform: rotate(6deg); border-radius: 13px; box-shadow: 0 22px 46px #16094655; }
+.daw p { color: white; max-width: 36ch; }
+.daw .button { background: white; color: var(--violet); margin-top: 29px; }
+.daw .button:focus-visible { outline-color: white; }
 footer { padding-block: 54px; gap: 24px; flex-wrap: wrap; }
 footer .brand { font-size: 1.35rem; }
 footer nav { font-size: .95rem; gap: 0 25px; flex-wrap: wrap; }
@@ -205,22 +205,22 @@ footer nav { font-size: .95rem; gap: 0 25px; flex-wrap: wrap; }
   .web h2 { font-size: 2.8rem; }
   h3 { font-size: 1.26rem; margin-top: 25px; }
   .story p { font-size: 1.09rem; }
-  .mac img { width: 78%; top: 22%; }
+  .daw img { width: 78%; top: 22%; }
 }
 @media (max-width: 760px) {
   .wrap { width: 89%; }
   header nav { gap: 18px; }
   .brand { font-size: 1.14rem; gap: 6px; }
   .brand img { width: 33px; }
-  .web, .mac .wrap { flex-direction: column; align-items: start; }
+  .web, .daw .wrap { flex-direction: column; align-items: start; }
   .web { gap: 36px; padding-bottom: 55px; }
   .browser { order: 1; width: 100%; max-width: 490px; align-self: center; }
-  .mac .story { width: 100%; padding: 60px 0 45px; }
-  .mac img { position: relative; left: 2%; width: 100%; margin-bottom: -13%; }
+  .daw .story { width: 100%; padding: 60px 0 45px; }
+  .daw img { position: relative; left: 2%; width: 100%; margin-bottom: -13%; }
   summary { font-size: 1.2rem; }
 }
 @media (max-width: 680px), (pointer: coarse) {
-  .mac-link, .download, .hero .requirements { display: none; }
+  .daw-link, .download, .hero .requirements { display: none; }
   .on-phone { display: inline-flex; font-size: 1.02rem; padding: 13px 21px; }
 }
 @media (max-width: 680px) {

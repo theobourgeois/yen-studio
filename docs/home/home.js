@@ -1,4 +1,4 @@
-// Keep bookmarks to the original Mac walkthrough, including links opened in the same tab.
+// Keep bookmarks to the original DAW walkthrough, including links opened in the same tab.
 const chapters = ["knows", "needs", "effects", "synth", "extras", "anywhere", "routing",
   "vocals", "more", "way-more", "catch"];
 function openChapter() {
@@ -17,9 +17,9 @@ function showWeb(on) {
   scene.classList.toggle("show-web", on);
   shared.hidden = !on;
   project.setAttribute("aria-hidden", String(on));
-  share.querySelector("span").textContent = on ? "← Mac" : "Share";
-  share.setAttribute("aria-label", on ? "Mac demo — back to the project" : "Share demo — show “demo 04” on the web");
-  confirmation.textContent = on ? "Demo shared. The track is on the web and phone." : "Back in the Mac project.";
+  share.querySelector("span").textContent = on ? "← DAW" : "Share";
+  share.setAttribute("aria-label", on ? "Back to the project in the DAW" : "Share demo — show “demo 04” on the web");
+  confirmation.textContent = on ? "Demo shared. The track is on the web and phone." : "Back in the DAW.";
 }
 share.addEventListener("click", () => showWeb(shared.hidden));
 share.hidden = false;

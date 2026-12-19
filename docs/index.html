@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yen Studio — Make beats on Mac. Listen on your phone and the web.</title>
-<meta name="description" content="Make a beat in Yen Studio, a free DAW for Mac, or upload a mix from any DAW. Listen on your phone, get comments on the waveform and share a new version.">
+<title>Yen Studio — Make a beat. Hit Share.</title>
+<meta name="description" content="Make music in Yen Studio’s free DAW or upload a beat from your browser. Listen on your phone, get feedback from friends and compare mixes.">
 <link rel="canonical" href="https://yen.studio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yen.studio/">
 <meta property="og:title" content="Yen Studio — Make a beat. Hit Share.">
-<meta property="og:description" content="Make music on Mac, share a mix with friends on the web and hear what changed in the next version.">
+<meta property="og:description" content="Send your friends a beat straight from the DAW. They can listen on their phones and comment right where they’d change something.">
 <meta property="og:image" content="https://yen.studio/home/demo-04.jpg">
-<meta property="og:image:alt" content="demo 04 in the Yen Studio Mac DAW and phone player, with Mika’s comment at 0:14.">
+<meta property="og:image:alt" content="demo 04 in Yen Studio on desktop and phone, with Mika’s comment at 0:14.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,24 +32,24 @@
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="./"><img src="favicon.png?v=4" width="39" height="39" alt="">Yen Studio</a>
-    <a class="mac-link" href="daw/">Mac DAW</a>
+    <a class="daw-link" href="daw/">DAW</a>
     <a class="docs" href="docs/">Docs</a>
-    <a class="button open" href="https://app.yen.studio/">Open web app <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="button open" href="https://app.yen.studio/">Sign in</a>
   </nav>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="headline">
     <h1 id="headline">Make a beat. <span>Hit Share.</span></h1>
-    <p>From Yen Studio on Mac to your phone and the web.<br> Friends can listen and comment right on the waveform.</p>
+    <p>Send your friends a beat without leaving the DAW.<br> Then pull it up on your phone for the car test.</p>
     <div class="actions">
       <a class="button download" href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
-      <a class="button on-phone" href="daw/">Explore the Mac DAW <svg aria-hidden="true"><use href="#right"/></svg></a>
-      <a class="other" href="#web">Use another DAW?</a>
+      <a class="button on-phone" href="daw/">Explore the DAW <svg aria-hidden="true"><use href="#right"/></svg></a>
+      <a class="other" href="#web">Already have a DAW?</a>
     </div>
     <p class="requirements">Free pre-alpha · Apple silicon · macOS 14+</p>
     <div class="scene">
       <div class="studio">
-        <img id="project" src="home/daw1-small.webp" srcset="home/daw1-small.webp 1270w, home/daw1.webp 2540w" sizes="(max-width: 680px) 109vw, (max-width: 1240px) 72vw, 865px" fetchpriority="high" width="2540" height="1576" alt="demo 04 at 0:14 in the Mac DAW, with chords, melody, drums, bass and hats in the playlist above the channel rack.">
+        <img id="project" src="home/daw1-small.webp" srcset="home/daw1-small.webp 1270w, home/daw1.webp 2540w" sizes="(max-width: 680px) 109vw, (max-width: 1240px) 72vw, 865px" fetchpriority="high" width="2540" height="1576" alt="demo 04 at 0:14 in the DAW, with chords, melody, drums, bass and hats in the playlist above the channel rack.">
         <div class="playhead"></div>
         <div class="shared" hidden>
           <img src="home/web1.webp" width="1768" height="1728" loading="lazy" alt="demo 04 shared to Close friends in the web player.">
@@ -77,31 +77,32 @@
   <section class="web wrap" id="web">
     <div class="browser">
       <div aria-hidden="true"><i></i>app.yen.studio</div>
-      <img src="home/web1.webp" width="1768" height="1728" loading="lazy" alt="demo 04 in the web app. Mika’s comment is pinned to 0:14 on the waveform. Both versions are here.">
+      <img src="home/web1.webp" width="1768" height="1728" loading="lazy" alt="Both versions of demo 04 in the browser, with a comment on the drums at 0:14.">
     </div>
     <div class="story">
-      <h2>Back to the beat.</h2>
-      <p>Share a mix with friends in a Space. Mika’s note at 0:14 shows up in Activity on your Mac. Click the timestamp to jump to that bar. Cut the drums and share v2.</p>
-      <h3>Using FL Studio, Ableton or another DAW?</h3>
-      <p>Bounce your track. Open My Music on the web and choose <strong>Import audio</strong>.</p>
-      <a class="text-link" href="https://app.yen.studio/music">Sign in to My Music <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <h2>“Cut the drums here.”</h2>
+      <p>“Here” is a lot more useful when you can click it. Your friends can leave a comment anywhere in the song, right from their browser.</p>
+      <p>They can flip between mixes, too. Just in case they liked the first one better.</p>
+      <h3>Already using FL Studio or Ableton?</h3>
+      <p>Keep using it. Drag your beat into your browser and share it the same way.</p>
+      <a class="text-link" href="https://app.yen.studio/music">Upload a beat <svg aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </section>
   <div class="questions wrap">
     <details>
-      <summary>Who gets my project?</summary>
-      <p>Keep it on your Mac without an account. Sign in to save to My Music or share to a Space. On Mac, <strong>Share project</strong> is on by default. People who belong to a selected Space when you share can download an editable copy, including recordings, samples and plugin settings. Turn it off before sharing to send just the mix. Listening links only play the mix.</p>
+      <summary>Can I just send the beat?</summary>
+      <p>Yes. Turn off <strong>Share project</strong> in the DAW to send just the mix. It’s on by default, so everyone in the group you share with can download an editable copy, including your recordings, samples and plugin settings. A listening link only shares the mix.</p>
     </details>
     <details>
-      <summary>Can I listen on my phone?</summary>
-      <p>Yes. Open the <a href="https://app.yen.studio/">web app</a> in your phone’s browser and sign in. The native player shown above is a preview. Its freestyle recorder is for trying out ideas over a beat.</p>
+      <summary>Do my friends need the DAW?</summary>
+      <p>Nope. Send them a link and they can listen in their browser, even on their phone. To leave comments, they’ll need to <a href="https://app.yen.studio/">sign in</a> and join your group. The iPhone app shown above is a preview.</p>
     </details>
   </div>
-  <section class="mac">
+  <section class="daw">
     <div class="wrap">
       <div class="story">
-        <h2>Yen Studio<br> for Mac.</h2>
-        <p>A free DAW with a piano roll, mixer, synth and 21 effects. Open your .flp files and use your own VST3 and AU plugins.</p>
+        <h2>The DAW’s free, by the way.</h2>
+        <p>Remember that FL Studio project you started three years ago? You can finish it here. Bring your VST3 and AU plugins too.</p>
         <a class="button" href="daw/">Explore the DAW <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
       <img loading="lazy" width="1344" height="982" src="clips/synth-wide.webp" alt="Y-Synth, Yen Studio’s built-in wavetable synthesizer.">
@@ -111,7 +112,7 @@
 <footer class="wrap">
   <a class="brand" href="./"><img src="favicon.png?v=4" width="32" height="32" alt="">Yen Studio</a>
   <nav aria-label="Resources">
-    <a href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Mac download</a>
+    <a href="https://github.com/theobourgeois/yen-studio/releases/latest/download/Yen-Studio-arm64.dmg">Download for Mac</a>
     <a href="docs/">Docs</a>
     <a href="https://app.yen.studio/support">Support</a>
     <a href="https://github.com/theobourgeois/yen-studio/issues">Report a problem</a>
