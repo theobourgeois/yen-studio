@@ -1,8 +1,9 @@
+/* Archivo with narrower axis ranges for these headings. See ../fonts/LICENSE-archivo.txt. */
 @font-face {
   font-family: "Archivo";
-  src: url("../fonts/archivo.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  src: url("archivo-display.woff2") format("woff2");
+  font-weight: 700 850;
+  font-stretch: 90% 100%;
   font-display: swap;
 }
 @font-face {
@@ -94,6 +95,7 @@ nav a { min-height: 44px; }
 .signin { gap: .32em; }
 .signin svg { width: .83em; }
 .menu {
+  display: none;
   font: inherit;
   color: inherit;
   padding: 0;
@@ -394,6 +396,7 @@ footer nav {
   header nav { flex-wrap: wrap; gap: 0 5vw; }
   .brand { font-size: clamp(20px, 5.55vw, 24px); }
   #links { order: 1; width: 100%; justify-content: space-between; padding-bottom: .65em; }
+  .menu:not([hidden]) { display: block; }
   .menu[aria-expanded="false"]:not([hidden]) + #links { display: none; }
   .intro { display: block; }
   h1 { font-size: 16.15cqw; }

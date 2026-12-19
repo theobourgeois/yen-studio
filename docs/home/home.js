@@ -7,31 +7,32 @@ function openChapter() {
 openChapter();
 addEventListener("hashchange", openChapter);
 
-// The links stay in the normal tab order on phones, even without scripting.
+// Leave the links expanded if the page has no scripting.
 const menu = document.querySelector(".menu");
 const nav = menu.closest("nav");
-const narrow = matchMedia("(max-width: 700px)");
+const isOpen = () => menu.getAttribute("aria-expanded") === "true";
+
 function setMenu(open) {
-  menu.hidden = !narrow.matches;
+  if (open === isOpen()) return;
   menu.setAttribute("aria-expanded", String(open));
   menu.textContent = open ? "Close" : "Menu";
 }
-setMenu(false);
-narrow.addEventListener("change", () => setMenu(false));
-menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+
+menu.hidden = false;
+menu.addEventListener("click", () => setMenu(!isOpen()));
+matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
 nav.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+  if (event.key === "Escape" && isOpen()) {
     setMenu(false);
     menu.focus();
   }
 });
-for (const type of ["click", "focusin"]) {
-  document.addEventListener(type, event => {
-    if (event.target !== menu && (event.target.closest("a") && type === "click" || !nav.contains(event.target))) {
-      setMenu(false);
-    }
-  });
-}
+document.addEventListener("click", event => {
+  if (isOpen() && event.target !== menu) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!nav.contains(event.target)) setMenu(false);
+});
 
 // Use the native scroll position. A jump, a page-up or a direction change
 // selects the same photograph as scrolling to that point one pixel at a time.
@@ -75,11 +76,13 @@ function watch(on) {
   }
 }
 
-const observer = new IntersectionObserver(([change]) => watch(change.isIntersecting && motion.matches));
+const observer = new IntersectionObserver(([change]) => watch(change.isIntersecting && motion.matches), {
+  rootMargin: "50% 0px"
+});
 function layout() {
   journal.classList.toggle("pinned", motion.matches);
   if (motion.matches) {
-    readPosition();
+    showEntry(0);
     observer.observe(journal);
   } else {
     observer.disconnect();
