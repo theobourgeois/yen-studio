@@ -332,6 +332,8 @@ h1 {
   right: 0;
 }
 .song-head img + img { width: 60%; }
+/* Only the age of the upload changes in the header when Mika sings over it. */
+.song-head .minutes { inset: 58% auto auto 57%; width: 5%; }
 .wave .reactions { width: 50%; }
 .history { padding: 0 3.14% 2.3%; }
 .stage [data-since] { opacity: 0; transition: opacity .24s ease; }
