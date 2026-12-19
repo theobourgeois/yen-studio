@@ -7,34 +7,76 @@ function openChapter() {
 openChapter();
 addEventListener("hashchange", openChapter);
 
-const project = document.querySelector("#project");
-const version = document.querySelector(".version");
-const confirmation = document.querySelector(".confirmation");
-const scene = document.querySelector(".scene");
-const share = document.querySelector(".share");
-const shared = document.querySelector(".shared");
-function showWeb(on) {
-  scene.classList.toggle("show-web", on);
-  shared.hidden = !on;
-  project.setAttribute("aria-hidden", String(on));
-  share.querySelector("span").textContent = on ? "← DAW" : "Share";
-  share.setAttribute("aria-label", on ? "Back to the project in the DAW" : "Share demo — show “demo 04” on the web");
-  confirmation.textContent = on ? "Demo shared. The track is on the web and phone." : "Back in the DAW.";
-}
-share.addEventListener("click", () => showWeb(shared.hidden));
-share.hidden = false;
+// The date, full version label and copy belong to the same entry. Use the
+// arrival of that entry at the reading position for every part of the player.
+const journal = document.querySelector(".journal");
+const entries = Array.from(journal.querySelectorAll(".entry"));
+const layers = journal.querySelectorAll("[data-since]");
+const frames = journal.querySelectorAll("[data-steps]");
+const motion = matchMedia("screen and (prefers-reduced-motion: no-preference)");
+const wide = matchMedia("(min-width: 1180px) and (min-height: 768px)");
+let active = -1;
 
-// Show the bar Mika marked in the arrangement, even when starting from the web view.
-let take = 1;
-version.addEventListener("click", () => {
-  take = take === 1 ? 2 : 1;
-  if (!shared.hidden) showWeb(false);
-  project.srcset = `home/daw${take}-small.webp 1270w, home/daw${take}.webp 2540w`;
-  document.querySelector(".phone img").src = `home/phone${take}.webp`;
-  shared.querySelector("img").src = `home/web${take}.webp`;
-  version.textContent = take === 1 ? "Show v2 →" : "← Show v1";
-  confirmation.textContent = take === 1
-    ? "Original arrangement. The drums continue at 0:14."
-    : "Version 2. The drums drop out for one bar at 0:14.";
-});
-version.hidden = false;
+function readPosition() {
+  const { top, bottom } = journal.getBoundingClientRect();
+  let index = 0;
+  if (bottom <= 0) index = entries.length - 1;
+  else if (top <= 0) {
+    // The top of each entry marks the handoff. Round fractional pixels
+    // the same way in both directions, even on a quick reversal.
+    while (index + 1 < entries.length && entries[index + 1].getBoundingClientRect().top <= .5) index++;
+  }
+  if (index === active) return;
+
+  const step = String(index + 1);
+  journal.dataset.step = step;
+  journal.dataset.version = entries[index].dataset.version;
+  entries.forEach((entry, i) => entry.classList.toggle("current", i === index));
+  frames.forEach(frame => frame.classList.toggle("current", frame.dataset.steps.split(" ").includes(step)));
+  layers.forEach(layer => layer.classList.toggle("added", Number(layer.dataset.since) <= index + 1));
+  active = index;
+}
+
+function layout() {
+  const pinned = motion.matches && wide.matches;
+  journal.classList.toggle("pinned", pinned);
+  active = -1;
+  if (pinned) {
+    addEventListener("scroll", readPosition, { passive: true });
+    addEventListener("resize", readPosition);
+    readPosition();
+  } else {
+    removeEventListener("scroll", readPosition);
+    removeEventListener("resize", readPosition);
+  }
+}
+
+layout();
+motion.addEventListener("change", layout);
+wide.addEventListener("change", layout);
+
+// Play the silent rack edit once, when it comes into view. The still below it
+// works on phones, with reduced motion, and when video playback is blocked.
+const rack = document.querySelector(".rack video");
+const canPlayEdit = () => wide.matches && motion.matches;
+let visible = false;
+// WebKit can reset the media time and ended flag when a clip goes off screen.
+let finished = false;
+rack.addEventListener("ended", () => { finished = true; });
+function updateRack() {
+  if (!canPlayEdit() || !visible) {
+    rack.pause();
+    if (!canPlayEdit()) rack.classList.remove("playing");
+  } else if (!finished && !rack.ended) {
+    rack.play().catch(() => rack.classList.remove("playing"));
+  }
+}
+rack.addEventListener("playing", () => rack.classList.toggle("playing", canPlayEdit()));
+wide.addEventListener("change", updateRack);
+motion.addEventListener("change", updateRack);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .5;
+    updateRack();
+  }, { threshold: .5 }).observe(rack);
+}
