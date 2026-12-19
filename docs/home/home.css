@@ -25,7 +25,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font: 440 clamp(19px, 1.66vw, 25px)/1.32 "Bricolage", system-ui, sans-serif;
+  font: 440 clamp(19px, 1.66vw, 25px)/1.32 "Bricolage", Arial, sans-serif;
   letter-spacing: -.015em;
   color: var(--ink);
   background: white;
@@ -33,7 +33,7 @@ body {
 }
 h1, h2, h3, dt, .number {
   margin: 0;
-  font-family: "Archivo", system-ui, sans-serif;
+  font-family: "Archivo", Arial, sans-serif;
   font-weight: 755;
   letter-spacing: -.047em;
   word-spacing: .067em;
@@ -78,7 +78,7 @@ nav, #links {
 header nav { min-height: var(--nav); }
 nav a { min-height: 44px; }
 .brand {
-  font: 750 clamp(23px, 1.97vw, 32px)/1 "Archivo", system-ui, sans-serif;
+  font: 750 clamp(23px, 1.97vw, 32px)/1 "Archivo", Arial, sans-serif;
   letter-spacing: -.048em;
   gap: .4em;
   margin-right: auto;
@@ -253,7 +253,7 @@ h1 {
   background: white;
 }
 .song-name {
-  font: 750 clamp(20px, 3.4cqw, 31px)/1 "Archivo", sans-serif;
+  font: 750 clamp(20px, 3.4cqw, 31px)/1 "Archivo", Arial, sans-serif;
   letter-spacing: -.04em;
 }
 .number { display: none; }
@@ -403,7 +403,7 @@ h1 {
 .handoff { margin-top: 5cqw; grid-template-columns: 49% 40%; align-items: start; }
 .daw-link {
   width: fit-content;
-  font: 740 3.9cqw/1 "Archivo", sans-serif;
+  font: 740 3.9cqw/1 "Archivo", Arial, sans-serif;
   letter-spacing: -.045em;
   gap: .3em;
 }

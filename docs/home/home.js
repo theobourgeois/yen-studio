@@ -7,33 +7,6 @@ function openChapter() {
 openChapter();
 addEventListener("hashchange", openChapter);
 
-// Leave the links expanded if the page has no scripting.
-const menu = document.querySelector(".menu");
-const nav = menu.closest("nav");
-const isOpen = () => menu.getAttribute("aria-expanded") === "true";
-
-function setMenu(open) {
-  if (open === isOpen()) return;
-  menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close" : "Menu";
-}
-
-menu.hidden = false;
-menu.addEventListener("click", () => setMenu(!isOpen()));
-matchMedia("(max-width: 700px)").addEventListener("change", () => setMenu(false));
-nav.addEventListener("keydown", event => {
-  if (event.key === "Escape" && isOpen()) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener("click", event => {
-  if (isOpen() && event.target !== menu) setMenu(false);
-});
-document.addEventListener("focusin", event => {
-  if (!nav.contains(event.target)) setMenu(false);
-});
-
 // A phone or tablet can show several entries at once, so its versions stay
 // beside the dates. Only the pinned desktop player follows scroll position.
 const journal = document.querySelector(".journal");
@@ -44,6 +17,16 @@ const digit = journal.querySelector(".digits");
 const motion = matchMedia("screen and (prefers-reduced-motion: no-preference)");
 const wide = matchMedia("(min-width: 1180px) and (min-height: 768px)");
 let active = -1, requested = -1, pending = 0;
+let digitFade = null;
+
+// Keep our own animation handle. Asking a hidden digit for its animations
+// makes the browser lay out the whole page during startup, even on phones.
+function cancelFade() {
+  if (!digitFade) return;
+  digitFade.onfinish = null;
+  digitFade.cancel();
+  digitFade = null;
+}
 
 function paint(index) {
   const step = String(index + 1);
@@ -62,7 +45,7 @@ function showEntry(index, inView) {
   const adjacent = inView && active >= 0 && Math.abs(index - active) === 1;
   requested = index;
   journal.classList.toggle("animate", adjacent);
-  digit.getAnimations().forEach(animation => animation.cancel());
+  cancelFade();
   if (!adjacent || journal.dataset.version === entries[index].dataset.version) {
     if (active !== index) paint(index);
     return;
@@ -70,12 +53,11 @@ function showEntry(index, inView) {
 
   // A single glyph fades to zero before it changes. A reversal or jump
   // cancels the outgoing animation, so a stale frame cannot arrive later.
-  const fade = digit.animate({ opacity: [1, 0] }, { duration: 80, fill: "forwards" });
-  fade.onfinish = () => {
-    fade.cancel();
-    if (requested !== index) return;
+  digitFade = digit.animate({ opacity: [1, 0] }, { duration: 80, fill: "forwards" });
+  digitFade.onfinish = () => {
+    cancelFade();
     paint(index);
-    digit.animate({ opacity: [0, 0, 1] }, { duration: 160, easing: "ease-out" });
+    digitFade = digit.animate({ opacity: [0, 0, 1] }, { duration: 160, easing: "ease-out" });
   };
 }
 
@@ -101,7 +83,7 @@ function layout() {
   journal.classList.toggle("tracked", motion.matches);
   journal.classList.toggle("pinned", pinned);
   requested = active = -1;
-  digit.getAnimations().forEach(animation => animation.cancel());
+  cancelFade();
   cancelAnimationFrame(pending);
   pending = 0;
   if (pinned) {
