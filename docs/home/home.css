@@ -315,7 +315,14 @@ h1 {
 }
 .pinned .stage { display: block; width: var(--frame); right: 0; }
 .pin { padding-top: calc(50svh - .502 * var(--frame)); }
-.score { background: #000; border-radius: var(--corner); overflow: hidden; }
+/* Move the player as one surface. Rounding each crop independently at the
+   sticky boundary can shift a line of type or the waveform by a pixel. */
+.score {
+  background: #000;
+  border-radius: var(--corner);
+  overflow: hidden;
+  will-change: transform;
+}
 /* All variable rows have fixed bounds. One image in each row is visible.
    The club, title and artwork never change or move. */
 .song-head {
@@ -338,8 +345,11 @@ h1 {
   grid-template-rows: 0fr;
   opacity: 0;
 }
-.animate .addition { transition: grid-template-rows .3s ease, opacity .23s ease; }
 .addition.added { grid-template-rows: 1fr; opacity: 1; }
+/* Open the space before exposing any type. On the way back, cut the type
+   first so the collapsing row never clips a line mid-word. */
+.animate .addition { transition: grid-template-rows .2s ease; }
+.animate .addition.added { transition: grid-template-rows .2s ease, opacity .16s ease .2s; }
 .addition > div { min-height: 0; overflow: hidden; }
 
 /* Give the lyrics their own column before the conversation opens below.
