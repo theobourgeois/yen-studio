@@ -209,105 +209,141 @@ h1 {
   .shelf .phone img { border-radius: var(--corner); }
 }
 
-/* Every entry stands on its own without scripting and with reduced motion. */
-.song > h2 { max-width: 12em; font-size: 8.2cqw; }
+/* The diary is a complete illustrated story without JS or with motion off. */
+.song > h2 { font-size: 8.2cqw; margin-bottom: 5cqw; }
 .journal { position: relative; }
-.counter, .native { display: none; }
+.counter, .stage { display: none; }
 .diary { padding: 0; list-style: none; }
 .entry {
-  grid-template-columns: 38% 56%;
-  padding-top: 9cqw;
+  grid-template-columns: 43% 50%;
+  padding-block: 4.5cqw;
 }
 .entry h3 { font-size: 4.45cqw; margin-block: .38em; }
 .date { color: var(--violet); font-size: .8em; font-weight: 600; }
 .date span { display: block; margin-bottom: .16em; font: 800 4em/.95 "Archivo", sans-serif; letter-spacing: -.015em; }
 .copy > p:last-child { max-width: 17.5em; }
-.shot { display: grid; gap: 1.3cqw; }
-.comment { width: 72%; }
-.take .shot { width: min(60vw, 228px); }
-.journal:not(.pinned) { padding-bottom: var(--space); }
+.shot { display: grid; max-width: 520px; gap: 12px; }
+.drums .shot { max-width: 370px; }
+.melody .shot, .final .shot { max-width: 440px; }
+.tracked:not(.pinned) .entry {
+  align-content: center;
+  scroll-margin-top: 62px;
+  min-height: min(34svh, 375px);
+}
+.journal:not(.pinned) { padding-bottom: calc(var(--space) * .6); }
 
-/* The entries scroll past a single fixed point. Each photograph still belongs
-   to its own entry, so none of the story needs a second copy for small screens. */
-.pinned {
-  --frame: min(56cqw, 90svh);
-  --digit: min(17cqw, 24svh);
+/* Keep the title and current version together as the native images scroll by. */
+.tracked .counter {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
 }
-.pinned .entry {
-  min-height: 76svh;
-  padding-block: 14svh 0;
-  align-items: start;
-  font-size: clamp(18px, min(1.87cqw, 2.8svh), 25px);
+.anchor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  background: white;
 }
-.pinned .entry h3 { font-size: min(4.45cqw, 6.65svh); }
-.pinned .copy { position: sticky; top: 45svh; }
-.pinned .entry:first-child { min-height: 100svh; padding-top: 45svh; }
-.pinned .entry:last-child { min-height: 100svh; }
-/* Release the last paragraph, number and player together. */
-.pinned .entry:last-child .copy { min-height: 55svh; }
-.pinned .date span {
+.song-name {
+  font: 750 clamp(20px, 3.4cqw, 31px)/1 "Archivo", sans-serif;
+  letter-spacing: -.04em;
+}
+.number {
+  display: flex;
+  color: var(--violet);
+  font-size: clamp(34px, 6cqw, 60px);
+  line-height: 1;
+  font-weight: 830;
+  letter-spacing: -.014em;
+}
+.digits { display: grid; }
+.digits span { grid-area: 1 / 1; opacity: 0; transition: opacity .2s ease; }
+[data-version="1"] .digits span:nth-child(1),
+[data-version="2"] .digits span:nth-child(2),
+[data-version="4"] .digits span:nth-child(3),
+[data-version="6"] .digits span:nth-child(4) { opacity: 1; }
+.tracked .date span {
   position: absolute;
   clip-path: inset(50%);
   width: 1px;
   height: 1px;
   overflow: hidden;
 }
-.pinned .counter, .pinned figure {
+
+/* One pinned song page, with a fixed top edge. Keep the numerals entirely
+   inside the solid part of the margin as the diary passes underneath. */
+.pinned {
+  --frame: min(max(762px, 65cqw), 96svh);
+  --rail: calc(97cqw - var(--frame));
+  --digit: min(9cqw, 13svh);
+  --copy-top: 36svh;
+}
+.pinned .entry {
+  grid-template-columns: var(--rail) 1fr;
+  min-height: 76svh;
+  padding-block: 19svh 0;
+  align-items: start;
+  font-size: clamp(19px, min(.057 * var(--rail), 2.65svh), 24px);
+}
+.pinned .entry h3 { font-size: min(.122 * var(--rail), 6.3svh); }
+.pinned .entry figure { display: none; }
+.pinned .copy { position: sticky; top: var(--copy-top); }
+.pinned .entry:first-child { min-height: 100svh; padding-top: var(--copy-top); }
+.pinned .entry:last-child { min-height: 100svh; }
+.pinned .entry:last-child .copy { min-height: calc(100svh - var(--copy-top)); }
+.pinned .counter, .pinned .stage {
   position: absolute;
   inset-block: 0;
   pointer-events: none;
 }
-.pinned .counter { display: block; left: 0; width: 40%; z-index: 1; }
-.number {
+.pinned .counter { left: 0; width: calc(var(--rail) + 1cqw); }
+.pinned .song-name { display: none; }
+.pinned .anchor, .pin {
   position: sticky;
   top: 0;
-  display: flex;
+  height: 100svh;
+}
+.pinned .anchor {
   align-items: start;
-  height: 100svh;
-  padding-top: calc(43svh - var(--digit));
-  background: linear-gradient(white 41%, transparent 45%);
-  font-size: var(--digit);
-  color: var(--violet);
-  line-height: 1;
-  font-weight: 830;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.014em;
+  padding-top: calc(var(--copy-top) - var(--digit) - 3svh);
+  background: linear-gradient(white 34svh, transparent var(--copy-top));
 }
-.number > span { overflow: hidden; }
-.number span { display: block; height: 1em; padding-right: .05em; }
-.number span span { transition: transform .53s cubic-bezier(.2,.8,.25,1); }
-.pinned figure { width: var(--frame); right: 0; }
-/* The three web players share a crop. Align them exactly so only the
-   changed parts of the song move when you switch versions. */
-.pinned .shot {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  align-content: start;
-  padding-top: calc(50svh - .444 * var(--frame));
-  gap: calc(.024 * var(--frame));
-  opacity: 0;
-  transition: opacity .32s, transform .48s cubic-bezier(.2,.8,.25,1);
+.pinned .number { font-size: var(--digit); }
+.pinned .stage { display: block; width: var(--frame); right: 0; }
+.pin { padding-top: calc(50svh - .496 * var(--frame)); }
+.score { background: #000; border-radius: var(--corner); overflow: hidden; }
+.song-head, .wave, .conversation { position: relative; }
+.song-head img + img, .wave img + img, .conversation img + img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
 }
-/* Lay each new mix over the one before it. The artwork stays solid and
-   all the players move as one as the first and last mixes centre. */
-.pinned .current .shot, .pinned .past :is(.melody, .mix) .shot { opacity: 1; }
-.pinned:is([data-step="1"], [data-step="6"]) :is(.melody, .mix, .final) .shot {
-  transform: translateY(calc(.18 * var(--frame)));
+.song-head img + img { width: 60%; }
+.wave .reactions { width: 50%; }
+.history { padding: 0 3.14% 2.3%; }
+.stage [data-since] { opacity: 0; transition: opacity .24s ease; }
+.stage .added { opacity: 1; }
+.stage .addition {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .38s ease, opacity .3s;
 }
-.pinned .comment { opacity: 0; transition: opacity .15s; }
-.pinned:is([data-step="4"], [data-step="5"]) .comment { opacity: 1; transition-delay: .14s; }
-.pinned :is(.take,.lyrics) .shot {
-  width: 85%;
-  padding-top: calc(50svh + .107 * var(--frame));
-  transform: translateY(18px);
-  transition-duration: .14s, .36s;
+.addition.added { grid-template-rows: 1fr; }
+.addition > div { min-height: 0; overflow: hidden; }
+.vocals img { margin-top: 2.1%; }
+.writing {
+  display: grid;
+  grid-template-columns: 52% 42%;
+  align-items: center;
+  justify-content: space-between;
 }
-.pinned .take .shot { width: 30%; }
-.pinned .current :is(.take,.lyrics) .shot { transform: none; transition-delay: .15s; }
-
-/* Finish changes immediately on jumps or if motion is turned off mid-scroll. */
-.journal:not(.pinned.animate) * { transition-property: none; }
+.writing > * { margin-top: 7%; }
+.hook { transition: transform .38s ease; }
+.writing:not(:has(.added)) .hook { transform: translateX(46%) scale(1.18); }
+.journal:not(.tracked.animate) * { transition-property: none; }
 
 /* A full screen for the arrangement */
 .reveal { background: #111214; color: white; }
@@ -377,7 +413,7 @@ footer nav {
   .button { padding-inline: 1em; }
   .spread { grid-template-columns: 55% 39%; }
   .spread h2 { font-size: 5.45cqw; }
-  .entry { grid-template-columns: 40% 56%; }
+  .entry { grid-template-columns: 41% 54%; }
   .entry h3 { font-size: 4.6cqw; }
   footer .brand { width: 100%; }
 }
@@ -400,7 +436,7 @@ footer nav {
   .record { width: min(100%, 520px); margin: auto; align-items: start; }
   .record .phone, .cover { grid-area: 2 / 1; }
   .cover { width: 80%; }
-  .record .phone { width: 60%; padding: 1.4%; margin-top: 4cqw; }
+  .record .phone { width: clamp(60%, 208px, 64%); padding: 1.4%; margin-top: 4cqw; }
   .record figcaption { grid-area: 1 / 1; margin: 0 0 4cqw; font-size: min(4.68cqw, 19px); }
   h2, .song > h2 { font-size: 8.6cqw; }
   .spread, .social, .handoff, .entry { grid-template-columns: 1fr; gap: 1.5em; }
@@ -410,17 +446,13 @@ footer nav {
   .social .words { margin-top: 1.3em; }
   .club { max-width: 460px; }
   .club figcaption { max-width: 21em; font-size: 17px; }
-  .journal { max-width: 520px; margin-inline: auto; }
-  .entry { padding-top: clamp(65px, 14cqw, 100px); }
+  .journal { max-width: 520px; }
+  .entry { padding-block: clamp(34px, 8cqw, 58px); }
+  .tracked:not(.pinned) .entry { min-height: min(46svh, 490px); }
+  .tracked .entry:first-child { padding-top: 1em; }
   .entry h3 { font-size: min(9.6cqw, 52px); }
   .date { font-size: .88em; }
   .date span { font-size: min(26cqw, 112px); }
-  .native { display: block; }
-  .web { display: none; }
-  .shot { gap: 12px; }
-  .melody picture:first-child { width: min(72%, 280px); }
-  .comment { width: 100%; }
-  .final .shot { max-width: 440px; }
   .reveal h2 { font-size: 10cqw; }
   .handoff { margin-top: 1.7em; gap: 2em; }
   .daw-link { font-size: 7cqw; }
@@ -461,4 +493,10 @@ footer nav {
   .close .button { font-size: 18px; padding-inline: 1.3em; }
   footer nav { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 3cqw; }
   footer .brand { grid-column: 1 / -1; margin-bottom: .8em; }
+}
+
+@media (max-width: 700px) and (max-height: 865px) and (min-aspect-ratio: 12/25) {
+  .poster { padding-top: 2.5cqw; row-gap: 6cqw; }
+  .record .phone { margin-top: 1.5cqw; }
+  .record figcaption { margin-bottom: 2.5cqw; }
 }

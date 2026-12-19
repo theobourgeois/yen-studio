@@ -34,27 +34,25 @@ document.addEventListener("focusin", event => {
   if (!nav.contains(event.target)) setMenu(false);
 });
 
-// Use the native scroll position. A jump, a page-up or a direction change
-// selects the same photograph as scrolling to that point one pixel at a time.
+// The same seven entries drive the desktop composition and the compact
+// song title on phones. With motion off each entry stands on its own.
 const journal = document.querySelector(".journal");
 const entries = Array.from(journal.querySelectorAll(".entry"));
-const digits = journal.querySelector(".number span span");
-const motion = matchMedia("screen and (prefers-reduced-motion: no-preference) and (min-width: 821px) and (min-height: 560px)");
+const layers = journal.querySelectorAll("[data-since]");
+const motion = matchMedia("screen and (prefers-reduced-motion: no-preference)");
+const wide = matchMedia("(min-width: 1180px) and (min-height: 768px)");
 let active, pending;
 
 function showEntry(index, inView) {
-  // Animate only neighbouring entries. A jump can skip the entire section.
+  // A jump may skip several versions, including the entire diary.
   if (!inView || index !== active) {
     journal.classList.toggle("animate", inView && Math.abs(index - active) === 1);
   }
   if (index === active) return;
   active = index;
-  entries.forEach((entry, i) => {
-    entry.classList.toggle("current", i === index);
-    entry.classList.toggle("past", i < index);
-  });
   journal.dataset.step = index + 1;
-  digits.style.transform = `translateY(${(1 - entries[index].dataset.version) * 100}%)`;
+  journal.dataset.version = entries[index].dataset.version;
+  layers.forEach(layer => layer.classList.toggle("added", Number(layer.dataset.since) <= index + 1));
 }
 
 function readPosition() {
@@ -64,7 +62,7 @@ function readPosition() {
     showEntry(top >= innerHeight ? 0 : entries.length - 1, false);
     return;
   }
-  const focus = innerHeight * .56;
+  const focus = innerHeight * (wide.matches ? .34 : .5);
   const next = entries.findIndex(entry => entry.getBoundingClientRect().bottom > focus);
   showEntry(next < 0 ? entries.length - 1 : next, true);
 }
@@ -74,7 +72,9 @@ function onScroll() {
 }
 
 function layout() {
-  journal.classList.toggle("pinned", motion.matches);
+  journal.classList.remove("animate");
+  journal.classList.toggle("tracked", motion.matches);
+  journal.classList.toggle("pinned", motion.matches && wide.matches);
   if (motion.matches) {
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
@@ -89,6 +89,7 @@ function layout() {
 
 layout();
 motion.addEventListener("change", layout);
+wide.addEventListener("change", layout);
 
 // Play the silent rack edit once, when it comes into view. The still below it
 // works on phones, with reduced motion, and when video playback is blocked.
