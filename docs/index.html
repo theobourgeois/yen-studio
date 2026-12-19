@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.png?v=4" type="image/png">
 <link rel="preload" as="image" type="image/avif" href="home/beat.avif" fetchpriority="high"
       imagesrcset="home/beat-small.avif 624w, home/beat.avif 1008w" imagesizes="(max-width: 700px) min(50.7vw, 297px), (max-width: 820px) min(71.2vw, 416px), min(33.5vw, 502px)">
-<link rel="stylesheet" href="home/home.css?v=37">
+<link rel="stylesheet" href="home/home.css?v=38">
 <link rel="preload" href="home/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <script src="home/home.js?v=31" defer></script>
@@ -144,21 +144,19 @@
         <p class="aside">Only you can see who listened.</p>
       </div>
     </div>
-    <div class="club">
-      <picture class="listeners">
-        <source media="(max-width: 1160px)" srcset="home/listeners-phone-small.webp 768w, home/listeners-phone.webp 1150w"
-                sizes="(max-width: 820px) min(89vw, 460px), 43vw" width="1150" height="814">
-        <img src="home/listeners.webp" srcset="home/listeners-small.webp 569w, home/listeners.webp 1138w"
-             sizes="min(43vw, 643px)" width="1138" height="1174" loading="lazy" decoding="async"
-             alt="Listeners for “slide”. Mika has six plays, Jo has two, Isa has three and Cam has one.">
-      </picture>
-      <figure>
-        <img src="home/jam.webp" srcset="home/jam-small.webp 768w, home/jam.webp 1206w"
-             sizes="(max-width: 820px) min(89vw, 460px), min(43vw, 643px)" width="1206" height="246" loading="lazy" decoding="async"
-             alt="Three friends are listening to “slide” in Mika’s Jam. The iPhone banner offers a Join button.">
-        <figcaption>Mika starts a Jam with “slide”. You join and listen together.</figcaption>
-      </figure>
-    </div>
+    <picture class="listeners">
+      <source media="(max-width: 1160px)" srcset="home/listeners-phone-small.webp 768w, home/listeners-phone.webp 1150w"
+              sizes="(max-width: 700px) min(89vw, 460px), (max-width: 820px) 46vw, 43vw" width="1150" height="814">
+      <img src="home/listeners.webp" srcset="home/listeners-small.webp 569w, home/listeners.webp 1138w"
+           sizes="min(43vw, 643px)" width="1138" height="1174" loading="lazy" decoding="async"
+           alt="Listeners for “slide”. Mika has six plays, Jo has two, Isa has three and Cam has one.">
+    </picture>
+    <figure class="jam">
+      <figcaption>Mika starts a Jam with “slide”. You join and listen together.</figcaption>
+      <img src="home/jam.webp" srcset="home/jam-small.webp 768w, home/jam.webp 1206w"
+           sizes="(max-width: 700px) min(82vw, 424px), min(40vw, 480px)" width="1206" height="246" loading="lazy" decoding="async"
+           alt="Three friends are listening to “slide” in Mika’s Jam. The iPhone banner offers a Join button.">
+    </figure>
   </section>
 
   <section class="column song" id="creative" aria-labelledby="song-title">
@@ -214,7 +212,7 @@
           <div class="copy">
             <p class="date"><span class="number">v2</span><span class="separator"> · </span>Wednesday, <time datetime="19:32">7:32pm</time></p>
             <h3>“Don’t lose it.”</h3>
-            <p>You put chords under the loop. Now it’s 48 seconds, and Mika leaves a comment at 0:42.</p>
+            <p>You add chords and stretch the loop to 48&nbsp;seconds. Mika comments on the little run at&nbsp;0:42.</p>
           </div>
           <figure class="mix">
             <div class="shot">
@@ -242,7 +240,7 @@
           <div class="copy">
             <p class="date"><span class="number">v6</span><span class="separator"> · </span>Another Tuesday, <time datetime="16:11">4:11pm</time></p>
             <h3>Still there.</h3>
-            <p>You switch to v6 and you’re still at 0:42. Mika’s comment from v2 is still there.</p>
+            <p>You switch to v6. You’re at&nbsp;0:42, with Mika’s comment from&nbsp;v2.</p>
           </div>
           <figure class="mix">
             <div class="shot">
@@ -375,21 +373,25 @@
       <h2 id="daw-title">Oh, and we made a DAW.</h2>
       <div class="exchange">
         <p class="callback">Those drums on v4? Jo added them in the DAW.</p>
-        <p>Jo opened a copy of your Yen Studio project on their Mac. Plugins Jo doesn’t have came through as audio.</p>
+        <p>Jo opened a copy of your Yen Studio project on their Mac. Jo didn’t need your plugins: they came through as&nbsp;audio.</p>
       </div>
       <picture>
         <source media="(max-width: 418px)" srcset="home/arrangement-phone-small.webp 422w"
                 sizes="89vw" width="422" height="552">
-        <source media="(width < 1180px), (height < 768px)" srcset="home/arrangement-phone.webp 474w"
-                sizes="min(89vw, 474px)" width="474" height="552">
+        <source media="(max-width: 430px)" srcset="home/arrangement-phone.webp 474w"
+                sizes="89vw" width="474" height="552">
+        <source media="(width < 1180px)" srcset="home/arrangement-tablet-small.webp 692w, home/arrangement-tablet.webp 926w"
+                sizes="89vw" width="926" height="544">
         <img src="home/arrangement.webp" srcset="home/arrangement-small.webp 1032w, home/arrangement.webp 2064w"
              sizes="min(89vw, 1340px)" width="2064" height="590" loading="lazy" decoding="async"
              alt="The arrangement in Yen Studio’s DAW. The drums sit just below the chords and melody.">
       </picture>
       <div class="rack">
         <picture>
-          <source media="(width < 1180px), (height < 768px)" srcset="home/rack-phone-small.webp 356w, home/rack-phone.webp 474w"
-                  sizes="min(89vw, 474px)" width="474" height="204">
+          <source media="(max-width: 430px)" srcset="home/rack-phone-small.webp 356w, home/rack-phone.webp 474w"
+                  sizes="89vw" width="474" height="204">
+          <source media="(width < 1180px)" srcset="home/rack-tablet-small.webp 692w, home/rack-tablet.webp 1018w"
+                  sizes="89vw" width="1018" height="204">
           <img src="home/rack.webp" srcset="home/rack-small.webp 808w, home/rack.webp 1616w"
                sizes="min(89vw, 1340px)" width="1616" height="422" loading="lazy" decoding="async"
                alt="A kick, clap and hi-hat pattern in the channel rack.">
