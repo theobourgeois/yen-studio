@@ -89,3 +89,25 @@ function layout() {
 
 layout();
 motion.addEventListener("change", layout);
+
+// Play the silent rack edit once, when it comes into view. The still below it
+// works on phones, with reduced motion, and when video playback is blocked.
+const rack = document.querySelector(".rack video");
+const playEdit = matchMedia("screen and (min-width: 701px) and (prefers-reduced-motion: no-preference)");
+let visible = false;
+function updateRack() {
+  if (!playEdit.matches || !visible) {
+    rack.pause();
+    if (!playEdit.matches) rack.classList.remove("playing");
+  } else if (!rack.ended) {
+    rack.play().catch(() => rack.classList.remove("playing"));
+  }
+}
+rack.addEventListener("playing", () => rack.classList.toggle("playing", playEdit.matches));
+playEdit.addEventListener("change", updateRack);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .5;
+    updateRack();
+  }, { threshold: .5 }).observe(rack);
+}

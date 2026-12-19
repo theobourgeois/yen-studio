@@ -312,7 +312,27 @@ h1 {
 /* A full screen for the arrangement */
 .reveal { background: #111214; color: white; }
 .reveal .column, .pricing { padding-block: calc(.82 * var(--space)); }
-.reveal h2 { font-size: 7.65cqw; margin-bottom: .68em; }
+.reveal h2 { font-size: 7.65cqw; }
+.callback { margin: 1em 0 1.9em; font-size: 1.15em; }
+.rack {
+  position: relative;
+  margin-top: 1.4cqw;
+  overflow: hidden;
+  border-radius: var(--corner);
+}
+.rack video {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rack .playing { opacity: 1; }
+@media (min-width: 701px) and (max-width: 1160px) {
+  .rack picture, .rack video { width: 155%; }
+  .rack img { border-radius: 0; }
+}
 .handoff { margin-top: 5cqw; grid-template-columns: 49% 40%; align-items: start; }
 .daw-link {
   width: fit-content;
@@ -327,11 +347,16 @@ h1 {
   gap: 2cqw;
   margin-top: 4.4cqw;
 }
-.plans div { padding: 4cqw; border-radius: var(--corner); background: #f4f3f6; }
-dt { font-size: 4.7cqw; }
-dd { margin-top: .85em; max-width: 16em; }
+.plans div {
+  padding: 3.6cqw;
+  border-radius: var(--corner);
+  border: 1px solid #c7c5ce;
+}
+dt { font-size: 4.4cqw; }
+dd { margin-top: .8em; max-width: 15em; text-wrap: balance; }
 .close .column { padding-block: var(--space); }
-.close h2 { font-size: 8.65cqw; max-width: 11.5em; }
+.close h2 { font-size: 8.65cqw; }
+.close h2 span { display: block; }
 .close .button { margin-top: 2.3em; }
 footer nav {
   flex-wrap: wrap;
@@ -401,8 +426,8 @@ footer nav {
   .daw-link { font-size: 7cqw; }
   .plans { gap: 3cqw; }
   .plans div { padding: 5cqw; }
-  dt { font-size: 6.5cqw; }
-  .close h2 { font-size: 10.5cqw; }
+  dt { font-size: 5.3cqw; }
+  .close h2 { font-size: 10.2cqw; }
 }
 
 @media (max-width: 700px) {
@@ -425,12 +450,14 @@ footer nav {
   .shelf, .plans { grid-template-columns: 1fr; gap: 16px; }
   .shelf { max-width: 460px; margin-top: 1.8em; }
   .reveal h2 { font-size: 12cqw; }
+  .callback { font-size: 1em; margin-bottom: 1.45em; }
+  .rack { margin-top: 12px; }
   .daw-link { font-size: 9.3cqw; }
   .plans { margin-top: 1.7em; }
-  .plans div { padding: 8cqw; }
+  .plans div { padding: 6.8cqw; }
   dt { font-size: 10cqw; }
   dd { margin-top: .7em; }
-  .close h2 { font-size: 11.75cqw; }
+  .close h2 { font-size: 10.56cqw; }
   .close .button { font-size: 18px; padding-inline: 1.3em; }
   footer nav { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 3cqw; }
   footer .brand { grid-column: 1 / -1; margin-bottom: .8em; }
