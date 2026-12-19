@@ -96,11 +96,14 @@ wide.addEventListener("change", layout);
 const rack = document.querySelector(".rack video");
 const playEdit = matchMedia("screen and (min-width: 701px) and (prefers-reduced-motion: no-preference)");
 let visible = false;
+// WebKit can reset the media time and ended flag when a clip goes off screen.
+let finished = false;
+rack.addEventListener("ended", () => { finished = true; });
 function updateRack() {
   if (!playEdit.matches || !visible) {
     rack.pause();
     if (!playEdit.matches) rack.classList.remove("playing");
-  } else if (!rack.ended) {
+  } else if (!finished && !rack.ended) {
     rack.play().catch(() => rack.classList.remove("playing"));
   }
 }
